@@ -21,7 +21,7 @@ const Character = ({ character, from, hideOwned = false }: Props) => {
 
   return (
     <Link
-      to={`/character/${character.index}`}
+      to={`/mcp/character/${character.index}`}
       state={{ from }}
       className="char-card"
       aria-label={`${character.name}, ${character.expansion}${

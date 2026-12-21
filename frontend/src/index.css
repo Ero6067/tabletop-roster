@@ -1,7 +1,9 @@
 /* ==========================================================================
-   Crisis Protocol roster theme
-   Comic-panel / tabletop stat-card look: ink background, halftone texture,
-   condensed display type, cut-corner panels, colour-coded game stats.
+   Tabletop Roster theme
+   One layout for every game: cut-corner panels, the same header, toolbar,
+   tiles and spacing. Each game swaps in its own look on <html data-game="…">
+   (set from games.ts): accent colours, display font, background texture,
+   slant and corner size. Crisis Protocol's comic-panel look is the default.
    ========================================================================== */
 
 :root {
@@ -14,8 +16,8 @@
   --text: #eef1f7;
   --muted: #a3abc2;
   /* accents */
-  --hero-red: #e8232f;
-  --hero-red-dark: #a3121b;
+  --accent: #e8232f;
+  --accent-dark: #a3121b;
   --threat: #ffc93c;
   --grunt: #a9b8cc; /* steel grey: grunt units, which have no threat */
   --power: #5b6cff; /* power costs, on attacks and superpowers */
@@ -52,6 +54,14 @@
 
   color-scheme: dark;
 
+  --danger: #ff4d5e; /* warnings, whatever the game's accent */
+
+  /* the game's look: Crisis Protocol's by default, changed per game below */
+  --accent-2: #38c6f4; /* links, focus rings, the logo's second word */
+  --skew: -12deg; /* slant of badges and section markers */
+  --nav-skew: -10deg; /* slant of the header tabs */
+  --texture: radial-gradient(var(--halftone) 1px, transparent 1.4px);
+  --texture-size: 7px 7px;
   --cut: 14px; /* size of the clipped panel corners */
   --font-display: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
   --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
@@ -68,7 +78,7 @@
   --text: #161a26;
   --muted: #475069;
 
-  --hero-red: #d71f2a;
+  --accent: #d71f2a;
   --threat: #b07800;
   --grunt: #6b7c93;
   --power: #4252e0;
@@ -82,6 +92,8 @@
   --power-reactive: #0f9e7a;
   --power-passive: #6b7591;
   --power-leadership: #b58900;
+  --danger: #d71f2a;
+  --accent-2: #0a7fb0;
 
   --text-strong: #000;
   --text-soft: #2e3448;
@@ -104,6 +116,113 @@
 }
 
 
+/* ---------- each game's look ----------
+   Only the look changes: the same tokens, overridden per game and per light / dark.
+   The dark and light rules each name both attributes so neither beats the other. */
+
+/* Home page: the umbrella over the games, so it borrows their colours rather than
+   having its own: Crisis Protocol red flowing into StarCraft blue on the logo and the
+   header line. The background is a hex-grid play mat. */
+:root[data-game="home"] {
+  --accent: #e8232f;
+  --accent-dark: #a3121b;
+  --accent-2: #4fd4ff;
+  --skew: -6deg;
+  --nav-skew: -6deg;
+  --glow: rgba(120, 90, 255, 0.16);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4' height='96'%3E%3Cpath d='M27.7 0L55.4 16V48L27.7 64L0 48V16ZM27.7 64V96' fill='none' stroke='rgba(255,255,255,0.07)' stroke-width='1'/%3E%3C/svg%3E");
+  --texture-size: 55.4px 96px;
+  --game-gradient: linear-gradient(90deg, #e8232f, #8a4fe0 50%, #0b84c9);
+}
+:root[data-game="home"][data-theme="light"] {
+  --accent: #d71f2a;
+  --accent-2: #075f96;
+  --glow: rgba(120, 90, 255, 0.1);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4' height='96'%3E%3Cpath d='M27.7 0L55.4 16V48L27.7 64L0 48V16ZM27.7 64V96' fill='none' stroke='rgba(20,30,60,0.09)' stroke-width='1'/%3E%3C/svg%3E");
+}
+:root[data-game="home"] .site-header {
+  border-image: var(--game-gradient) 1;
+}
+:root[data-game="home"] .brand__badge {
+  background: linear-gradient(135deg, #e8232f 50%, #0b84c9 50%);
+}
+:root[data-game="home"] .brand__title span {
+  background: linear-gradient(90deg, #ff5a63, #b48cff, #4fd4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-game="home"][data-theme="light"] .brand__title span {
+  background-image: linear-gradient(90deg, #c8101c, #6a3fc0, #0a6fad);
+}
+:root[data-game="home"] .page-title h1 {
+  text-shadow:
+    3px 3px 0 #a3121b,
+    6px 6px 0 #074a73;
+}
+:root[data-game="home"][data-theme="light"] .page-title h1 {
+  text-shadow:
+    2px 2px 0 #f2a3a8,
+    4px 4px 0 #9fcbe8;
+}
+
+/* StarCraft: a command-console look. Deep space blues, a cyan accent, faint
+   scanlines, upright (unslanted) tabs and badges, bigger cut corners, and the
+   angular Chakra Petch for headings. */
+:root[data-game="starcraft"]:not([data-theme="light"]) {
+  --ink: #060a12;
+  --panel: #0d1522;
+  --panel-2: #122034;
+  --line: #1f3a58;
+  --muted: #94a9c6;
+  --accent: #0b84c9;
+  --accent-dark: #074a73;
+  --accent-2: #4fd4ff;
+  --link-hover: #9be7ff;
+  --header-top: #0b1422;
+  --header-bottom: #070d18;
+  --toolbar-bg: rgba(13, 21, 34, 0.96);
+  --art-bg: #050912;
+  --glow: rgba(30, 150, 255, 0.24);
+  --halftone: rgba(110, 190, 255, 0.05);
+}
+:root[data-game="starcraft"][data-theme="light"] {
+  --ink: #e4ebf3;
+  --line: #7488a3;
+  --accent: #0a6fad;
+  --accent-dark: #064d79;
+  --accent-2: #075f96;
+  --link-hover: #043f66;
+  --glow: rgba(10, 111, 173, 0.12);
+  --halftone: rgba(10, 60, 120, 0.06);
+}
+:root[data-game="starcraft"] {
+  --skew: 0deg;
+  --nav-skew: 0deg;
+  --cut: 18px;
+  --texture: repeating-linear-gradient(
+    0deg,
+    var(--halftone) 0 1px,
+    transparent 1px 4px
+  );
+  --texture-size: auto;
+  --font-display: "Chakra Petch", "Bebas Neue", "Arial Narrow", sans-serif;
+}
+/* Chakra Petch is wider than Bebas Neue, so headings are set a little smaller and bolder. */
+:root[data-game="starcraft"] :is(h1, h2, h3, .display) {
+  font-weight: 700;
+}
+/* Bebas Neue only has capitals, so anything set in the display font reads in capitals for
+   Crisis Protocol. Chakra Petch has lowercase, so StarCraft asks for capitals on the same elements. */
+:root[data-game="starcraft"] :is(h1, h2, h3, .display, h1, h2, h3, .display, .brand__badge, .brand__title, .main-nav a, .field label, .btn-clear, .view-toggle__btn, .roster-list thead th, .roster-list__name a, .roster-list__threat-value, .roster-list__grunt small, .tactic-list__name, .tactic-tile__kind, .tactic-tile__name, .tactic-facts dt, .timing-badge, .format-tag, .crisis-threat, .crisis-list__threat, .crisis-badge, .art-placeholder, .threat-badge small, .flag, .char-card__name, .mini-stat span, .back-link, .detail__head .code, .chip, .stat span, .collection-pill, .attack__name, .attack__num dt, .extra-card__name, .extra-card__label, .power__name, .power__type, .power__cost dt, .prev-next small, .prev-next span, .loading, .builder__status strong, .builder__btn, .builder__tabs button, .builder__leadership strong, .game-tile__badge, .game-tile__soon, .game-tile__stats dd) {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+:root[data-game="starcraft"] .page-title h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-shadow: 0 0 18px var(--glow);
+}
+
 /* ---------- base ---------- */
 html,
 body {
@@ -116,17 +235,17 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.55;
-  /* faint halftone dots + a red glow behind the header */
+  /* a glow behind the header over the game's texture (halftone dots for Crisis Protocol) */
   background-image:
     radial-gradient(
       ellipse 80% 40% at 50% -10%,
       var(--glow),
       transparent 70%
     ),
-    radial-gradient(var(--halftone) 1px, transparent 1.4px);
+    var(--texture);
   background-size:
     100% 100%,
-    7px 7px;
+    var(--texture-size);
   background-attachment: fixed;
 }
 
@@ -136,7 +255,7 @@ main {
 }
 
 a {
-  color: var(--energy);
+  color: var(--accent-2);
 }
 
 a:hover {
@@ -188,7 +307,7 @@ h3,
   top: 0;
   z-index: 50;
   background: linear-gradient(180deg, var(--header-top) 0%, var(--header-bottom) 100%);
-  border-bottom: 3px solid var(--hero-red);
+  border-bottom: 3px solid var(--accent);
   box-shadow: 0 6px 18px var(--header-shadow);
 }
 
@@ -220,13 +339,13 @@ h3,
 }
 
 .brand__badge {
-  background: var(--hero-red);
+  background: var(--accent);
   color: #fff;
   font-family: var(--font-display);
   font-size: 1.15rem;
   letter-spacing: 0.06em;
   padding: 0.15rem 0.55rem 0.05rem;
-  transform: skewX(-12deg);
+  transform: skewX(var(--skew));
   box-shadow: 3px 3px 0 #000;
 }
 
@@ -238,7 +357,7 @@ h3,
 }
 
 .brand__title span {
-  color: var(--energy);
+  color: var(--accent-2);
 }
 
 .main-nav {
@@ -255,13 +374,13 @@ h3,
   text-decoration: none;
   padding: 0.35rem 0.9rem 0.2rem;
   border: 1px solid transparent;
-  transform: skewX(-10deg);
+  transform: skewX(var(--nav-skew));
   display: inline-block;
 }
 
 .main-nav a > span {
   display: inline-block;
-  transform: skewX(10deg);
+  transform: skewX(calc(-1 * var(--nav-skew)));
 }
 
 .main-nav a:hover {
@@ -272,8 +391,8 @@ h3,
 
 .main-nav a.active {
   color: #fff;
-  background: var(--hero-red);
-  border-color: var(--hero-red);
+  background: var(--accent);
+  border-color: var(--accent);
   box-shadow: 3px 3px 0 #000;
 }
 
@@ -328,7 +447,7 @@ h3,
 .page-title h1 {
   font-size: clamp(2.6rem, 6vw, 4rem);
   margin: 0;
-  text-shadow: 3px 3px 0 var(--hero-red-dark);
+  text-shadow: 3px 3px 0 var(--accent-dark);
 }
 
 .page-title p {
@@ -416,7 +535,7 @@ h3,
 
 .field input:focus,
 .field select:focus {
-  border-color: var(--energy);
+  border-color: var(--accent-2);
   outline: none;
   box-shadow: 0 0 0 2px rgba(56, 198, 244, 0.35);
 }
@@ -449,9 +568,9 @@ h3,
 }
 
 .btn-clear:hover {
-  border-color: var(--hero-red);
+  border-color: var(--accent);
   color: #fff;
-  background: var(--hero-red-dark);
+  background: var(--accent-dark);
 }
 
 .result-bar__actions {
@@ -487,12 +606,12 @@ h3,
 }
 
 .view-toggle__btn[aria-pressed="true"] {
-  background: var(--hero-red);
+  background: var(--accent);
   color: #fff;
 }
 
 .view-toggle__btn:focus-visible {
-  outline: 2px solid var(--energy);
+  outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
 
@@ -551,7 +670,7 @@ h3,
 .roster-list__name a:focus-visible {
   color: var(--text-strong);
   text-decoration: underline;
-  text-decoration-color: var(--hero-red);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
 }
 
@@ -935,7 +1054,7 @@ button.chip {
 
 button.chip:hover,
 button.chip:focus-visible {
-  border-color: var(--energy);
+  border-color: var(--accent-2);
   color: var(--text-strong);
 }
 
@@ -1032,7 +1151,7 @@ button.chip:focus-visible {
 
 .char-card:hover .char-card__name,
 .char-card:focus-visible .char-card__name {
-  background: var(--hero-red);
+  background: var(--accent);
 }
 
 .char-card__art {
@@ -1141,7 +1260,7 @@ button.chip:focus-visible {
   line-height: 1.05;
   margin: 0;
   padding: 0.5rem 0.75rem 0.35rem;
-  background: var(--hero-red-dark);
+  background: var(--accent-dark);
   color: #fff;
   transition: background 0.12s ease;
 }
@@ -1227,8 +1346,8 @@ button.chip:focus-visible {
 
 .back-link:hover {
   color: #fff;
-  background: var(--hero-red-dark);
-  border-color: var(--hero-red);
+  background: var(--accent-dark);
+  border-color: var(--accent);
 }
 
 .detail {
@@ -1247,7 +1366,7 @@ button.chip:focus-visible {
 .detail__art {
   position: relative;
   border: 3px solid #000;
-  box-shadow: 8px 8px 0 var(--hero-red-dark);
+  box-shadow: 8px 8px 0 var(--accent-dark);
   background: var(--art-bg);
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -1270,7 +1389,7 @@ button.chip:focus-visible {
   font-size: 1.1rem;
   letter-spacing: 0.08em;
   background: var(--panel-2);
-  border-left: 4px solid var(--hero-red);
+  border-left: 4px solid var(--accent);
   padding: 0.2rem 0.6rem 0.05rem;
   margin-bottom: 0.5rem;
 }
@@ -1278,7 +1397,7 @@ button.chip:focus-visible {
 .detail__head h1 {
   font-size: clamp(2.8rem, 6vw, 4.4rem);
   margin: 0;
-  text-shadow: 3px 3px 0 var(--hero-red-dark);
+  text-shadow: 3px 3px 0 var(--accent-dark);
 }
 
 .detail__head .alias {
@@ -1304,8 +1423,8 @@ button.chip:focus-visible {
   content: "";
   width: 0.55rem;
   height: 1.3rem;
-  background: var(--hero-red);
-  transform: skewX(-12deg);
+  background: var(--accent);
+  transform: skewX(var(--skew));
   display: inline-block;
 }
 
@@ -1328,7 +1447,7 @@ button.chip:focus-visible {
 }
 
 a.chip:hover {
-  border-color: var(--energy);
+  border-color: var(--accent-2);
   color: var(--text-strong);
 }
 
@@ -1936,7 +2055,7 @@ a.chip:hover {
 .builder__check input {
   width: 1.1rem;
   height: 1.1rem;
-  accent-color: var(--hero-red);
+  accent-color: var(--accent);
 }
 
 .builder__layout {
@@ -2011,7 +2130,7 @@ a.chip:hover {
 }
 
 .builder__section h2 span.is-bad {
-  color: var(--hero-red);
+  color: var(--danger);
 }
 
 .builder__section h2 small {
@@ -2105,8 +2224,8 @@ a.builder__row-name:hover {
 }
 
 .builder__btn:hover:not(:disabled) {
-  border-color: var(--hero-red);
-  background: var(--hero-red-dark);
+  border-color: var(--accent);
+  background: var(--accent-dark);
   color: #fff;
 }
 
@@ -2159,8 +2278,8 @@ a.builder__row-name:hover {
 
 .builder__tabs button.active {
   color: #fff;
-  background: var(--hero-red-dark);
-  border-color: var(--hero-red);
+  background: var(--accent-dark);
+  border-color: var(--accent);
 }
 
 .builder__squad {
@@ -2194,7 +2313,7 @@ a.builder__row-name:hover {
 }
 
 .builder__meter.is-over strong {
-  color: var(--hero-red);
+  color: var(--danger);
 }
 
 .builder__squad-picks {
@@ -2247,4 +2366,181 @@ a.builder__row-name:hover {
 
 .builder__leader {
   color: var(--power-leadership);
+}
+
+/* ---------- home page: one showcase tile per game ----------
+   Each tile is a little cover for its game: a banner of painted minis over that game's
+   own background (halftone dots, or scanlines), then its name and collection counts. */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.game-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  color: var(--text);
+  text-decoration: none;
+  border-top: 4px solid var(--accent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.game-tile:hover {
+  color: var(--text);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px var(--tile-glow);
+}
+
+.game-tile__art {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  min-height: 150px;
+  padding: 1rem 0.75rem 0;
+  overflow: hidden;
+  background: var(--tile-bg);
+  background-size: var(--tile-bg-size);
+  border-bottom: 1px solid var(--line);
+}
+
+/* each mini stands in a square frame, overlapping its neighbours a little */
+.game-tile__mini {
+  aspect-ratio: 1 / 1;
+  margin: 0 -6%;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  border: 2px solid var(--panel);
+  background: var(--art-bg);
+}
+.game-tile__mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.game-tile__mini:nth-child(odd) {
+  transform: translateY(-10px);
+}
+
+.game-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.25rem 1.25rem;
+  flex: 1;
+}
+
+.game-tile h2 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.game-tile__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.5rem 0;
+  transform: skewX(var(--skew));
+  box-shadow: 3px 3px 0 #000;
+}
+
+.game-tile__publisher {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* StarCraft has no photos yet: its banner shows the three factions instead */
+.game-tile__factions {
+  grid-column: 1 / -1;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.game-tile__factions span:nth-child(1) { color: #ff6b4a; }
+.game-tile__factions span:nth-child(2) { color: #c58bff; }
+.game-tile__factions span:nth-child(3) { color: #ffd166; }
+
+.game-tile__soon {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  color: var(--accent-2);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+.game-tile__stats {
+  display: flex;
+  gap: 1.5rem;
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+}
+
+.game-tile__stats dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.game-tile__stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+/* Each tile wears its own game's look. */
+.game-tile--mcp {
+  --accent: #e8232f;
+  --accent-2: #38c6f4;
+  --skew: -12deg;
+  --tile-glow: rgba(232, 35, 47, 0.35);
+  --tile-bg:
+    radial-gradient(ellipse 70% 90% at 50% 110%, rgba(232, 35, 47, 0.45), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px),
+    #10131c;
+  --tile-bg-size: 100% 100%, 7px 7px, auto;
+}
+.game-tile--starcraft {
+  --accent: #0b84c9;
+  --accent-2: #4fd4ff;
+  --skew: 0deg;
+  --tile-glow: rgba(11, 132, 201, 0.4);
+  --tile-bg:
+    radial-gradient(ellipse 70% 90% at 50% 110%, rgba(30, 150, 255, 0.45), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(110, 190, 255, 0.08) 0 1px, transparent 1px 4px),
+    #060a12;
+  --tile-bg-size: 100% 100%, auto, auto;
+}
+.game-tile--starcraft :is(h2, .game-tile__badge, .game-tile__soon) {
+  font-family: "Chakra Petch", "Bebas Neue", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.game-tile--starcraft h2 {
+  font-size: 1.35rem;
+}
+:root[data-theme="light"] .game-tile--mcp {
+  --accent: #d71f2a;
+  --accent-2: #0a7fb0;
+  --tile-glow: rgba(215, 31, 42, 0.2);
+}
+:root[data-theme="light"] .game-tile--starcraft {
+  --accent: #0a6fad;
+  --accent-2: #075f96;
+  --tile-glow: rgba(10, 111, 173, 0.2);
 }

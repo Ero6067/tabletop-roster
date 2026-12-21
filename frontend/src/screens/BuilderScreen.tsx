@@ -253,7 +253,7 @@ const BuilderScreen = () => {
                 <span className="builder__thumb">
                   <CharacterArt character={c} placeholderSize="1rem" />
                 </span>
-                <Link to={`/character/${c.index}`} className="builder__row-name">
+                <Link to={`/mcp/character/${c.index}`} className="builder__row-name">
                   {c.name}
                   {c.alias && <small>{c.alias}</small>}
                 </Link>
@@ -289,7 +289,7 @@ const BuilderScreen = () => {
           >
             {roster.tactics.map((t) => (
               <li key={t.index} className="builder__row">
-                <Link to={`/tactics/${t.index}`} className="builder__row-name">
+                <Link to={`/mcp/tactics/${t.index}`} className="builder__row-name">
                   {t.name}
                   <small>
                     {t.characters || t.affiliation || ""}
@@ -324,7 +324,7 @@ const BuilderScreen = () => {
               >
                 {cards.map((c) => (
                   <li key={c.index} className="builder__row">
-                    <Link to={`/crisis/${c.index}`} className="builder__row-name">
+                    <Link to={`/mcp/crisis/${c.index}`} className="builder__row-name">
                       {c.name}
                     </Link>
                     <span className="builder__threat" title="Maximum Threat">

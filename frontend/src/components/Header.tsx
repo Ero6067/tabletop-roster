@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import ThemeToggle from "./ThemeToggle";
+import { GAMES, gameAt } from "../games";
 
 const Header = () => {
   const { pathname, search } = useLocation();
@@ -21,44 +22,47 @@ const Header = () => {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const params = new URLSearchParams(search);
-  const collection =
-    pathname === "/" ? params.get("collection") || "all" : null;
 
-  // Roster views are the same page with a different collection filter.
-  const tab = (key: string) => (collection === key ? "active" : "");
+  // Inside a game the nav shows that game's tabs; on the home page it lists the games.
+  const game = gameAt(pathname);
+  const collection =
+    game && pathname === game.path
+      ? new URLSearchParams(search).get("collection") || "all"
+      : null;
 
   return (
     <header className="site-header" ref={ref}>
       <div className="container site-header__inner">
-        <Link
-          to="/"
-          className="brand"
-          aria-label="Crisis Protocol roster, home"
-        >
-          <span className="brand__badge">MCP</span>
+        <Link to="/" className="brand" aria-label="Tabletop Roster, all games">
+          <span className="brand__badge">{game?.badge ?? "TT"}</span>
           <span className="brand__title">
-            Crisis <span>Protocol</span> Roster
+            Tabletop <span>Roster</span>
           </span>
         </Link>
 
         <div className="site-header__actions">
           <nav className="main-nav" aria-label="Main">
-            <NavLink to="/" className={() => tab("all")}>
-              <span>Roster</span>
-            </NavLink>
-            <NavLink to="/?collection=owned" className={() => tab("owned")}>
-              <span>My Collection</span>
-            </NavLink>
-            <NavLink to="/tactics">
-              <span>Team Tactics</span>
-            </NavLink>
-            <NavLink to="/crisis">
-              <span>Crisis Cards</span>
-            </NavLink>
-            <NavLink to="/builder">
-              <span>List Builder</span>
-            </NavLink>
+            {game
+              ? game.tabs.map((t) => (
+                  <NavLink
+                    key={t.label}
+                    to={game.path + t.to}
+                    end={!t.to || t.to.startsWith("?")}
+                    // Roster tabs are the same page with a different collection filter.
+                    className={
+                      t.collection
+                        ? () => (collection === t.collection ? "active" : "")
+                        : undefined
+                    }
+                  >
+                    <span>{t.label}</span>
+                  </NavLink>
+                ))
+              : GAMES.map((g) => (
+                  <NavLink key={g.id} to={g.path}>
+                    <span>{g.shortName}</span>
+                  </NavLink>
+                ))}
           </nav>
           <ThemeToggle />
         </div>

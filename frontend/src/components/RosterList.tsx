@@ -34,7 +34,7 @@ const RosterList = ({ characters, from, onAffiliation }: Props) => (
         return (
           <tr key={c.index}>
             <th scope="row" className="roster-list__name">
-              <Link to={`/character/${c.index}`} state={{ from }}>
+              <Link to={`/mcp/character/${c.index}`} state={{ from }}>
                 {c.name}
               </Link>
             </th>

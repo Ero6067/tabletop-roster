@@ -1,12 +1,15 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import {
+  Navigate,
   Outlet,
   ScrollRestoration,
   createBrowserRouter,
+  useLocation,
   useRouteError,
 } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Header from "./components/Header";
+import { gameAt } from "./games";
 import Footer from "./components/Footer";
 import HomeScreen from "./screens/HomeScreen";
 import CharacterScreen from "./screens/CharacterScreen";
@@ -15,6 +18,8 @@ import TacticScreen from "./screens/TacticScreen";
 import CrisisCardsScreen from "./screens/CrisisCardsScreen";
 import CrisisScreen from "./screens/CrisisScreen";
 import BuilderScreen from "./screens/BuilderScreen";
+import GamesScreen from "./screens/GamesScreen";
+import StarcraftScreen from "./screens/StarcraftScreen";
 import {
   builderLoader,
   charactersLoader,
@@ -22,14 +27,22 @@ import {
   tacticsLoader,
 } from "./data";
 
-// Header and footer around every page.
-const Shell = ({ children }: { children: ReactNode }) => (
-  <>
-    <Header />
-    <main className="py-3">{children}</main>
-    <Footer />
-  </>
-);
+// Header and footer around every page. It also puts the current game on <html data-game="…">,
+// which switches the page to that game's colours, fonts and texture (see index.css).
+const Shell = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  const game = gameAt(pathname)?.id ?? "home";
+  useLayoutEffect(() => {
+    document.documentElement.dataset.game = game;
+  }, [game]);
+  return (
+    <>
+      <Header />
+      <main className="py-3">{children}</main>
+      <Footer />
+    </>
+  );
+};
 
 const Layout = () => (
   <Shell>
@@ -90,6 +103,22 @@ const CrisisError = () => {
   );
 };
 
+// The Crisis Protocol pages moved under /mcp. Old links and bookmarks, like /character/storm,
+// land here and are sent to the same page at its new address.
+const MovedToMcp = () => {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={`/mcp${pathname}${search}${hash}`} replace />;
+};
+
+const OLD_MCP_PATHS = [
+  "character/:id",
+  "tactics",
+  "tactics/:id",
+  "crisis",
+  "crisis/:id",
+  "builder",
+];
+
 const router = createBrowserRouter(
   [
     {
@@ -102,34 +131,37 @@ const router = createBrowserRouter(
       hydrateFallbackElement: <Loading />,
       errorElement: <LoadError />,
       children: [
-        { index: true, element: <HomeScreen /> },
-        { path: "character/:id", element: <CharacterScreen /> },
+        { index: true, element: <GamesScreen /> },
+        { path: "starcraft", element: <StarcraftScreen /> },
+        ...OLD_MCP_PATHS.map((path) => ({ path, element: <MovedToMcp /> })),
+        { path: "mcp", element: <HomeScreen /> },
+        { path: "mcp/character/:id", element: <CharacterScreen /> },
         {
-          path: "tactics",
+          path: "mcp/tactics",
           element: <TacticsScreen />,
           loader: tacticsLoader,
           errorElement: <TacticsError />,
         },
         {
-          path: "tactics/:id",
+          path: "mcp/tactics/:id",
           element: <TacticScreen />,
           loader: tacticsLoader,
           errorElement: <TacticsError />,
         },
         {
-          path: "crisis",
+          path: "mcp/crisis",
           element: <CrisisCardsScreen />,
           loader: crisisLoader,
           errorElement: <CrisisError />,
         },
         {
-          path: "builder",
+          path: "mcp/builder",
           element: <BuilderScreen />,
           loader: builderLoader,
           errorElement: <CrisisError />,
         },
         {
-          path: "crisis/:id",
+          path: "mcp/crisis/:id",
           element: <CrisisScreen />,
           loader: crisisLoader,
           errorElement: <CrisisError />,

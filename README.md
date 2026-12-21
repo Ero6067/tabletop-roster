@@ -1,15 +1,28 @@
-# Crisis Protocol Roster
+# Tabletop Roster
 
 [![Check](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml/badge.svg)](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml)
 [![Deploy](https://github.com/Ero6067/crisis-protocol/actions/workflows/pages.yml/badge.svg)](https://github.com/Ero6067/crisis-protocol/actions/workflows/pages.yml)
 
 **Live site: https://ero6067.github.io/crisis-protocol/**
 
-A collection tracker and character reference for **Marvel: Crisis Protocol**, the tabletop miniatures game by Atomic Mass Games.
+A collection tracker for the tabletop miniatures games I play. The home page has a tile for each game with what I own and have painted.
+
+- **Marvel: Crisis Protocol** (Atomic Mass Games): a full character reference, at `/mcp`.
+- **StarCraft: The Miniatures Game** (Archon Studio): coming soon, at `/starcraft`.
+
+Links from before the move, like `/character/storm`, still work and open the same page under `/mcp`.
+
+### Marvel: Crisis Protocol
 
 It lists every released character (241 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. Grunt units, alternate forms like Wasp (Tiny), and Iron Man (Hulkbuster), whom the Hulkbuster places into play, are shown on the page of the character they belong to. It also tracks which Team Tactic and Crisis cards I own.
 
 ## Features
+
+**Home page**
+
+- A showcase tile per game, in that game's own look. Crisis Protocol's shows a banner of my most recently painted minis and how many characters there are, how many I own and how many of those are painted.
+- Inside a game, the header shows that game's tabs. The Tabletop Roster logo goes back to the home page.
+- Every page shares one layout, but each game has its own look: Crisis Protocol's red comic-panel style, StarCraft's blue command-console style, and a hex-grid play mat for the home page, which borrows the games' red and blue. Each works in light and dark.
 
 **Roster**
 
@@ -102,7 +115,9 @@ shared/types.ts        the shape of a character, a tactic card and a crisis card
 shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability) and finds who it belongs to
 shared/forms.ts        how the app spots alternate forms (like Wasp (Tiny)) and reserves (Iron Man (Hulkbuster)), and who they belong to
 frontend/src/
-  screens/             the roster, character, Team Tactics, tactic card, Crisis Cards, crisis card and List Builder pages
+  games.ts             the games the app tracks: name, where their pages live, and their header tabs
+  index.css            the shared layout, with each game's look (colours, font, texture, slant) near the top
+  screens/             the home page, the StarCraft page, and Crisis Protocol's roster, character, Team Tactics, tactic card, Crisis Cards, crisis card and List Builder pages
   components/          header, footer, tiles, list and character art
   roster.ts            roster search, filter and sort logic
   tactics.ts           Team Tactics search and filters

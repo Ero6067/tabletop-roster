@@ -58,7 +58,7 @@ const TacticTile = ({ card: t, from }: { card: TacticCard; from: string }) => {
   const owned = isYes(t.owned);
   return (
     <Link
-      to={`/tactics/${t.index}`}
+      to={`/mcp/tactics/${t.index}`}
       state={{ from }}
       className={`tactic-tile${owned ? " tactic-tile--owned" : ""}${
         t.standard ? "" : " tactic-tile--extended"
@@ -111,7 +111,7 @@ export const TacticList = ({ cards, from }: ListProps) => (
           <tr key={t.index}>
             <th scope="row" className="roster-list__name">
               <span className="tactic-list__name">
-                <Link to={`/tactics/${t.index}`} state={{ from }}>
+                <Link to={`/mcp/tactics/${t.index}`} state={{ from }}>
                   {t.name}
                 </Link>{" "}
                 <TimingBadge timing={t.timing} />

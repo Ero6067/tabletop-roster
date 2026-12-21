@@ -47,12 +47,12 @@ const CrisisScreen = () => {
     [cards, id],
   );
 
-  const backTo = (location.state as LocationState | null)?.from || "/crisis";
+  const backTo = (location.state as LocationState | null)?.from || "/mcp/crisis";
 
   if (!card) {
     return (
       <div className="container">
-        <Link to="/crisis" className="back-link">
+        <Link to="/mcp/crisis" className="back-link">
           ← Back to Crisis Cards
         </Link>
         <div className="empty-state panel">
@@ -144,7 +144,7 @@ const CrisisScreen = () => {
       <nav className="prev-next" aria-label="Browse Crisis Cards">
         {prev ? (
           <Link
-            to={`/crisis/${prev.index}`}
+            to={`/mcp/crisis/${prev.index}`}
             state={location.state}
             className="panel prev"
           >
@@ -156,7 +156,7 @@ const CrisisScreen = () => {
         )}
         {next && (
           <Link
-            to={`/crisis/${next.index}`}
+            to={`/mcp/crisis/${next.index}`}
             state={location.state}
             className="panel next"
           >

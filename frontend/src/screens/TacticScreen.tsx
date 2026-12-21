@@ -21,12 +21,12 @@ const TacticScreen = () => {
     [cards, id],
   );
 
-  const backTo = (location.state as LocationState | null)?.from || "/tactics";
+  const backTo = (location.state as LocationState | null)?.from || "/mcp/tactics";
 
   if (!card) {
     return (
       <div className="container">
-        <Link to="/tactics" className="back-link">
+        <Link to="/mcp/tactics" className="back-link">
           ← Back to Team Tactics
         </Link>
         <div className="empty-state panel">
@@ -84,7 +84,7 @@ const TacticScreen = () => {
                   ) : (
                     <Link
                       className="chip"
-                      to={`/tactics?q=${encodeURIComponent(card.affiliation)}`}
+                      to={`/mcp/tactics?q=${encodeURIComponent(card.affiliation)}`}
                     >
                       {card.affiliation}
                     </Link>
@@ -122,7 +122,7 @@ const TacticScreen = () => {
       <nav className="prev-next" aria-label="Browse Team Tactic cards">
         {prev ? (
           <Link
-            to={`/tactics/${prev.index}`}
+            to={`/mcp/tactics/${prev.index}`}
             state={location.state}
             className="panel prev"
           >
@@ -134,7 +134,7 @@ const TacticScreen = () => {
         )}
         {next && (
           <Link
-            to={`/tactics/${next.index}`}
+            to={`/mcp/tactics/${next.index}`}
             state={location.state}
             className="panel next"
           >

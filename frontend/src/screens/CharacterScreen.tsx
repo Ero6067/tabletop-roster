@@ -215,14 +215,14 @@ const CharacterScreen = () => {
     };
   }, [characters, id]);
 
-  const backTo = (location.state as LocationState | null)?.from || "/";
+  const backTo = (location.state as LocationState | null)?.from || "/mcp";
 
   // A grunt's or alternate form's own page goes to the profile it belongs to.
   const owner = character && hostOf(character, characters);
   if (character && owner)
     return (
       <Navigate
-        to={`/character/${owner.index}#card-${character.index}`}
+        to={`/mcp/character/${owner.index}#card-${character.index}`}
         state={location.state}
         replace
       />
@@ -231,7 +231,7 @@ const CharacterScreen = () => {
   if (!character) {
     return (
       <div className="container">
-        <Link to="/" className="back-link">
+        <Link to="/mcp" className="back-link">
           ← Back to roster
         </Link>
         <div className="empty-state panel">
@@ -518,7 +518,7 @@ const CharacterScreen = () => {
                           <span key={id}>
                             {i > 0 && ", "}
                             {who ? (
-                              <Link to={`/character/${id}`}>{who.name}</Link>
+                              <Link to={`/mcp/character/${id}`}>{who.name}</Link>
                             ) : (
                               id
                             )}
@@ -545,7 +545,7 @@ const CharacterScreen = () => {
       <nav className="prev-next" aria-label="Browse characters">
         {prev ? (
           <Link
-            to={`/character/${prev.index}`}
+            to={`/mcp/character/${prev.index}`}
             state={location.state}
             className="panel prev"
           >
@@ -557,7 +557,7 @@ const CharacterScreen = () => {
         )}
         {next && (
           <Link
-            to={`/character/${next.index}`}
+            to={`/mcp/character/${next.index}`}
             state={location.state}
             className="panel next"
           >

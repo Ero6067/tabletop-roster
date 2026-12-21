@@ -23,7 +23,7 @@ const CrisisTile = ({ card: c, from }: { card: CrisisCard; from: string }) => {
   const owned = isYes(c.owned);
   return (
     <Link
-      to={`/crisis/${c.index}`}
+      to={`/mcp/crisis/${c.index}`}
       state={{ from }}
       className={`tactic-tile crisis-tile${typeClass(c)}${
         c.standard ? "" : " tactic-tile--extended"
@@ -92,7 +92,7 @@ export const CrisisList = ({ cards, from }: ListProps) => (
           <tr key={c.index}>
             <th scope="row" className="roster-list__name">
               <span className="tactic-list__name">
-                <Link to={`/crisis/${c.index}`} state={{ from }}>
+                <Link to={`/mcp/crisis/${c.index}`} state={{ from }}>
                   {c.name}
                 </Link>{" "}
                 {/* The badge and tag wrap together, so they stay side by side. */}

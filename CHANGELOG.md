@@ -8,6 +8,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.0.0] - 2026-12-20
+
+### Added
+- A new **home page**, the start of support for more than one game. Each game gets a showcase tile in its own look. Marvel: Crisis Protocol's shows a banner of your most recently painted minis over halftone dots, with its character, owned and painted counts. StarCraft: The Miniatures Game's shows its three factions over scanlines and is marked Coming soon.
+- A placeholder **StarCraft** page at `/starcraft`, ready for its unit data.
+- **A look for each game.** Every page shares one layout, but each game brings its own colours, heading font, background texture, slant and corner size, in both light and dark.
+  - Crisis Protocol keeps its comic-panel look: red and blue, Bebas Neue, halftone dots, slanted tabs.
+  - StarCraft gets a command-console look: deep blue with a cyan accent, the angular Chakra Petch font, faint scanlines, upright tabs and bigger cut corners.
+  - The home page borrows its games' colours instead of having its own: Crisis Protocol red flowing into StarCraft blue on the logo and the header line, over a hex-grid play mat.
+
+### Changed
+- The site is now **Tabletop Roster**. All the Crisis Protocol pages moved under `/mcp`: the roster is `/mcp`, a character is `/mcp/character/…`, and so on.
+- Old links and bookmarks, like `/character/storm`, `/tactics` or `/?collection=owned`, open the same page at its new address.
+- The header shows the current game's tabs and badge. On the home page it lists the games instead.
+- The footer also credits Blizzard Entertainment and Archon Studio.
+- Tests for which game a page belongs to.
+
 ## [3.19.0] - 2026-12-20
 
 ### Added

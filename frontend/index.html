@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0b0d13" />
     <meta
       name="description"
-      content="Marvel Crisis Protocol Character Viewer"
+      content="Tabletop miniatures collection tracker: Marvel: Crisis Protocol and StarCraft: The Miniatures Game"
     />
     <link rel="manifest" href="/manifest.json" />
     <script>
@@ -22,6 +22,10 @@
             ? "light"
             : "dark";
         document.documentElement.dataset.theme = theme;
+        // Each game has its own look (see games.ts and index.css). Set it before the first paint
+        // too, so a StarCraft page doesn't flash in another game's colours.
+        var game = location.pathname.match(/\/(mcp|starcraft)(\/|$)/);
+        document.documentElement.dataset.game = game ? game[1] : "home";
         if (theme === "light")
           document
             .querySelector('meta[name="theme-color"]')
@@ -32,9 +36,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
     />
-    <title>Crisis Protocol Roster</title>
+    <title>Tabletop Roster</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
