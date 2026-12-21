@@ -37,8 +37,8 @@ const starcraft: StarcraftData = {
   ...collected,
   // Each unit's photo (photos.ts); a variant card uses its base unit's.
   units: collected.units.map((u) => {
-    const image = photos[u.variantOf ?? u.index];
-    return image ? { ...u, image } : u;
+    const photo = photos[u.variantOf ?? u.index];
+    return photo ? { ...u, photo } : u;
   }),
   // The Mission and Deployment cards aren't in the Command Center data: see scenarios.ts.
   missions,

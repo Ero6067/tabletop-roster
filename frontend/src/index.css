@@ -2603,6 +2603,13 @@ a.builder__row-name:hover {
   background: #fff;
 }
 
+/* A battlefield scene fills the frame, like an MCP photo. */
+.char-card__art img.sc-photo--scene,
+.detail__art img.sc-photo--scene {
+  object-fit: cover;
+  background: none;
+}
+
 .sc-art {
   background:
     radial-gradient(

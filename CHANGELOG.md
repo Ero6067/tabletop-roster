@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.9.0] - 2026-12-21
+
+### Added
+- **Photos for the Purification units.** Stukov, Alarak, the Reaver, the Infested Marines and the Infested Goliath now have photos, as does the Tal'darim Pylon on Alarak's page, so 33 of the 35 roster units have one. The Purification Two-Player Starter Set isn't in Archon's shop yet, so these are the painted battlefield scenes from Archon's own preview articles, linked at the only size the site offers (1920 × 1080, about 190 to 460 KB each).
+  - A scene fills its frame instead of being fitted in on white, and where it has other miniatures in it, a `focus` point and zoom frame the unit, as `imageFocus` does for Crisis Protocol (Stukov stands among his Infested Marines, and the Infested Goliath beside a Terran one).
+  - Only the two units with no box yet (Infested Siege Tank and Infested Trooper) keep the placeholder. The Infested Missile Turret token isn't in any of Archon's photos.
+- The photo data check also makes sure a focus point is inside the photo.
+
 ## [4.8.0] - 2026-12-21
 
 ### Added

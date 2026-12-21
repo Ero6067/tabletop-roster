@@ -319,12 +319,14 @@ for (const c of crisisCards)
   }
   const unitIds = new Set(units.map((u) => u.index));
   // Photos: one per real unit (a variant card borrows its base unit's), linked from Archon's shop.
-  for (const [id, url] of Object.entries(scPhotos)) {
+  for (const [id, { src: url, focus }] of Object.entries(scPhotos)) {
     const u = units.find((x) => x.index === id);
     if (!u) fail(`StarCraft photo for "${id}"`, "no unit has that id");
     else if (u.variantOf) fail(`StarCraft ${u.name}`, `has its own photo, but a variant card uses ${u.variantOf}'s`);
     if (!url.startsWith("https://starcraft-tmg.com/files/"))
-      fail(`StarCraft photo for "${id}"`, "should link to a photo in Archon's shop");
+      fail(`StarCraft photo for "${id}"`, "should link to a photo on Archon's site");
+    if (focus && !(focus.x >= 0 && focus.x <= 100 && focus.y >= 0 && focus.y <= 100 && focus.zoom >= 1))
+      fail(`StarCraft photo for "${id}"`, "focus should be a point in the photo (0 to 100%) and a zoom of 1 or more");
   }
   const dice = /^\d\+$/;
   for (const u of units) {
@@ -464,6 +466,6 @@ if (problems.length) {
 }
 console.log(
   `All ${characters.length} characters (${stubs} still waiting for stat cards), ${tactics.length} tactic cards, ${crisisCards.length} crisis cards, ${crisisMaps.length} map cards and ${Object.keys(crisisPrintedMaps).length} printed maps look good. ` +
-    `StarCraft: ${starcraft.units.length} units (${starcraft.units.filter(scOnRoster).length} on the roster, ${starcraft.units.filter((u) => scOnRoster(u) && u.image).length} with photos), ${starcraft.cards.length} cards, ` +
+    `StarCraft: ${starcraft.units.length} units (${starcraft.units.filter(scOnRoster).length} on the roster, ${starcraft.units.filter((u) => scOnRoster(u) && u.photo).length} with photos), ${starcraft.cards.length} cards, ` +
     `${starcraft.missions.length} Missions and ${starcraft.deployments.length} Deployment maps look good.`,
 );

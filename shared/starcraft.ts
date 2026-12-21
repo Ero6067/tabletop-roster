@@ -91,9 +91,8 @@ export interface ScUnit {
   excludes: string[];
   /** For a unit card that uses another unit's models, like "Raptor (Zergling)": that unit's id. */
   variantOf: string | null;
-  /** A photo of the miniature from Archon's shop, if there is one (for a variant card, its base
-   * unit's photo). */
-  image?: string;
+  /** A photo of the miniatures from Archon, if there is one (for a variant card, its base unit's). */
+  photo?: ScPhoto;
   /** Ids of the boxes this unit's models come in (for a variant card, its base unit's boxes). */
   boxes: string[];
   /** Models I own, counted from the boxes I own. For a variant card, the models I built as it. */
@@ -106,6 +105,17 @@ export interface ScUnit {
   /** For a unit with variant cards: how many of its models I built as each variant. The rest are
    * built as the unit itself. */
   builtAs: ScBuild[];
+}
+
+/** A unit's photo from Archon's site. */
+export interface ScPhoto {
+  src: string;
+  /** A painted battlefield scene (from one of Archon's news articles) rather than a shop photo on
+   * white: it fills its frame instead of being fitted in on white. */
+  scene?: boolean;
+  /** For a scene with more than this unit in it: the unit's centre, in % of the photo, and how
+   * far to zoom in on it (1 = the whole photo). */
+  focus?: { x: number; y: number; zoom: number };
 }
 
 /** Models of a unit built as one of its variant cards, like 12 Zerglings built as Raptors. */
