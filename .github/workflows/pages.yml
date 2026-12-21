@@ -1,4 +1,4 @@
-# Publishes the app to GitHub Pages (https://ero6067.github.io/crisis-protocol/) on every push to main.
+# Publishes the app to GitHub Pages (https://ero6067.github.io/tabletop-roster/) on every push to main.
 # The site is static: the build includes the character and tactic data as JSON, so no server is needed.
 # Needs Settings → Pages → Source set to "GitHub Actions" (once).
 name: Deploy to GitHub Pages

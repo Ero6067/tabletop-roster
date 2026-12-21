@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.5.3] - 2026-12-21
+
+### Changed
+- **The repository is now `tabletop-roster`**, to match the app's name and its focus on more than one game. The live site moved with it, to https://ero6067.github.io/tabletop-roster/, and the old address, ero6067.github.io/crisis-protocol/, no longer works. The base path, links and badges point at the new name.
+
 ## [4.5.2] - 2026-12-21
 
 ### Changed

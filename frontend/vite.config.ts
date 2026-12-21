@@ -8,7 +8,7 @@ import starcraft from "../backend/data/starcraft/index.ts";
 // The production build is a static site for GitHub Pages, so it can't call the Express API.
 // This writes the same data the API serves into the build as data/characters.json,
 // data/tactics.json, data/crisis.json and data/starcraft.json, and copies index.html to 404.html so links straight to a page
-// (e.g. /crisis-protocol/character/hulk) still open the app.
+// (e.g. /tabletop-roster/mcp/character/hulk) still open the app.
 const staticSite = (): Plugin => ({
   name: "static-site",
   apply: "build",
@@ -35,10 +35,10 @@ const staticSite = (): Plugin => ({
 });
 
 // Dev server on :3000, sending /api requests to the Express backend on :5000.
-// Builds (and `npm run preview` of a build) are served from https://ero6067.github.io/crisis-protocol/,
+// Builds (and `npm run preview` of a build) are served from https://ero6067.github.io/tabletop-roster/,
 // hence the base path.
 export default defineConfig(({ command, isPreview }) => ({
-  base: command === "build" || isPreview ? "/crisis-protocol/" : "/",
+  base: command === "build" || isPreview ? "/tabletop-roster/" : "/",
   plugins: [react(), staticSite()],
   server: {
     port: 3000,

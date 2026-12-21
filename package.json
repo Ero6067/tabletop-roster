@@ -1,7 +1,7 @@
 {
-  "name": "crisis-protocol",
-  "version": "4.5.2",
-  "description": "Marvel: Crisis Protocol collection tracker and character reference (React + Express)",
+  "name": "tabletop-roster",
+  "version": "4.5.3",
+  "description": "Tabletop Roster: a collection tracker and reference for Marvel: Crisis Protocol and StarCraft: The Miniatures Game (React + Express)",
   "main": "backend/server.ts",
   "type": "module",
   "dependencies": {
@@ -19,14 +19,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ero6067/crisis-protocol.git"
+    "url": "git+https://github.com/Ero6067/tabletop-roster.git"
   },
   "author": "Kris Lafrance",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Ero6067/crisis-protocol/issues"
+    "url": "https://github.com/Ero6067/tabletop-roster/issues"
   },
-  "homepage": "https://ero6067.github.io/crisis-protocol/",
+  "homepage": "https://ero6067.github.io/tabletop-roster/",
   "devDependencies": {
     "@types/express": "^4.17.25",
     "@types/node": "^26.6.11",

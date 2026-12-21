@@ -1,9 +1,9 @@
 # Tabletop Roster
 
-[![Check](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml/badge.svg)](https://github.com/Ero6067/crisis-protocol/actions/workflows/check.yml)
-[![Deploy](https://github.com/Ero6067/crisis-protocol/actions/workflows/pages.yml/badge.svg)](https://github.com/Ero6067/crisis-protocol/actions/workflows/pages.yml)
+[![Check](https://github.com/Ero6067/tabletop-roster/actions/workflows/check.yml/badge.svg)](https://github.com/Ero6067/tabletop-roster/actions/workflows/check.yml)
+[![Deploy](https://github.com/Ero6067/tabletop-roster/actions/workflows/pages.yml/badge.svg)](https://github.com/Ero6067/tabletop-roster/actions/workflows/pages.yml)
 
-**Live site: https://ero6067.github.io/crisis-protocol/**
+**Live site: https://ero6067.github.io/tabletop-roster/**
 
 A collection tracker for the tabletop miniatures games I play. The home page has a tile for each game with what I own and have painted.
 
@@ -99,11 +99,11 @@ The site opens at http://localhost:3000, and the API runs at http://localhost:50
 | `npm run check` | Type-check, data check and tests: run this before committing |
 | `npm test` | Runs only the tests |
 | `npm run build --prefix frontend` | Builds the static site into `frontend/dist`, with the data as `data/characters.json` and `data/tactics.json` |
-| `npm run preview --prefix frontend` | Serves that build at http://localhost:4173/crisis-protocol/, as it will look on GitHub Pages |
+| `npm run preview --prefix frontend` | Serves that build at http://localhost:4173/tabletop-roster/, as it will look on GitHub Pages |
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The repository's **Settings → Pages → Source** must be set to **GitHub Actions**. The site lives under `/crisis-protocol/`, which `frontend/vite.config.ts` sets as the base path, and a copy of `index.html` saved as `404.html` lets links straight to a character or card page open the app.
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The repository's **Settings → Pages → Source** must be set to **GitHub Actions**. The site lives under `/tabletop-roster/`, which `frontend/vite.config.ts` sets as the base path, and a copy of `index.html` saved as `404.html` lets links straight to a character or card page open the app.
 
 While developing, the site reads from the API, which has three routes: `/api/characters` returns every character, `/api/characters/:id` returns one (or a 404 if the id is unknown), `/api/tactics` returns every Team Tactic card, and `/api/crisis` returns every Crisis Card.
 

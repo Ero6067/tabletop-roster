@@ -237,7 +237,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    // "/crisis-protocol/" on GitHub Pages, "/" in development.
+    // "/tabletop-roster/" on GitHub Pages, "/" in development.
     basename: import.meta.env.BASE_URL,
   },
 );
