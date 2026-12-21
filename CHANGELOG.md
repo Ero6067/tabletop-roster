@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.10.1] - 2026-12-21
+
+### Added
+- **Project instructions** (`CLAUDE.md`), which Claude Code reads at the start of every session here: how to run and check the project, the changelog and version rules, where data comes from and how it's credited, and the git and publishing steps. Personal instructions, such as how to explain changes, give feedback and research, go in `CLAUDE.local.md`, which `.gitignore` keeps out of the repo.
+
 ## [4.10.0] - 2026-12-21
 
 ### Changed
