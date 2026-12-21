@@ -5,7 +5,8 @@ import tactics from "./data/tactics.ts";
 import crisisCards from "./data/crisis.ts";
 import starcraft from "./data/starcraft/index.ts";
 
-dotenv.config();
+// quiet: dotenv 17+ logs a line on every start; keep the console clean.
+dotenv.config({ quiet: true });
 
 const app = express();
 

@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.5.6] - 2026-12-21
+
+### Changed
+- **Updated every package to its latest version.** The app looks and works the same.
+  - **Major versions:** React Router 7 → 8 (moves between pages), Express 4 → 5 (the dev API server), and dotenv 15 → 18 (reads an optional `.env` file). This app doesn't use any of the features these versions removed. dotenv now prints a line on every start, so the server asks it to stay quiet.
+  - **Smaller updates:** Vite 8.4.5, TypeScript 7.1.2, `@types/express` 5, `@types/node` and `@types/react`.
+- The update also clears 12 known security issues (one critical) in Express 4's older dependencies. These only affected the dev server, not the live site. Two moderate ones remain in `minimatch`, a file-matching helper that `nodemon` uses. No newer `nodemon` fixes them yet, and they only affect the file patterns in our own `nodemon.json`.
+
+## [4.5.5] - 2026-12-21
+
+### Changed
+- **Updated the dev tools** that `npm run dev` uses: `concurrently` 7.0.0 → 10.1.0 (runs the server and the client side by side) and `nodemon` 2.0.15 → 3.1.14 (restarts the server when backend files change). The old `concurrently` launched programs through `spawn-command`, which uses a Node feature that's being removed (`util._extend`), so every dev start printed a deprecation warning. The new version no longer uses it. The app itself is unchanged.
+
 ## [4.5.4] - 2026-12-21
 
 ### Fixed
