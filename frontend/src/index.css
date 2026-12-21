@@ -2589,10 +2589,18 @@ a.builder__row-name:hover {
   --minerals: #5fd0ff;
 }
 
-/* Roster tile: a wide art panel (photos come later) with a faction-coloured edge. */
+/* Roster tile: a wide art panel with a faction-coloured edge. */
 .sc-card .char-card__art {
   aspect-ratio: 16 / 10;
   border-bottom: 3px solid var(--faction);
+}
+
+/* Archon's photos are square on white: fill the frame white and fit the whole photo in, so a
+   wide tile doesn't crop the miniatures. The photo keeps a little white around it either way. */
+.char-card__art img.sc-photo,
+.detail__art img.sc-photo {
+  object-fit: contain;
+  background: #fff;
 }
 
 .sc-art {

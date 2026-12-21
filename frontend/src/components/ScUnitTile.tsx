@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { initials } from "../utils";
+import ScUnitArt from "./ScUnitArt";
 import { minerals } from "../scRoster";
 import type { ScUnit } from "../../../shared/starcraft";
 
@@ -13,7 +13,7 @@ interface Props {
   hideOwned?: boolean;
 }
 
-// One unit on the StarCraft roster: faction-coloured art panel (photos come later), its cost in
+// One unit on the StarCraft roster: its photo on a faction-coloured edge, its cost in
 // minerals, and the stats you look up most.
 const ScUnitTile = ({ unit: u, variants, from, hideOwned = false }: Props) => (
   <Link
@@ -23,24 +23,31 @@ const ScUnitTile = ({ unit: u, variants, from, hideOwned = false }: Props) => (
     aria-label={`${u.name}, ${u.faction} ${u.slot}, ${minerals(u)} minerals`}
   >
     <div className="char-card__art sc-card__art">
-      <div className="art-placeholder sc-art" aria-hidden="true">
-        {initials(u.name)}
-      </div>
+      <ScUnitArt unit={u} />
       <div className="sc-cost" title="Minerals for the smallest squad">
         <small>Minerals</small>
         {minerals(u)}
       </div>
       <div className="status-flags">
         {!hideOwned && u.owned > 0 && (
-          <span className="flag flag--owned">{u.owned} {u.owned === 1 ? "model" : "models"}</span>
+          <span className="flag flag--owned">
+            {u.owned} {u.owned === 1 ? "model" : "models"}
+          </span>
         )}
-        {u.owned > 0 && u.painted === u.owned && <span className="flag flag--painted">Painted</span>}
+        {u.owned > 0 && u.painted === u.owned && (
+          <span className="flag flag--painted">Painted</span>
+        )}
         {u.preordered > 0 && (
-          <span className="flag flag--preorder" title={`${u.preordered} ${u.preordered === 1 ? "model" : "models"} on preorder`}>
+          <span
+            className="flag flag--preorder"
+            title={`${u.preordered} ${u.preordered === 1 ? "model" : "models"} on preorder`}
+          >
             Preorder
           </span>
         )}
-        {!u.boxes.length && <span className="flag flag--pending">No box yet</span>}
+        {!u.boxes.length && (
+          <span className="flag flag--pending">No box yet</span>
+        )}
         {u.unique && <span className="flag flag--unique">Unique</span>}
       </div>
     </div>
@@ -55,7 +62,10 @@ const ScUnitTile = ({ unit: u, variants, from, hideOwned = false }: Props) => (
           {variants > 0 && ` · +${variants} variant${variants > 1 ? "s" : ""}`}
         </span>
       </div>
-      <div className="mini-stats sc-mini-stats" aria-label="HP, armour, evade and speed">
+      <div
+        className="mini-stats sc-mini-stats"
+        aria-label="HP, armour, evade and speed"
+      >
         <div className="mini-stat">
           <b>{u.stats.hp}</b>
           <span>HP</span>

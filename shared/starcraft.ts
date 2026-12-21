@@ -91,6 +91,9 @@ export interface ScUnit {
   excludes: string[];
   /** For a unit card that uses another unit's models, like "Raptor (Zergling)": that unit's id. */
   variantOf: string | null;
+  /** A photo of the miniature from Archon's shop, if there is one (for a variant card, its base
+   * unit's photo). */
+  image?: string;
   /** Ids of the boxes this unit's models come in (for a variant card, its base unit's boxes). */
   boxes: string[];
   /** Models I own, counted from the boxes I own. For a variant card, the models I built as it. */

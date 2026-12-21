@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.8.0] - 2026-12-21
+
+### Added
+- **StarCraft unit photos.** 28 of the 35 units on the roster now show a photo of their painted miniatures, on their roster tile and their page, picked from the galleries in Archon's own shop (`backend/data/starcraft/photos.ts`). They're linked from the shop at its 736px gallery size (about 35 to 105 KB each) rather than copied into the repo, like the Crisis Protocol photos. The shop's photos are square on white, so the frame turns white and fits the whole photo in, rather than cropping the miniatures to the wide tile.
+  - A token or second miniature that comes with a hero, like the Pylon with Artanis or the Omega Worm with Kerrigan, uses its box's photo, which shows both, and a variant card like Raptor (Zergling) uses its base unit's.
+  - The 7 without one are the units only in the Purification Two-Player Starter Set (which isn't in Archon's shop yet) and the two with no box yet. They keep the faction-coloured placeholder, which also stands in if a photo ever fails to load.
+- A data check that each photo belongs to a real unit (not a variant card) and links to Archon's shop. The check's summary says how many roster units have photos.
+
 ## [4.7.0] - 2026-12-21
 
 ### Added

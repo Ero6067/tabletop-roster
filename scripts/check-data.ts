@@ -23,6 +23,7 @@ import type {
 import { isGrunt } from "../shared/grunts.ts";
 import starcraft from "../backend/data/starcraft/index.ts";
 import scCollection from "../backend/data/starcraft/collection.ts";
+import scPhotos from "../backend/data/starcraft/photos.ts";
 import { scOnRoster } from "../shared/starcraft.ts";
 
 const problems: string[] = [];
@@ -317,6 +318,14 @@ for (const c of crisisCards)
     ids.add(x.index);
   }
   const unitIds = new Set(units.map((u) => u.index));
+  // Photos: one per real unit (a variant card borrows its base unit's), linked from Archon's shop.
+  for (const [id, url] of Object.entries(scPhotos)) {
+    const u = units.find((x) => x.index === id);
+    if (!u) fail(`StarCraft photo for "${id}"`, "no unit has that id");
+    else if (u.variantOf) fail(`StarCraft ${u.name}`, `has its own photo, but a variant card uses ${u.variantOf}'s`);
+    if (!url.startsWith("https://starcraft-tmg.com/files/"))
+      fail(`StarCraft photo for "${id}"`, "should link to a photo in Archon's shop");
+  }
   const dice = /^\d\+$/;
   for (const u of units) {
     const w = `StarCraft ${u.name}`;
@@ -455,6 +464,6 @@ if (problems.length) {
 }
 console.log(
   `All ${characters.length} characters (${stubs} still waiting for stat cards), ${tactics.length} tactic cards, ${crisisCards.length} crisis cards, ${crisisMaps.length} map cards and ${Object.keys(crisisPrintedMaps).length} printed maps look good. ` +
-    `StarCraft: ${starcraft.units.length} units (${starcraft.units.filter(scOnRoster).length} on the roster), ${starcraft.cards.length} cards, ` +
+    `StarCraft: ${starcraft.units.length} units (${starcraft.units.filter(scOnRoster).length} on the roster, ${starcraft.units.filter((u) => scOnRoster(u) && u.image).length} with photos), ${starcraft.cards.length} cards, ` +
     `${starcraft.missions.length} Missions and ${starcraft.deployments.length} Deployment maps look good.`,
 );

@@ -1,6 +1,12 @@
+import ScUnitArt from "../components/ScUnitArt";
 import { useEffect } from "react";
-import { Link, Navigate, useLoaderData, useLocation, useParams } from "react-router";
-import { initials } from "../utils";
+import {
+  Link,
+  Navigate,
+  useLoaderData,
+  useLocation,
+  useParams,
+} from "react-router";
 import { SC_FACTIONS, SC_SLOTS, squadText } from "../scRoster";
 import {
   builtAsSelf,
@@ -35,11 +41,15 @@ const upgradeText = (c: ScUpgradeCost) =>
 const WeaponBlock = ({ weapon: w }: { weapon: ScWeapon }) => {
   const melee = w.range === "E";
   return (
-    <div className={`attack sc-weapon ${melee ? "sc-weapon--melee" : "sc-weapon--ranged"}`}>
+    <div
+      className={`attack sc-weapon ${melee ? "sc-weapon--melee" : "sc-weapon--ranged"}`}
+    >
       <div className="attack__top">
         <div>
           <span className="attack__name">{w.name}</span>
-          <span className="attack__type">{melee ? "Close combat" : "Ranged"}</span>
+          <span className="attack__type">
+            {melee ? "Close combat" : "Ranged"}
+          </span>
           <span className="sc-weapon__target">vs {w.target}</span>
         </div>
         <dl className="attack__nums">
@@ -111,14 +121,23 @@ const StatRow = ({ unit: u }: { unit: ScUnit }) => {
     ["Armour", u.stats.armour],
     ["Evade", u.stats.evade],
     ["Speed", u.stats.speed],
-    ...(u.stats.shield !== null ? [["Shield", u.stats.shield] as [string, number]] : []),
-    ...(u.stats.size !== null ? [["Size", u.stats.size] as [string, number]] : []),
-    ...(u.combatRange !== null ? [["Combat range", `${u.combatRange}"`] as [string, string]] : []),
+    ...(u.stats.shield !== null
+      ? [["Shield", u.stats.shield] as [string, number]]
+      : []),
+    ...(u.stats.size !== null
+      ? [["Size", u.stats.size] as [string, number]]
+      : []),
+    ...(u.combatRange !== null
+      ? [["Combat range", `${u.combatRange}"`] as [string, string]]
+      : []),
   ];
   return (
     <div className="stat-row sc-stat-row">
       {stats.map(([label, value]) => (
-        <div key={label} className={`stat ${label === "Shield" ? "stat--shield" : ""}`}>
+        <div
+          key={label}
+          className={`stat ${label === "Shield" ? "stat--shield" : ""}`}
+        >
           <b>{value}</b>
           <span>{label}</span>
         </div>
@@ -142,7 +161,13 @@ const Squads = ({ unit: u }: { unit: ScUnit }) => (
       <tbody>
         {u.squads.map((s, i) => (
           <tr key={i}>
-            <th scope="row">{u.squads.length === 1 ? "Only size" : i === 0 ? "Small" : "Large"}</th>
+            <th scope="row">
+              {u.squads.length === 1
+                ? "Only size"
+                : i === 0
+                  ? "Small"
+                  : "Large"}
+            </th>
             <td>{s.models}</td>
             <td className="sc-minerals">{s.minerals}</td>
             <td>{s.supply}</td>
@@ -153,7 +178,9 @@ const Squads = ({ unit: u }: { unit: ScUnit }) => (
     {u.supplyChart.length > 1 && (
       <p className="side-note">
         Supply as models are lost:{" "}
-        {u.supplyChart.map((c) => `${c.models} models → ${c.supply}`).join(" · ")}
+        {u.supplyChart
+          .map((c) => `${c.models} models → ${c.supply}`)
+          .join(" · ")}
       </p>
     )}
   </div>
@@ -213,8 +240,11 @@ const ExtraUnit = ({ unit: u, note }: { unit: ScUnit; note: string }) => (
       <span className="sc-extra__name">{u.name}</span>
       <span className="sc-extra__meta">
         {note}
-        {u.variantOf && u.owned > 0 && ` · ${u.owned} built${u.painted ? `, ${u.painted} painted` : ""}`}
-        {u.slot !== "Other" && ` · ${u.slot} · ${u.squads.map((s) => `${s.models} for ${s.minerals}`).join(" / ")} minerals`}
+        {u.variantOf &&
+          u.owned > 0 &&
+          ` · ${u.owned} built${u.painted ? `, ${u.painted} painted` : ""}`}
+        {u.slot !== "Other" &&
+          ` · ${u.slot} · ${u.squads.map((s) => `${s.models} for ${s.minerals}`).join(" / ")} minerals`}
       </span>
     </summary>
     <div className="sc-extra__body">
@@ -240,7 +270,15 @@ const rosterOrder = (units: ScUnit[]) =>
 const boxNotes = (b: ScBox, faction: ScFaction): string[] =>
   [b.note, b.factionNotes?.[faction]].filter((n): n is string => !!n);
 
-const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; boxes: ScBox[] }) => {
+const Collection = ({
+  unit: u,
+  units,
+  boxes,
+}: {
+  unit: ScUnit;
+  units: ScUnit[];
+  boxes: ScBox[];
+}) => {
   const mine = boxes.filter((b) => u.boxes.includes(b.index));
   const id = u.variantOf ?? u.index;
   const squads = squadText(u, u.owned);
@@ -250,7 +288,10 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
   const builds = u.builtAs.length
     ? [
         { unit: u, ...self },
-        ...u.builtAs.map((b) => ({ ...b, unit: units.find((x) => x.index === b.unit)! })),
+        ...u.builtAs.map((b) => ({
+          ...b,
+          unit: units.find((x) => x.index === b.unit)!,
+        })),
       ]
     : [];
   return (
@@ -258,10 +299,18 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
       <h2 id="h-collection">Collection</h2>
       <div className="collection-row">
         <span className={`collection-pill owned ${u.owned ? "is-yes" : ""}`}>
-          {u.owned ? `✓ ${u.owned} ${u.owned === 1 ? "model" : "models"}` : "Not owned"}
+          {u.owned
+            ? `✓ ${u.owned} ${u.owned === 1 ? "model" : "models"}`
+            : "Not owned"}
         </span>
-        <span className={`collection-pill painted ${u.owned && u.painted === u.owned ? "is-yes" : ""}`}>
-          {!u.owned ? "Unpainted" : u.painted === u.owned ? "✓ All painted" : `${u.painted} of ${u.owned} painted`}
+        <span
+          className={`collection-pill painted ${u.owned && u.painted === u.owned ? "is-yes" : ""}`}
+        >
+          {!u.owned
+            ? "Unpainted"
+            : u.painted === u.owned
+              ? "✓ All painted"
+              : `${u.painted} of ${u.owned} painted`}
         </span>
         {u.preordered > 0 && (
           <span className="collection-pill preorder is-yes">
@@ -285,7 +334,9 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
                 <th scope="row">{b.unit.name}</th>
                 <td>{b.models}</td>
                 <td>{b.painted}</td>
-                <td className="sc-builds__squads">{squadText(b.unit, b.models) || "–"}</td>
+                <td className="sc-builds__squads">
+                  {squadText(b.unit, b.models) || "–"}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -294,7 +345,9 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
       {u.owned > 0 && squads && !builds.length && (
         <p className="sc-squad-count">
           Enough for <strong>{squads}</strong>
-          {u.painted > 0 && u.painted < u.owned && paintedSquads && <> · painted: {paintedSquads}</>}
+          {u.painted > 0 && u.painted < u.owned && paintedSquads && (
+            <> · painted: {paintedSquads}</>
+          )}
         </p>
       )}
       {mine.length ? (
@@ -313,7 +366,9 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
                 <th scope="row">
                   {b.name}
                   {b.preordered > 0 && (
-                    <span className="flag flag--preorder">{b.preordered} on preorder</span>
+                    <span className="flag flag--preorder">
+                      {b.preordered} on preorder
+                    </span>
                   )}
                   {boxNotes(b, u.faction).map((n) => (
                     <small key={n}>{n}</small>
@@ -327,7 +382,9 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
           </tbody>
         </table>
       ) : (
-        <p className="side-note">Archon hasn't listed a box for this unit yet.</p>
+        <p className="side-note">
+          Archon hasn't listed a box for this unit yet.
+        </p>
       )}
     </section>
   );
@@ -343,7 +400,9 @@ const ScUnitScreen = () => {
 
   // A link to a variant or token (#card-…) opens its folded panel and scrolls to it.
   useEffect(() => {
-    const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    const el = location.hash
+      ? document.getElementById(location.hash.slice(1))
+      : null;
     if (el instanceof HTMLDetailsElement) {
       el.open = true;
       el.scrollIntoView({ block: "start" });
@@ -355,7 +414,11 @@ const ScUnitScreen = () => {
     const host = unit.variantOf ?? summonersOf(unit, units)[0]?.index;
     if (host)
       return (
-        <Navigate to={`/starcraft/unit/${host}#card-${unit.index}`} state={location.state} replace />
+        <Navigate
+          to={`/starcraft/unit/${host}#card-${unit.index}`}
+          state={location.state}
+          replace
+        />
       );
   }
 
@@ -389,9 +452,11 @@ const ScUnitScreen = () => {
       <div className="detail">
         <div>
           <div className="detail__art sc-detail-art">
-            <div className="art-placeholder sc-art" aria-hidden="true" style={{ fontSize: "8rem" }}>
-              {initials(unit.name)}
-            </div>
+            <ScUnitArt
+              unit={unit}
+              alt={`${unit.name} miniatures`}
+              placeholderSize="8rem"
+            />
           </div>
         </div>
 
@@ -403,12 +468,16 @@ const ScUnitScreen = () => {
             </span>
             <h1>{unit.name}</h1>
             {unit.subFactions.length > 0 && (
-              <p className="alias">Only with the {unit.subFactions.join(" or ")} Faction Card</p>
+              <p className="alias">
+                Only with the {unit.subFactions.join(" or ")} Faction Card
+              </p>
             )}
             {unit.excludes.length > 0 && (
               <p className="alias">
                 Can't be in the same army as{" "}
-                {unit.excludes.map((x) => units.find((u) => u.index === x)?.name ?? x).join(", ")}
+                {unit.excludes
+                  .map((x) => units.find((u) => u.index === x)?.name ?? x)
+                  .join(", ")}
               </p>
             )}
           </div>
@@ -421,13 +490,18 @@ const ScUnitScreen = () => {
             <section className="section panel" aria-labelledby="h-variants">
               <h2 id="h-variants">Variant cards</h2>
               <p className="side-note">
-                These unit cards use the {unit.name}'s models. Models you build as one count for that card; the rest count as the {unit.name}.
+                These unit cards use the {unit.name}'s models. Models you build
+                as one count for that card; the rest count as the {unit.name}.
               </p>
               {variants.map((v) => (
                 <ExtraUnit
                   key={v.index}
                   unit={v}
-                  note={v.subFactions.length ? `Only with ${v.subFactions.join(" or ")}` : "Any army"}
+                  note={
+                    v.subFactions.length
+                      ? `Only with ${v.subFactions.join(" or ")}`
+                      : "Any army"
+                  }
                 />
               ))}
             </section>
@@ -436,7 +510,10 @@ const ScUnitScreen = () => {
           {tokens.length > 0 && (
             <section className="section panel" aria-labelledby="h-tokens">
               <h2 id="h-tokens">Tokens</h2>
-              <p className="side-note">Put into play by this unit{variants.length ? " or its variants" : ""}.</p>
+              <p className="side-note">
+                Put into play by this unit
+                {variants.length ? " or its variants" : ""}.
+              </p>
               {tokens.map((t) => (
                 <ExtraUnit
                   key={t.index}
@@ -453,7 +530,11 @@ const ScUnitScreen = () => {
 
       <nav className="prev-next" aria-label="Browse units">
         {prev ? (
-          <Link to={`/starcraft/unit/${prev.index}`} state={location.state} className="panel prev">
+          <Link
+            to={`/starcraft/unit/${prev.index}`}
+            state={location.state}
+            className="panel prev"
+          >
             <small>← Previous · {prev.faction}</small>
             <span>{prev.name}</span>
           </Link>
@@ -461,7 +542,11 @@ const ScUnitScreen = () => {
           <span />
         )}
         {next && (
-          <Link to={`/starcraft/unit/${next.index}`} state={location.state} className="panel next">
+          <Link
+            to={`/starcraft/unit/${next.index}`}
+            state={location.state}
+            className="panel next"
+          >
             <small>Next · {next.faction} →</small>
             <span>{next.name}</span>
           </Link>

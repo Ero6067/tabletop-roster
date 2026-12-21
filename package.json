@@ -1,6 +1,6 @@
 {
   "name": "tabletop-roster",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "description": "Tabletop Roster: a collection tracker and reference for Marvel: Crisis Protocol and StarCraft: The Miniatures Game (React + Express)",
   "main": "backend/server.ts",
   "type": "module",
