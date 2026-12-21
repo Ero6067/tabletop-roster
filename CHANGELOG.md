@@ -8,6 +8,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.5.1] - 2026-12-21
+
+### Changed
+- **Faster StarCraft pages.** Only the Crisis Protocol pages and the home page load the Crisis Protocol character list now. Before, every page downloaded it first, even StarCraft pages that never use it: about 85 KB compressed (650 KB of data) saved on each visit to a StarCraft page.
+- **Each page downloads only its own screen.** The app's script is split by page, so the main download is 103 KB compressed instead of 118 KB, and each screen (the List Builder is the biggest, at about 5 KB) loads alongside its page's data.
+
 ## [4.5.0] - 2026-12-21
 
 ### Added

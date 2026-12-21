@@ -1,4 +1,4 @@
-// Loads the character list for the whole app, and the Team Tactic and Crisis cards for their pages, once per visit.
+// Loads each game's data for the pages that use it, once per visit.
 // In development they come from the Express API; the built site (GitHub Pages) has no
 // server, so it reads the copies the build writes to data/*.json.
 import { useRouteLoaderData } from "react-router";
@@ -13,7 +13,8 @@ const dataUrl = (name: "characters" | "tactics" | "crisis" | "starcraft"): strin
 
 let request: Promise<Character[]> | null = null;
 
-/** Route loader for the root route. Fetches the characters the first time, then reuses the result. */
+/** Route loader for the Crisis Protocol pages. Fetches the characters the first time, then reuses
+ * the result. */
 export const charactersLoader = (): Promise<Character[]> => {
   request ??= fetch(dataUrl("characters"))
     .then((res) => {
@@ -27,11 +28,11 @@ export const charactersLoader = (): Promise<Character[]> => {
   return request;
 };
 
-/** The character list, for any screen under the root route. */
+/** The character list, for any Crisis Protocol screen (under /mcp). */
 export const useCharacters = (): Character[] => {
-  const characters = useRouteLoaderData<typeof charactersLoader>("root");
+  const characters = useRouteLoaderData<typeof charactersLoader>("mcp");
   if (!characters)
-    throw new Error("useCharacters must be used under the root route");
+    throw new Error("useCharacters must be used under the /mcp route");
   return characters;
 };
 
@@ -86,3 +87,10 @@ export const starcraftLoader = (): Promise<StarcraftData> => {
     });
   return starcraftRequest;
 };
+
+/** Route loader for the home page: both games, for their collection stats. */
+export const homeLoader = (): Promise<{ characters: Character[]; starcraft: StarcraftData }> =>
+  Promise.all([charactersLoader(), starcraftLoader()]).then(([characters, starcraft]) => ({
+    characters,
+    starcraft,
+  }));

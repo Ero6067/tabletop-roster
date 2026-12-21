@@ -1,5 +1,5 @@
 import { Link, Navigate, useLoaderData, useLocation } from "react-router";
-import { useCharacters, type starcraftLoader } from "../data";
+import type { homeLoader } from "../data";
 import { scOnRoster } from "../../../shared/starcraft";
 import { onRoster } from "../../../shared/forms.ts";
 import { isYes, imageSrc } from "../utils";
@@ -13,8 +13,8 @@ const SHOWCASE = 5;
 // The home page: one showcase tile per game, with what's in the collection so far.
 const GamesScreen = () => {
   const { search } = useLocation();
-  const characters = useCharacters();
-  const { units, boxes } = useLoaderData<typeof starcraftLoader>();
+  const { characters, starcraft } = useLoaderData<typeof homeLoader>();
+  const { units, boxes } = starcraft;
 
   // Old links to the Crisis Protocol roster, like "/?collection=owned", now live under /mcp.
   if (search) return <Navigate to={`/mcp${search}`} replace />;
