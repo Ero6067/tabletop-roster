@@ -8,17 +8,17 @@
 A collection tracker for the tabletop miniatures games I play. The home page has a tile for each game with what I own and have painted.
 
 - **Marvel: Crisis Protocol** (Atomic Mass Games): a full character reference, at `/mcp`.
-- **StarCraft: The Miniatures Game** (Archon Studio): a unit roster, at `/starcraft`.
+- **StarCraft: The Miniatures Game** (Archon Studio): a unit roster and card reference, at `/starcraft`.
 
 Links from before the move, like `/character/storm`, still work and open the same page under `/mcp`.
 
 ### StarCraft: The Miniatures Game
 
-It lists every Terran, Zerg and Protoss unit (35 so far) with its stats, squad sizes, minerals and supply, weapons and abilities, and tracks how many of each box I own and have painted, and which I have on preorder. From what's in each box, it works out how many models of each unit I have and how many squads they make, including how many I built as each variant card. Variant cards that use another unit's models, like Raptor (Zergling), and tokens a unit summons, like the Raven's Auto-Turret, are shown on that unit's page. Photos are still to come.
+It lists every Terran, Zerg and Protoss unit (35 so far) with its stats, squad sizes, minerals and supply, weapons and abilities, and tracks how many of each box I own and have painted, and which I have on preorder. From what's in each box, it works out how many models of each unit I have and how many squads they make, including how many I built as each variant card. Variant cards that use another unit's models, like Raptor (Zergling), and tokens a unit summons, like the Raven's Auto-Turret, are shown on that unit's page. Photos are still to come. It also has every Faction Card, Tactical Card, Mission and Deployment, with each Deployment's map redrawn from the card.
 
 ### Marvel: Crisis Protocol
 
-It lists every released character (241 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. Grunt units, alternate forms like Wasp (Tiny), and Iron Man (Hulkbuster), whom the Hulkbuster places into play, are shown on the page of the character they belong to. It also tracks which Team Tactic and Crisis cards I own.
+It lists every released character (241 so far) with its pack, photo, stats, affiliations, attacks and superpowers, and tracks which miniatures I own and have painted. Grunt units, alternate forms like Wasp (Tiny), and Iron Man (Hulkbuster), whom the Hulkbuster places into play, are shown on the page of the character they belong to. It also tracks which Team Tactic and Crisis cards I own, and draws every Crisis Card's map.
 
 ## Features
 
@@ -35,6 +35,12 @@ It lists every released character (241 so far) with its pack, photo, stats, affi
 - Switch between photo tiles and a compact list. The app remembers your choice.
 - Filters are kept in the address bar, so a filtered view can be bookmarked, and "Back to roster" returns to the same list.
 - A header tab jumps straight to **My Collection**. The Collection filter can also show owned models that aren't painted yet, or characters I don't own yet.
+
+**StarCraft cards and scenarios**
+
+- **Faction Cards** (12) and **Tactical Cards** (47): each card's faction, Vespene Gas cost, the army slots it adds and its effects, colour-coded by timing like unit abilities. Search, filter by faction or by the Faction Card a Tactical Card is limited to, and sort by gas.
+- A Faction Card's page lists the units, free tokens and Tactical Cards only its army can take.
+- **Scenarios**: every Mission (8) with its Standard Engagement and Skirmish Level sides next to each other, and every Deployment Card (7, each with a 54×36″ and a 36×36″ map). Each map is drawn to scale with both deployment zones and the numbered Mission Markers, plus a table of where each marker goes.
 
 **Everywhere**
 
@@ -61,6 +67,7 @@ It lists every released character (241 so far) with its pack, photo, stats, affi
 - Each card's type (**Extract** in red, **Secure** in blue, as printed), Threat, pack, setup, scoring and rules, and which map card it uses, where known.
 - Search by name, token, rule, pack or format ("Extended"), filter by type and owned status, and switch between card tiles and a compact list.
 - Click a card for its own page, and Previous / Next to step through the cards.
+- Every card shows its map, whether a lettered map card (A to L) or printed on the card, redrawn to scale with the map card's range rulers and numbered tokens, and a table of where each token goes.
 
 **List Builder**
 
@@ -115,22 +122,26 @@ backend/
   data/characters.ts   every character's card data
   data/tactics.ts      every Team Tactic card
   data/crisis.ts       every Crisis Card
+  data/crisisMaps.ts   where the tokens go on Crisis Maps A to L, measured from the map cards
+  data/crisisPrintedMaps.ts  the same for the maps printed on the newer Crisis Cards
   data/collection/     which characters I own and have painted, and which Team Tactic and Crisis Cards I own; each data file above joins its own on
-  data/starcraft/      StarCraft: the official data (source/), what's in each box (boxes.ts), how many boxes I own and have painted, and what I built the models as (collection.ts), and all of it put together (index.ts)
+  data/starcraft/      StarCraft: the official data (source/), what's in each box (boxes.ts), how many boxes I own and have painted, and what I built the models as (collection.ts), the Mission and Deployment cards (scenarios.ts), and all of it put together (index.ts)
 shared/types.ts        the shape of a character, a tactic card and a crisis card, used by both backend and frontend
 shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability) and finds who it belongs to
 shared/forms.ts        how the app spots alternate forms (like Wasp (Tiny)) and reserves (Iron Man (Hulkbuster)), and who they belong to
-shared/starcraft.ts    the shape of a StarCraft unit and card, the import from the official data, and how variants and tokens link to their unit
+shared/crisisMap.ts    the shape of a Crisis Card map and how its range rulers measure
+shared/starcraft.ts    the shape of a StarCraft unit, card, Mission and Deployment, the import from the official data, and how variants and tokens link to their unit
 frontend/src/
   games.ts             the games the app tracks: name, where their pages live, and their header tabs
   index.css            the shared layout, with each game's look (colours, font, texture, slant) near the top
-  screens/             the home page, StarCraft's units and unit pages, and Crisis Protocol's roster, character, Team Tactics, tactic card, Crisis Cards, crisis card and List Builder pages
+  screens/             the home page, StarCraft's units, unit, Tactical and Faction Card and Scenario pages, and Crisis Protocol's roster, character, Team Tactics, tactic card, Crisis Cards, crisis card and List Builder pages
   components/          header, footer, tiles, list and character art
   roster.ts            roster search, filter and sort logic
   tactics.ts           Team Tactics search and filters
-  crisis.ts            Crisis Cards search and filters
+  crisis.ts            Crisis Cards search and filters, and where a map's tokens go, in words
   builder.ts           List Builder roster and squad rules
   scRoster.ts          StarCraft roster search, filters and sorting
+  scCards.ts           StarCraft card search and filters, effect text and map positions
   cardSide.ts          merges a card's injured side over its healthy side
 scripts/check-data.ts  data checks TypeScript can't do
 docs/TESTING.md        a beginner's guide to the tests
@@ -144,15 +155,15 @@ The data was gathered from the [Atomic Mass Games product gallery](https://www.a
 - Photos are linked from AMG's image server (and, for a few characters, the Asmodee US web store), not copied into the repo. An optional `imageFocus` setting frames one figure in a shared pack photo.
 - Only what changes on a card's injured side is stored, in each character's `injured` block.
 - Team Tactic card names come from AMG's Formats document (effective 1 December 2026), which lists the 371 cards legal in Standard. The 47 older cards marked Extended only come from the wiki and the [Cerebro](https://cerebromcp.com/) fan builder. 37 cards have their affiliation, Active or Reactive timing and effect text from AMG's own documents (2022 to August 2026). 374 more have them read from the card images in Cerebro, with characters and pack from Cerebro's list. The 8 cards Cerebro doesn't list still have no text.
-- Crisis Card names come from the same Formats document, which lists the 43 cards legal in Standard. All 45 have their type, Threat, setup, scoring and rules: 22 from AMG's Crisis Cards 2022 print-and-play document (the CA09 pack), 10 read from the card images on AMG's Operation: Zero Tolerance (CA23) page, and 2 from AMG's War of Kings (CA13) preview article. The other 9 were read from the card images in the [Cerebro](https://cerebromcp.com/) fan builder, which also supplied the 2 Extended-only Daily Bugle cards. Every card's type and Threat were checked against Cerebro. Map positions aren't stored yet.
+- Crisis Card names come from the same Formats document, which lists the 43 cards legal in Standard. All 45 have their type, Threat, setup, scoring and rules: 22 from AMG's Crisis Cards 2022 print-and-play document (the CA09 pack), 10 read from the card images on AMG's Operation: Zero Tolerance (CA23) page, and 2 from AMG's War of Kings (CA13) preview article. The other 9 were read from the card images in the [Cerebro](https://cerebromcp.com/) fan builder, which also supplied the 2 Extended-only Daily Bugle cards. Every card's type and Threat were checked against Cerebro. Maps D to L are measured from the map cards in that same Crisis Cards 2022 document, and Maps A, B and C, from the original Core Set, from Cerebro's map card images; all are redrawn (`backend/data/crisisMaps.ts`). The maps printed on the newer cards are measured from the card images in Cerebro (`backend/data/crisisPrintedMaps.ts`).
 
-StarCraft's units and cards come from Archon Studio's official [StarCraft TMG Command Center](https://sc.starcraft-tmg.com) app, saved to `backend/data/starcraft/source/command-center.json` and turned into the app's own shape by `shared/starcraft.ts`. To update it after Archon changes the data, save a fresh copy of that file and run `npm run check`. What's in each box comes from the contents list on each product page of [Archon's shop](https://starcraft-tmg.com/shop/products), and for the Founders Edition sets, which are no longer sold, from Archon's assembly manuals. The Purification set isn't in the shop yet, so its contents come from retailer and news listings.
+StarCraft's units and cards come from Archon Studio's official [StarCraft TMG Command Center](https://sc.starcraft-tmg.com) app, saved to `backend/data/starcraft/source/command-center.json` and turned into the app's own shape by `shared/starcraft.ts`. To update it after Archon changes the data, save a fresh copy of that file and run `npm run check`. What's in each box comes from the contents list on each product page of [Archon's shop](https://starcraft-tmg.com/shop/products), and for the Founders Edition sets, which are no longer sold, from Archon's assembly manuals. The Purification set isn't in the shop yet, so its contents come from retailer and news listings. The Mission and Deployment cards aren't in the Command Center data, so they're typed in from the print-and-play card sheets on [Archon's Downloads page](https://starcraft-tmg.com/downloads), and each map is redrawn from its measurements rather than copied.
 
 `npm run check` type-checks the whole project, which catches wrong or missing fields such as an unknown speed or a misspelt attack type. It also checks values TypeScript can't, such as stats out of range or a character id used twice, and runs the tests.
 
 ## Tests
 
-Automated tests cover the roster search, filters and sorting, the healthy / injured stat card merge, the Team Tactics search and filters, the Crisis Cards search and filters, the List Builder's roster and squad rules, and the StarCraft data import and roster filters. Run them with `npm test`. GitHub also runs `npm run check` and a production build on every push; the badge at the top shows whether the latest run passed. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
+Automated tests cover the roster search, filters and sorting, the healthy / injured stat card merge, the Team Tactics search and filters, the Crisis Cards search and filters and map descriptions, the List Builder's roster and squad rules, and the StarCraft data import, roster filters, card filters and Scenario Cards. Run them with `npm test`. GitHub also runs `npm run check` and a production build on every push; the badge at the top shows whether the latest run passed. See [docs/TESTING.md](docs/TESTING.md) for how they work and how to add your own.
 
 ## Changes
 

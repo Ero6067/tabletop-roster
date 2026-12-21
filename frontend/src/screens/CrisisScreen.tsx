@@ -2,9 +2,11 @@ import { useMemo } from "react";
 import { Link, useLoaderData, useLocation, useParams } from "react-router";
 import type { crisisLoader } from "../data";
 import { isYes } from "../utils";
-import { crisisNeighbours } from "../crisis";
+import { crisisNeighbours, describeToken } from "../crisis";
 import { CrisisTypeBadge } from "../components/CrisisCards";
 import { FormatTag } from "../components/TacticCards";
+import CrisisMap from "../components/CrisisMap";
+import type { CrisisCard } from "../../../shared/types";
 
 interface LocationState {
   from?: string;
@@ -35,6 +37,67 @@ const TextSection = ({
   </section>
 );
 
+/** The card's map, redrawn, with where each token goes; or a note when it isn't measured yet. */
+const MapSection = ({ card }: { card: CrisisCard }) => {
+  const tone = card.type ? card.type.toLowerCase() : "neutral";
+  const layout = card.layout;
+  return (
+    <section className="section panel" aria-labelledby="h-map">
+      <h2 id="h-map">{card.map ? `Map ${card.map}` : "Map"}</h2>
+      {layout ? (
+        <>
+          <div className="crisis-map">
+            <CrisisMap map={layout} type={card.type} />
+          </div>
+          <p className="side-note">
+            {layout.sameAs && <>The same layout as Map {layout.sameAs}. </>}
+            Redrawn from{" "}
+            {card.map ? "AMG's map card" : "the map printed on the card"}.
+            Orange rulers are range ruler lengths laid from the battlefield
+            edge, as printed; the dashed lines cross at the centre. The coloured
+            strips are each player's edge.
+          </p>
+          <table className="sc-table crisis-tokens">
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Where</th>
+              </tr>
+            </thead>
+            <tbody>
+              {layout.tokens.map((_, i) => (
+                <tr key={i}>
+                  <th scope="row">
+                    <span
+                      className={`crisis-token-dot crisis-token-dot--${tone}`}
+                    >
+                      {i + 1}
+                    </span>
+                  </th>
+                  <td>
+                    {describeToken(layout, i)}
+                    {layout.tokens[i].note && (
+                      <span className="crisis-tokens__note">
+                        {layout.tokens[i].note}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ) : (
+        <p className="pending-note">
+          {card.map
+            ? `Map ${card.map} hasn't been measured yet.`
+            : "This card's map hasn't been measured yet."}
+        </p>
+      )}
+    </section>
+  );
+};
+
 // One Crisis Card: owned status, type, Threat, setup, scoring and rules.
 // Previous / Next step through the cards in name order, like the Crisis Cards page.
 const CrisisScreen = () => {
@@ -47,7 +110,8 @@ const CrisisScreen = () => {
     [cards, id],
   );
 
-  const backTo = (location.state as LocationState | null)?.from || "/mcp/crisis";
+  const backTo =
+    (location.state as LocationState | null)?.from || "/mcp/crisis";
 
   if (!card) {
     return (
@@ -128,6 +192,7 @@ const CrisisScreen = () => {
         {hasDetails ? (
           <>
             <TextSection id="h-setup" title="Setup" text={card.setup} />
+            <MapSection card={card} />
             <TextSection id="h-scoring" title="Scoring" text={card.scoring} />
             <TextSection id="h-rules" title="Rules" text={card.rules} />
           </>

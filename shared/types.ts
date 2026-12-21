@@ -1,6 +1,8 @@
 // The shape of a character entry, shared by the backend data, the API and the frontend.
 // Only type declarations live here, so the file disappears when the code runs.
 
+import type { CrisisMap } from "./crisisMap.ts";
+
 export type YesNo = "yes" | "no";
 
 /** Move distance: Short, Medium or Long. */
@@ -172,6 +174,8 @@ export interface CrisisCard {
   rules?: string;
   /** The separate map card the setup uses, e.g. "C" for Map C. Newer cards print their map on the card itself. */
   map?: string;
+  /** Where that map card puts the tokens, once it's been measured (see backend/data/crisisMaps.ts). */
+  layout?: CrisisMap;
   /** Pack code the card comes in, e.g. CA09. */
   pack?: string;
   /** Where the details come from, e.g. "Crisis Cards 2022" (an AMG print-and-play document). */

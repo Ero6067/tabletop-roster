@@ -123,6 +123,9 @@ export interface ScBox {
   contents: { unit: string; models: number }[];
   /** Anything else worth knowing about the box, like extra sculpts or templates. */
   note?: string;
+  /** For a "Mixed" box: notes about one faction's half, shown only on that faction's unit pages,
+   * so a Zerg page never talks about Marines. */
+  factionNotes?: Partial<Record<ScFaction, string>>;
   /** How many of this box I own, and how many of those are fully painted. */
   owned: number;
   painted: number;
@@ -142,7 +145,7 @@ export interface ScCard {
   /** Vespene Gas cost; 0 for Faction Cards. */
   gas: number;
   unique: boolean;
-  /** Faction Cards a Tactical Card is limited to. */
+  /** Faction Cards a Tactical Card is limited to. Always empty for a Faction Card. */
   subFactions: string[];
   /** Army slots the card adds, like a Faction Card's 3 Core and 1 Hero. */
   slots: Partial<Record<ScSlot, number>>;
@@ -150,12 +153,82 @@ export interface ScCard {
   effects: { name: string; text: string }[];
 }
 
+/** A Scenario Card's two sides: Standard Engagement (54×36″ table) and Skirmish Level (36×36″). */
+export type ScLevel = "standard" | "skirmish";
+
+/** One side of a Mission Card. Each text list is the card's paragraphs in order. A paragraph can
+ * start with a heading like "START OF THE ROUND 5:", and one starting "• " is a bullet point. */
+export interface ScMissionSide {
+  /** The Supply each player starts with, and how much it grows each round. */
+  supply: number;
+  perRound: number;
+  /** Rounds in the game. */
+  gameLength: number;
+  parameters: string[];
+  scoring: string[];
+  additional: string[];
+}
+
+/** A Mission Card: how you score, with a Standard Engagement and a Skirmish Level side. */
+export interface ScMission {
+  index: string;
+  name: string;
+  /** The wave of releases it came out in: 1 is the original Starter Sets. */
+  wave: number;
+  standard: ScMissionSide;
+  skirmish: ScMissionSide;
+}
+
+export type ScTeam = "red" | "blue";
+
+/** A rectangle of a deployment zone, in inches from the table's top-left corner. Zones shaped
+ * like an L are two rectangles of the same team. */
+export interface ScZone {
+  team: ScTeam;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** A numbered Mission Marker, in inches from the table's top-left corner. Odd markers (1, 3) are
+ * red's, even ones (2, 4) blue's, and 5 is neutral. */
+export interface ScMarker {
+  n: 1 | 2 | 3 | 4 | 5;
+  x: number;
+  y: number;
+}
+
+/** One side of a Deployment Card: the table, both players' zones and the Mission Markers. */
+export interface ScDeployment {
+  index: string;
+  name: string;
+  level: ScLevel;
+  wave: number;
+  /** The table's size in inches: 54×36 for Standard Engagement, 36×36 for Skirmish Level. */
+  width: number;
+  height: number;
+  zones: ScZone[];
+  markers: ScMarker[];
+  /** The map on the other side of the same card. */
+  otherSide: string;
+  /** Who made the map, when it isn't Archon, like "Dark Swarm". */
+  credit?: string;
+}
+
+/** Which side a Mission Marker belongs to. */
+export const markerTeam = (m: Pick<ScMarker, "n">): ScTeam | "neutral" =>
+  m.n === 5 ? "neutral" : m.n % 2 ? "red" : "blue";
+
 export interface StarcraftData {
   /** The Command Center's data versions this was imported from. */
   version: { units: string; cards: string; capturedAt: string };
   units: ScUnit[];
   cards: ScCard[];
   boxes: ScBox[];
+  /** Scenario Cards, typed in from Archon's print-and-play card sheets. */
+  missions: ScMission[];
+  deployments: ScDeployment[];
 }
 
 // ---------- the official data, as the Command Center stores it ----------
@@ -361,7 +434,8 @@ export const importStarcraft = (raw: CommandCenterExport): StarcraftData => {
       kind: c.isFactionCard ? "faction" : "tactical",
       gas: c.cost,
       unique: c.isUnique,
-      subFactions: c.factionTags,
+      // A Faction Card is tagged with its own name, which would read as "only with itself".
+      subFactions: c.factionTags.filter((t) => t !== c.name),
       slots: Object.fromEntries(
         Object.entries(c.slots).filter(([, n]) => n > 0),
       ) as Partial<Record<ScSlot, number>>,
@@ -375,6 +449,8 @@ export const importStarcraft = (raw: CommandCenterExport): StarcraftData => {
     units,
     cards,
     boxes: [],
+    missions: [],
+    deployments: [],
   };
 };
 

@@ -10,6 +10,7 @@ import {
   variantsOf,
   type ScAbility,
   type ScBox,
+  type ScFaction,
   type ScUnit,
   type ScUpgradeCost,
   type ScWeapon,
@@ -234,6 +235,11 @@ const rosterOrder = (units: ScUnit[]) =>
     );
 
 // What I own of a unit: its models and the squads they make, and the boxes its models come in.
+/** A box's notes for a unit page: its general note, plus the note about this unit's faction's half
+ * of a two-faction box, never the other army's. */
+const boxNotes = (b: ScBox, faction: ScFaction): string[] =>
+  [b.note, b.factionNotes?.[faction]].filter((n): n is string => !!n);
+
 const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; boxes: ScBox[] }) => {
   const mine = boxes.filter((b) => u.boxes.includes(b.index));
   const id = u.variantOf ?? u.index;
@@ -309,7 +315,9 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
                   {b.preordered > 0 && (
                     <span className="flag flag--preorder">{b.preordered} on preorder</span>
                   )}
-                  {b.note && <small>{b.note}</small>}
+                  {boxNotes(b, u.faction).map((n) => (
+                    <small key={n}>{n}</small>
+                  ))}
                 </th>
                 <td>{b.contents.find((c) => c.unit === id)?.models}</td>
                 <td>{b.owned}</td>

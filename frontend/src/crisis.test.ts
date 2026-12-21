@@ -1,9 +1,15 @@
 // Tests for the Crisis Cards search and filters (src/crisis.ts).
 // They read like the roster tests: see roster.test.ts and docs/TESTING.md for how they work.
 import { describe, it, expect } from "vitest";
-import { crisisNeighbours, filterCrisis, type CrisisQuery } from "./crisis";
+import {
+  crisisNeighbours,
+  describeToken,
+  filterCrisis,
+  type CrisisQuery,
+} from "./crisis";
 import realCrisisCards from "../../backend/data/crisis.ts";
 import type { CrisisCard } from "../../shared/types";
+import { rulerEnd, sameTokens, type CrisisMap } from "../../shared/crisisMap";
 
 const everything: CrisisQuery = { q: "", collection: "all", type: "all" };
 
@@ -75,7 +81,9 @@ describe("collection filter", () => {
 
 describe("search", () => {
   it("matches part of a name, ignoring case", () => {
-    expect(names(cards, { q: "montesi" })).toEqual(["The Montesi Formula Found"]);
+    expect(names(cards, { q: "montesi" })).toEqual([
+      "The Montesi Formula Found",
+    ]);
   });
 
   it("matches the setup, rules and pack", () => {
@@ -99,10 +107,11 @@ describe("search", () => {
 
 describe("card page neighbours", () => {
   it("finds the cards either side in name order", () => {
-    const { card: c, prev, next } = crisisNeighbours(
-      cards,
-      "the-montesi-formula-found",
-    );
+    const {
+      card: c,
+      prev,
+      next,
+    } = crisisNeighbours(cards, "the-montesi-formula-found");
     expect(c?.name).toBe("The Montesi Formula Found");
     expect(prev?.name).toBe("Deadline to Destruction");
     expect(next?.name).toBe("Riots Spark Over Extremis 3.0");
@@ -137,7 +146,10 @@ describe("the real card list", () => {
 describe("format", () => {
   const withExtended = [
     ...cards,
-    card("Panic Grips City as Evacuation Efforts Continue!", { standard: false, type: "Extract" }),
+    card("Panic Grips City as Evacuation Efforts Continue!", {
+      standard: false,
+      type: "Extract",
+    }),
   ];
 
   it("finds Extended-only cards by searching for Extended", () => {
@@ -148,5 +160,87 @@ describe("format", () => {
 
   it("finds Standard cards by searching for Standard", () => {
     expect(names(withExtended, { q: "standard" })).toHaveLength(cards.length);
+  });
+});
+
+describe("describeToken", () => {
+  // A small map in the shape of AMG's map cards: one token measured from two edges, one only from
+  // the top (so it's on the centre line across), one unmeasured opposite the first, and one the
+  // card measures from the left edge only.
+  const map: CrisisMap = {
+    letter: "Z",
+    tokens: [
+      { x: 18, y: 10 },
+      { x: 10, y: 14 },
+      { x: 30, y: 18 },
+      { x: 6, y: 18 },
+      { x: 26, y: 22 },
+    ],
+    rulers: [
+      { token: 0, from: "top", ranges: [5] },
+      { token: 2, from: "top", ranges: [5, 4] },
+      { token: 2, from: "right", ranges: [3] },
+      { token: 4, from: "left", ranges: [5, 4, 4] },
+    ],
+  };
+
+  it("repeats the card's rulers", () => {
+    expect(describeToken(map, 2)).toBe(
+      "Range 5 + 4 from the top edge, Range 3 from the right edge",
+    );
+  });
+
+  it("says when an unmeasured axis is the centre line", () => {
+    expect(describeToken(map, 0)).toBe(
+      "Range 5 from the top edge, on the centre line",
+    );
+  });
+
+  it("gives an unmeasured axis from the picture, and says so", () => {
+    expect(describeToken(map, 4)).toBe(
+      "Range 5 + 4 + 4 from the left edge, Range 11 from the top edge (not measured on the card)",
+    );
+  });
+
+  it("places an unmeasured token opposite a measured one", () => {
+    expect(describeToken(map, 3)).toBe("Opposite token 3, through the centre");
+    expect(describeToken(map, 1)).toBe("Opposite token 5, through the centre");
+  });
+});
+
+describe("rulerEnd", () => {
+  it("measures from the near edges up, and from the far edges back", () => {
+    expect(rulerEnd({ token: 0, from: "top", ranges: [5, 4] })).toBe(18);
+    expect(rulerEnd({ token: 0, from: "left", ranges: [3] })).toBe(6);
+    expect(rulerEnd({ token: 0, from: "right", ranges: [3] })).toBe(30);
+    expect(rulerEnd({ token: 0, from: "bottom", ranges: [2, 5] })).toBe(22);
+  });
+});
+
+describe("printed maps", () => {
+  it("calls an unmeasured token in the middle the centre of the battlefield", () => {
+    const line: CrisisMap = {
+      tokens: [{ x: 8, y: 18 }, { x: 18, y: 18 }, { x: 28, y: 18 }],
+      rulers: [
+        { token: 0, from: "left", ranges: [4] },
+        { token: 2, from: "right", ranges: [4] },
+      ],
+    };
+    expect(describeToken(line, 1)).toBe("In the centre of the battlefield");
+  });
+
+  it("notes the lettered map card a printed map matches", () => {
+    const card = (id: string) => realCrisisCards.find((c) => c.index === id)!;
+    expect(card("scientific-samples-found-in-discovered-universe").layout?.sameAs).toBe("D");
+    expect(card("terrigen-canisters-fuel-doomsday-device").layout?.sameAs).toBe("F");
+    expect(card("jailbreak-leads-to-mass-mutant-escape").layout?.sameAs).toBeUndefined();
+  });
+
+  it("matches maps by where their tokens are, in any order", () => {
+    const a: CrisisMap = { tokens: [{ x: 6, y: 18 }, { x: 30, y: 18 }], rulers: [] };
+    const b: CrisisMap = { tokens: [{ x: 30, y: 18 }, { x: 6, y: 18 }], rulers: [] };
+    const c: CrisisMap = { tokens: [{ x: 6, y: 18 }], rulers: [] };
+    expect(sameTokens(a, b)).toBe(true);
+    expect(sameTokens(a, c)).toBe(false);
   });
 });

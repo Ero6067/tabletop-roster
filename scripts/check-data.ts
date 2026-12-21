@@ -11,6 +11,9 @@ import tacticCollection from "../backend/data/collection/tactics.ts";
 import crisisCollection from "../backend/data/collection/crisis.ts";
 import tactics from "../backend/data/tactics.ts";
 import crisisCards from "../backend/data/crisis.ts";
+import crisisMaps from "../backend/data/crisisMaps.ts";
+import crisisPrintedMaps from "../backend/data/crisisPrintedMaps.ts";
+import { BATTLEFIELD, rulerEnd, type CrisisMap } from "../shared/crisisMap.ts";
 import type {
   Attack,
   Defence,
@@ -245,6 +248,64 @@ for (const c of crisisCards) {
   }
 }
 
+// Crisis maps, lettered map cards and maps printed on a card alike: tokens on the battlefield in
+// reading order, every ruler landing exactly on its token (and laid on the battlefield), and every
+// token the card doesn't measure having a partner opposite it through the centre (that's how an
+// unmeasured token is placed).
+const checkMap = (w: string, m: CrisisMap): void => {
+  if (!m.tokens.length) fail(w, "has no tokens");
+  m.tokens.forEach((t, i) => {
+    if (!(t.x > 0 && t.x < BATTLEFIELD && t.y > 0 && t.y < BATTLEFIELD))
+      fail(w, `token ${i + 1} is off the battlefield`);
+    const prev = m.tokens[i - 1];
+    if (prev && (t.y < prev.y || (t.y === prev.y && t.x <= prev.x)))
+      fail(w, `token ${i + 1} is out of reading order (top to bottom, then left to right)`);
+    const measured = m.rulers.some((r) => r.token === i);
+    if (!measured && !m.tokens.some((o) => o.x === BATTLEFIELD - t.x && o.y === BATTLEFIELD - t.y))
+      fail(w, `token ${i + 1} has no ruler and no token opposite it through the centre`);
+    if (t.note !== undefined && !isText(t.note)) fail(w, `token ${i + 1}'s note is empty`);
+  });
+  for (const r of m.rulers) {
+    const t = m.tokens[r.token];
+    if (!t) {
+      fail(w, `a ruler measures to token ${r.token + 1}, which doesn't exist`);
+      continue;
+    }
+    if (!r.ranges.length || !r.ranges.every((n) => isInt(n, 1, 5)))
+      fail(w, `token ${r.token + 1}'s ${r.from} ruler should be pieces of Range 1 to 5`);
+    const at = r.from === "top" || r.from === "bottom" ? t.y : t.x;
+    if (rulerEnd(r) !== at)
+      fail(w, `token ${r.token + 1}'s ${r.from} ruler (Range ${r.ranges.join(" + ")}) ends at ${rulerEnd(r)}″, not ${at}″`);
+    if (r.at !== undefined && !(r.at > 0 && r.at < BATTLEFIELD))
+      fail(w, `token ${r.token + 1}'s ${r.from} ruler is drawn off the battlefield`);
+  }
+  if (!m.rulers.length) fail(w, "has no rulers");
+};
+
+// Lettered map cards: each measured once, and used by a card.
+const mapLetters = new Set<string>();
+for (const m of crisisMaps) {
+  const w = `crisis map ${m.letter}`;
+  if (!m.letter || !/^[A-Z]$/.test(m.letter)) fail(w, "letter should be a single capital letter");
+  else {
+    if (mapLetters.has(m.letter)) fail(w, "measured twice");
+    mapLetters.add(m.letter);
+    if (!crisisCards.some((c) => c.map === m.letter)) fail(w, "no Crisis Card uses it");
+  }
+  checkMap(w, m);
+}
+
+// Printed maps: for a real card that has no lettered map card, and every such card has one.
+for (const [id, m] of Object.entries(crisisPrintedMaps)) {
+  const card = crisisCards.find((c) => c.index === id);
+  if (!card) fail(`printed crisis map ${id}`, "no Crisis Card has that id");
+  else if (card.map) fail(`printed crisis map ${id}`, `the card uses Map ${card.map}, not a printed map`);
+  checkMap(`printed crisis map ${id}`, m);
+}
+for (const c of crisisCards)
+  if (c.setup && !c.map && !crisisPrintedMaps[c.index])
+    fail(`crisis card ${c.index}`, "prints its own map, but it isn't in crisisPrintedMaps.ts");
+
 // ---------- StarCraft: The Miniatures Game ----------
 // The units come from the official Command Center data, so these mostly catch a re-import that
 // changed shape, and keep collection.ts in step with the roster.
@@ -288,6 +349,53 @@ for (const c of crisisCards) {
     if (!Number.isInteger(c.gas) || c.gas < 0) fail(w, `gas cost ${c.gas} should be 0 or more`);
     if (!c.effects.length) fail(w, "has no effects");
     if (c.kind === "faction" && !Object.keys(c.slots).length) fail(w, "is a Faction Card with no army slots");
+    if (c.kind === "faction" && c.subFactions.length) fail(w, "is a Faction Card limited to another Faction Card");
+    // A Tactical Card limited to a Faction Card names a real one, of the same faction.
+    for (const s of c.subFactions) {
+      const f = cards.find((x) => x.kind === "faction" && x.name === s);
+      if (!f) fail(w, `is limited to "${s}", which isn't a Faction Card`);
+      else if (f.faction !== c.faction) fail(w, `is a ${c.faction} card limited to ${s}, a ${f.faction} Faction Card`);
+    }
+  }
+
+  // Scenario Cards (scenarios.ts), typed in by hand from the card sheets.
+  const { missions, deployments } = starcraft;
+  for (const x of [...missions, ...deployments]) {
+    if (ids.has(x.index)) fail(`StarCraft ${x.name}`, `id "${x.index}" is used twice`);
+    ids.add(x.index);
+  }
+  for (const m of missions) {
+    for (const level of ["standard", "skirmish"] as const) {
+      const w = `StarCraft Mission ${m.name} (${level})`;
+      const s = m[level];
+      if (!isInt(s.supply, 1, 20)) fail(w, `supply ${s.supply} is not a number from 1 to 20`);
+      if (!isInt(s.perRound, 0, 10)) fail(w, `per round ${s.perRound} is not a number from 0 to 10`);
+      if (!isInt(s.gameLength, 3, 7)) fail(w, `game length ${s.gameLength} is not 3 to 7 rounds`);
+      if (!s.parameters.length || !s.scoring.length) fail(w, "is missing its parameters or scoring");
+      if (![...s.parameters, ...s.scoring, ...s.additional].every(isText)) fail(w, "has an empty paragraph");
+    }
+    if (!isInt(m.wave, 1, 9)) fail(`StarCraft Mission ${m.name}`, `wave ${m.wave} is not a number from 1`);
+  }
+  const SIZES = { standard: [54, 36], skirmish: [36, 36] };
+  const MARKERS = { standard: "1,2,3,4,5", skirmish: "1,2,5" };
+  for (const d of deployments) {
+    const w = `StarCraft Deployment ${d.name}`;
+    if (d.width !== SIZES[d.level][0] || d.height !== SIZES[d.level][1])
+      fail(w, `a ${d.level} map should be ${SIZES[d.level].join("×")}", not ${d.width}×${d.height}"`);
+    const back = deployments.find((x) => x.index === d.otherSide);
+    if (!back) fail(w, `its other side "${d.otherSide}" isn't a Deployment`);
+    else if (back.otherSide !== d.index) fail(w, `${back.name} doesn't name it as its other side`);
+    else if (back.level === d.level) fail(w, `both sides of the card are ${d.level} maps`);
+    else if (back.wave !== d.wave) fail(w, `its other side, ${back.name}, is from another wave`);
+    const numbers = d.markers.map((m) => m.n).sort().join(",");
+    if (numbers !== MARKERS[d.level]) fail(w, `has markers ${numbers}; a ${d.level} map has ${MARKERS[d.level]}`);
+    for (const m of d.markers)
+      if (!(m.x > 0 && m.x < d.width && m.y > 0 && m.y < d.height)) fail(w, `marker ${m.n} is off the table`);
+    for (const z of d.zones)
+      if (!(z.w > 0 && z.h > 0 && z.x >= 0 && z.y >= 0 && z.x + z.w <= d.width && z.y + z.h <= d.height))
+        fail(w, `a ${z.team} zone at ${z.x},${z.y} (${z.w}×${z.h}) doesn't fit on the table`);
+    for (const team of ["red", "blue"])
+      if (!d.zones.some((z) => z.team === team)) fail(w, `has no ${team} deployment zone`);
   }
   // Boxes hold real units (not variant cards, which use their base unit's models).
   for (const b of starcraft.boxes) {
@@ -299,6 +407,12 @@ for (const c of crisisCards) {
       else if (u.variantOf) fail(w, `holds ${u.name}, a variant card: count its base unit instead`);
       else if (b.faction !== "Mixed" && u.faction !== b.faction) fail(w, `holds ${u.name}, a ${u.faction} unit`);
       if (!isInt(c.models, 1, 50)) fail(w, `has ${c.models} ${c.unit} models`);
+    }
+    // Faction notes are for two-faction boxes, about an army that's in the box.
+    for (const f of Object.keys(b.factionNotes ?? {})) {
+      if (b.faction !== "Mixed") fail(w, `has a ${f} note, but only "Mixed" boxes split their notes by faction`);
+      else if (!b.contents.some((c) => units.find((x) => x.index === c.unit)?.faction === f))
+        fail(w, `has a ${f} note, but no ${f} units`);
     }
   }
   // collection.ts lists every box once, with sensible counts.
@@ -340,6 +454,7 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `All ${characters.length} characters (${stubs} still waiting for stat cards), ${tactics.length} tactic cards and ${crisisCards.length} crisis cards look good. ` +
-    `StarCraft: ${starcraft.units.length} units (${starcraft.units.filter(scOnRoster).length} on the roster) and ${starcraft.cards.length} cards look good.`,
+  `All ${characters.length} characters (${stubs} still waiting for stat cards), ${tactics.length} tactic cards, ${crisisCards.length} crisis cards, ${crisisMaps.length} map cards and ${Object.keys(crisisPrintedMaps).length} printed maps look good. ` +
+    `StarCraft: ${starcraft.units.length} units (${starcraft.units.filter(scOnRoster).length} on the roster), ${starcraft.cards.length} cards, ` +
+    `${starcraft.missions.length} Missions and ${starcraft.deployments.length} Deployment maps look good.`,
 );

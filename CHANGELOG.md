@@ -8,6 +8,34 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.7.0] - 2026-12-21
+
+### Added
+- **Crisis Card maps.** Every Crisis Card now shows its map on its page: the 25 that use a lettered map card (Maps A to L) and the 20 newer ones that print their own map: the 36″ battlefield, the coloured strip along each player's edge, the map card's orange range rulers and numbered objective tokens, drawn to scale and coloured red for Extract or blue for Secure. A table under the map says where each token goes, in the card's own terms ("Range 5 + 4 from the top edge, Range 3 from the right edge"). The maps follow the light and dark themes.
+  - Maps D to L are measured from AMG's Crisis Cards 2022 print-and-play PDF, and Maps A, B and C, which came with the original Core Set and aren't in any AMG document, from the map card images in the Cerebro fan builder (`backend/data/crisisMaps.ts`). All are redrawn rather than copied. Tokens the card doesn't measure sit opposite a measured one through the centre; the table says when a position comes from the picture rather than a ruler.
+  - The 20 printed maps are measured from the card images in Cerebro (`backend/data/crisisPrintedMaps.ts`). Where a printed map is the same as a lettered map card, the page says so (Scientific Samples is Map D, for example). Rulers the card lays along a centre line are drawn there, and the table shows what's printed beside a token when the rules use it: the die results on Lockdown's Prison Blocks, and the X-Men Grids' Arcs facing the centre.
+- Data checks for the maps: every ruler lands exactly on its token, tokens are on the battlefield and in reading order, each unmeasured token has a partner opposite it, each lettered map is used by a card, and every card without one has a printed map. Tests cover the ruler maths and the token descriptions.
+
+## [4.6.1] - 2026-12-21
+
+### Fixed
+- On a StarCraft unit page, a two-faction box only mentions that unit's army. The Two-Player Starter Set (Founders Edition) had one note covering both halves, so the Zergling page talked about Marines and Jim Raynor, and the Marine page about Zerglings and Roaches. Its note is now split by faction (`factionNotes` in `boxes.ts`), and the data check makes sure only two-faction boxes split their notes, and only for an army that's in the box.
+
+## [4.6.0] - 2026-12-21
+
+### Added
+- **StarCraft Tactical Cards** (`/starcraft/tactical`): all 47, with each card's faction, Vespene Gas cost, the army slots it adds and its effects. Search by name, slot or effect, filter by faction or by the Faction Card a card is limited to (or cards open to every army), sort by gas, and switch between tiles and a list. Each card has its own page, with Previous / Next.
+- **StarCraft Faction Cards** (`/starcraft/factions`): all 12, with their army slots and effects. A Faction Card's page also lists the units, free tokens and Tactical Cards only its army can take, linked to their pages.
+- Card effects are split into name, timing and phase, and colour-coded like unit abilities (Active ▶, Reaction ↺, Passive ●).
+- **StarCraft Scenarios** (`/starcraft/scenarios`): the 8 Mission Cards and 7 Deployment Cards from waves 1 to 4, typed in from Archon's print-and-play card sheets (`backend/data/starcraft/scenarios.ts`).
+  - A Mission's page shows its Standard Engagement and Skirmish Level sides next to each other: starting Supply, Supply per round, game length, and the parameters, scoring and extra rules. It also links to the Deployments for each side.
+  - Each Deployment map (7 Standard 54×36″, 7 Skirmish 36×36″) is redrawn to scale from the card's measurements, with a 6″ grid, both deployment zones and the numbered Mission Markers. A table says where each marker goes, and the page links to the map on the back of the card. The maps follow the light and dark themes.
+- Three new header tabs in StarCraft: Faction Cards, Tactical Cards and Scenarios.
+- Data checks for the new cards: each Deployment map's size and markers, zones and markers on the table, every card's two sides paired, sensible Mission numbers, and Tactical Cards limited to real Faction Cards of the same faction. Tests cover the card filters, effect reading, mission text and marker positions.
+
+### Fixed
+- A Faction Card no longer counts as "limited to" itself. Archon's data tags each Faction Card with its own name.
+
 ## [4.5.6] - 2026-12-21
 
 ### Changed

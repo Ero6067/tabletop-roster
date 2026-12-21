@@ -1,5 +1,8 @@
 import type { CrisisCard } from '../../shared/types.ts'
 import collection from './collection/crisis.ts'
+import maps from './crisisMaps.ts'
+import printedMaps from './crisisPrintedMaps.ts'
+import { sameTokens, type CrisisMap } from '../../shared/crisisMap.ts'
 
 // Every Crisis Card. The 43 Standard cards' names come from Atomic Mass Games' Formats
 // document (effective 1 December 2026); every one is also legal in Extended. The two
@@ -71,7 +74,23 @@ const cards: Omit<CrisisCard, 'owned'>[] = [
 
 const owned = new Map(collection.map((c) => [c.index, c.owned]))
 
-/** The Crisis Cards with my collection joined on. One missing from the collection counts as not owned. */
-const crisisCards: CrisisCard[] = cards.map((c) => ({ ...c, owned: owned.get(c.index) ?? 'no' }))
+const layouts = new Map(maps.map((m) => [m.letter, m]))
+
+/** A card's map: its lettered map card, or the map printed on it, which notes the lettered map
+ * card it matches, if any. */
+const layoutOf = (c: Omit<CrisisCard, 'owned'>): CrisisMap | undefined => {
+  if (c.map) return layouts.get(c.map)
+  const own = printedMaps[c.index]
+  if (!own) return undefined
+  const sameAs = maps.find((m) => sameTokens(m, own))?.letter
+  return { ...own, ...(sameAs && { sameAs }) }
+}
+
+/** The Crisis Cards with my collection and their measured map joined on. One missing from the
+ * collection counts as not owned. */
+const crisisCards: CrisisCard[] = cards.map((c) => {
+  const layout = layoutOf(c)
+  return { ...c, owned: owned.get(c.index) ?? 'no', ...(layout && { layout }) }
+})
 
 export default crisisCards

@@ -50,6 +50,9 @@ export const GAMES: Game[] = [
     tabs: [
       { label: "Units", to: "", collection: "all" },
       { label: "My Collection", to: "?collection=owned", collection: "owned" },
+      { label: "Faction Cards", to: "/factions" },
+      { label: "Tactical Cards", to: "/tactical" },
+      { label: "Scenarios", to: "/scenarios" },
     ],
   },
 ];

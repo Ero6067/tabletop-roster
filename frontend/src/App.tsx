@@ -138,7 +138,7 @@ const StarcraftError = () => {
     <div className="container">
       <div className="empty-state panel" style={{ marginTop: "2rem" }}>
         <h2>Signal lost</h2>
-        <p>Could not load the StarCraft units. Is the backend running?</p>
+        <p>Could not load the StarCraft data. Is the backend running?</p>
       </div>
     </div>
   );
@@ -185,6 +185,40 @@ const router = createBrowserRouter(
         {
           path: "starcraft/unit/:id",
           lazy: screen(() => import("./screens/ScUnitScreen")),
+          loader: starcraftLoader,
+          errorElement: <StarcraftError />,
+        },
+        // Tactical and Faction Cards share a list screen and a card screen; each reads which kind
+        // it's showing from the address.
+        ...["starcraft/tactical", "starcraft/factions"].flatMap((path) => [
+          {
+            path,
+            lazy: screen(() => import("./screens/ScCardsScreen")),
+            loader: starcraftLoader,
+            errorElement: <StarcraftError />,
+          },
+          {
+            path: `${path}/:id`,
+            lazy: screen(() => import("./screens/ScCardScreen")),
+            loader: starcraftLoader,
+            errorElement: <StarcraftError />,
+          },
+        ]),
+        {
+          path: "starcraft/scenarios",
+          lazy: screen(() => import("./screens/ScenariosScreen")),
+          loader: starcraftLoader,
+          errorElement: <StarcraftError />,
+        },
+        {
+          path: "starcraft/scenarios/mission/:id",
+          lazy: screen(() => import("./screens/ScMissionScreen")),
+          loader: starcraftLoader,
+          errorElement: <StarcraftError />,
+        },
+        {
+          path: "starcraft/scenarios/deployment/:id",
+          lazy: screen(() => import("./screens/ScDeploymentScreen")),
           loader: starcraftLoader,
           errorElement: <StarcraftError />,
         },

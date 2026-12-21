@@ -2979,3 +2979,431 @@ a.builder__row-name:hover {
   font-size: 0.95rem;
   text-align: left;
 }
+
+/* ==========================================================================
+   StarCraft Tactical, Faction and Scenario Cards
+   Card tiles reuse the Team Tactic tile, with the faction's colour on top.
+   ========================================================================== */
+:root {
+  --team-red: #f0524a;
+  --team-blue: #3f9bff;
+  --team-neutral: #3ccf6e;
+  --gas: #4fe08a;
+}
+
+:root[data-theme="light"] {
+  --team-red: #c42b24;
+  --team-blue: #1d6fd1;
+  --team-neutral: #1d8f45;
+  --gas: #16824a;
+}
+
+.sc-card-tile {
+  --energy: var(--faction);
+}
+
+.sc-mission-tile {
+  --energy: var(--accent-2);
+}
+
+.sc-gas {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--gas);
+}
+
+.sc-gas small {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sc-card-tile__effects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sc-card-tile__effects li::before {
+  content: "› ";
+  color: var(--faction);
+}
+
+.sc-card-tile__slots {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.sc-card-list__faction {
+  color: var(--faction);
+  font-weight: 600;
+}
+
+.sc-effects {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sc-wave {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Scenarios page ---------- */
+.sc-scenario-intro {
+  max-width: 60rem;
+}
+
+.sc-scenario-section {
+  margin-top: 2rem;
+}
+
+.sc-scenario-section > h2 {
+  margin: 0 0 0.8rem;
+}
+
+.sc-mission-tile__sides {
+  display: grid;
+  gap: 0.3rem;
+  margin: auto 0 0;
+  font-size: 0.85rem;
+}
+
+.sc-mission-tile__sides div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sc-mission-tile__sides dt {
+  min-width: 4.8rem;
+  color: var(--muted);
+}
+
+.sc-mission-tile__sides dd {
+  margin: 0;
+}
+
+.sc-deploy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: 1.1rem;
+}
+
+.sc-deploy-card {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: end;
+  gap: 0.9rem;
+  padding: 0.9rem;
+}
+
+.sc-deploy-card__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.sc-deploy-card__side:hover .sc-deploy-card__name,
+.sc-deploy-card__side:focus-visible .sc-deploy-card__name {
+  color: var(--accent-2);
+}
+
+.sc-deploy-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.sc-deploy-card__meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- Mission page ---------- */
+.sc-mission-sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0 1.1rem;
+}
+
+.sc-mission-side h3 {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 1rem;
+  color: var(--accent-2);
+}
+
+.sc-mission-side__table {
+  margin: -0.4rem 0 0.8rem;
+  color: var(--muted);
+}
+
+.sc-scenario-text p {
+  margin: 0 0 0.5rem;
+}
+
+.sc-scenario-text ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+
+.sc-scenario-text strong {
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+/* ---------- Deployment page and maps ---------- */
+.sc-deploy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 0 1.1rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .sc-deploy-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sc-markers td {
+  font-family: inherit;
+  font-weight: 400;
+  text-align: left;
+}
+
+.sc-marker-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font-weight: 700;
+}
+
+.sc-marker-dot--red {
+  color: var(--team-red);
+}
+
+.sc-marker-dot--blue {
+  color: var(--team-blue);
+}
+
+.sc-marker-dot--neutral {
+  color: var(--team-neutral);
+}
+
+.dmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-display);
+}
+
+/* The map's units are inches, so spacing inherited from the page in pixels would be huge. */
+.dmap text {
+  letter-spacing: 0;
+}
+
+.dmap__table {
+  fill: var(--ink);
+}
+
+.dmap__edge {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.25;
+}
+
+.dmap__grid {
+  stroke: var(--line);
+  stroke-width: 0.08;
+}
+
+.dmap__centre {
+  stroke: var(--muted);
+  stroke-width: 0.12;
+  stroke-dasharray: 0.6 0.5;
+}
+
+.dmap__zone {
+  opacity: 0.4;
+}
+
+.dmap__zone--red {
+  fill: var(--team-red);
+}
+
+.dmap__zone--blue {
+  fill: var(--team-blue);
+}
+
+.dmap__zone-label {
+  font-size: 1.7px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  text-transform: uppercase;
+}
+
+.dmap__zone-label--red {
+  fill: var(--team-red);
+}
+
+.dmap__zone-label--blue {
+  fill: var(--team-blue);
+}
+
+.dmap__marker circle {
+  fill: var(--panel);
+  stroke-width: 0.35;
+}
+
+.dmap__marker text {
+  font-size: 1.6px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.dmap--compact .dmap__marker text {
+  font-size: 2.2px;
+}
+
+.dmap__marker--red circle {
+  stroke: var(--team-red);
+}
+
+.dmap__marker--red text {
+  fill: var(--team-red);
+}
+
+.dmap__marker--blue circle {
+  stroke: var(--team-blue);
+}
+
+.dmap__marker--blue text {
+  fill: var(--team-blue);
+}
+
+.dmap__marker--neutral circle {
+  stroke: var(--team-neutral);
+}
+
+.dmap__marker--neutral text {
+  fill: var(--team-neutral);
+}
+
+.dmap__size {
+  font-size: 1.5px;
+  fill: var(--muted);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* ---------- Crisis Card maps ---------- */
+/* Shares the StarCraft map's table, edge, centre-line and size styles (.dmap). */
+.crisis-map {
+  max-width: 34rem;
+}
+
+.cmap__band {
+  opacity: 0.35;
+}
+
+/* The map cards' two edge colours: purple along the top, green along the bottom. */
+.cmap__band--top {
+  fill: #9b3fb0;
+}
+
+.cmap__band--bottom {
+  fill: #7cc96b;
+}
+
+.cmap__ruler rect {
+  fill: #f39a2b;
+  stroke: var(--ink);
+  stroke-width: 0.1;
+}
+
+.cmap__ruler text {
+  font-size: 1.4px;
+  font-weight: 700;
+  fill: #1a1a1a;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.cmap__token circle {
+  fill: var(--panel);
+  stroke: var(--muted);
+  stroke-width: 0.35;
+}
+
+.cmap__token text {
+  font-size: 1.4px;
+  font-weight: 700;
+  fill: var(--text);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.cmap__token--extract circle {
+  stroke: var(--physical);
+}
+
+.cmap__token--secure circle {
+  stroke: var(--energy);
+}
+
+.crisis-tokens td {
+  font-family: inherit;
+  font-weight: 400;
+  text-align: left;
+}
+
+.crisis-token-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.crisis-token-dot--extract {
+  border-color: var(--physical);
+}
+
+.crisis-token-dot--secure {
+  border-color: var(--energy);
+}
+
+.crisis-tokens__note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85em;
+  color: var(--muted);
+}
