@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import characters from "./data/characters.ts";
 import tactics from "./data/tactics.ts";
 import crisisCards from "./data/crisis.ts";
+import starcraft from "./data/starcraft/index.ts";
 
 dotenv.config();
 
@@ -33,6 +34,11 @@ app.get("/api/tactics", (_req, res) => {
 
 app.get("/api/crisis", (_req, res) => {
   res.json(crisisCards);
+});
+
+// StarCraft: The Miniatures Game: every unit and card, with the data version.
+app.get("/api/starcraft", (_req, res) => {
+  res.json(starcraft);
 });
 
 const PORT = Number(process.env.PORT) || 5000;

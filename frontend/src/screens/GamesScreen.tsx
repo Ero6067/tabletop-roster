@@ -1,5 +1,6 @@
-import { Link, Navigate, useLocation } from "react-router";
-import { useCharacters } from "../data";
+import { Link, Navigate, useLoaderData, useLocation } from "react-router";
+import { useCharacters, type starcraftLoader } from "../data";
+import { scOnRoster } from "../../../shared/starcraft";
 import { onRoster } from "../../../shared/forms.ts";
 import { isYes, imageSrc } from "../utils";
 import CharacterArt from "../components/CharacterArt";
@@ -13,6 +14,7 @@ const SHOWCASE = 5;
 const GamesScreen = () => {
   const { search } = useLocation();
   const characters = useCharacters();
+  const { units } = useLoaderData<typeof starcraftLoader>();
 
   // Old links to the Crisis Protocol roster, like "/?collection=owned", now live under /mcp.
   if (search) return <Navigate to={`/mcp${search}`} replace />;
@@ -32,6 +34,15 @@ const GamesScreen = () => {
       ["Owned", String(owned.length)],
       ["Painted", `${painted.length} of ${owned.length}`],
     ],
+    starcraft: (() => {
+      const sc = units.filter(scOnRoster);
+      const scOwned = sc.filter((u) => isYes(u.owned));
+      return [
+        ["Units", String(sc.length)],
+        ["Owned", String(scOwned.length)],
+        ["Painted", `${scOwned.filter((u) => isYes(u.painted)).length} of ${scOwned.length}`],
+      ];
+    })(),
   };
 
   return (

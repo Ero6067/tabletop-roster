@@ -8,6 +8,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.2.0] - 2026-12-21
+
+### Added
+- The **StarCraft roster** at `/starcraft`, replacing the Coming soon page. Its header has Units and My Collection tabs, like Crisis Protocol's.
+  - A tile for each of the 35 units, edged in its faction's colour (Terran red, Zerg violet, Protoss gold), with its minerals, slot, sub-faction, and HP, armour, evade and speed. Photos come later; for now each tile shows the unit's initials.
+  - Search by unit, weapon, ability, tag or sub-faction. Searching a variant card or token, like Vileling or Auto-Turret, finds the unit it belongs to.
+  - Filters for faction, slot and collection, sorting by faction, name or minerals, and a list view.
+- A **page for each unit**: owned and painted status, stats and tags, squad sizes with minerals and supply, the supply chart, weapons, and abilities with what they cost to use. Upgrades show their extra minerals.
+  - Variant cards that use the unit's models, like the Zergling's Raptor, Swarmling and Vileling, and the tokens it summons, like the Raven's Auto-Turret, open below as their own folded cards.
+  - Links to a variant or token open its unit's page at that card.
+  - Previous and Next browse the roster in order.
+- The home page's StarCraft tile shows its unit, owned and painted counts.
+- Tests for the StarCraft search, filters and sorting.
+
+### Changed
+- Variant cards are no longer roster units of their own. They share the owned and painted status of the unit whose models they use, so `collection.ts` now lists 35 units, not 47.
+- StarCraft units and cards have readable ids made from their names, like `raynors-raider-marine`, for their page links.
+- The import fixes a few typos in the official data: "Cobmbat Phase", ranges written as `8''`, and "Light. Armoured".
+
+## [4.1.0] - 2026-12-21
+
+### Added
+- **StarCraft unit data**, saved from Archon Studio's official StarCraft TMG Command Center app (unit data version 100, card data version 88). The StarCraft page doesn't show it yet.
+  - 59 units: 47 for the roster (12 Terran, 20 Zerg, 15 Protoss) and 12 tokens, like the Auto-Turret and the Pylon, that another unit summons or a Faction Card grants.
+  - Each unit has its slot, tags, stats, squad sizes with minerals and supply, supply chart, weapons and abilities, with the extra cost of each upgrade.
+  - Unit cards that use another unit's models, like Raptor (Zergling) and Vile (Roach), are linked to that unit. Tokens are linked to the unit that summons them.
+  - 12 Faction Cards with their army slots, and 47 Tactical Cards with their gas cost and effects.
+- `collection.ts` tracks which StarCraft units I own and have painted, one entry per unit, since I buy them in full boxes. Tokens aren't listed: they come with their unit. Everything starts unowned.
+- The API serves it at `/api/starcraft`, and the built site includes it as `data/starcraft.json`.
+- Data checks for the StarCraft units and cards, including that `collection.ts` matches the roster, and 10 tests for the import and the links between units.
+
 ## [4.0.0] - 2026-12-20
 
 ### Added

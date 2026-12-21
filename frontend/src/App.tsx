@@ -20,10 +20,12 @@ import CrisisScreen from "./screens/CrisisScreen";
 import BuilderScreen from "./screens/BuilderScreen";
 import GamesScreen from "./screens/GamesScreen";
 import StarcraftScreen from "./screens/StarcraftScreen";
+import ScUnitScreen from "./screens/ScUnitScreen";
 import {
   builderLoader,
   charactersLoader,
   crisisLoader,
+  starcraftLoader,
   tacticsLoader,
 } from "./data";
 
@@ -103,6 +105,20 @@ const CrisisError = () => {
   );
 };
 
+// Shown in place of a StarCraft page (or the home page) when the StarCraft units can't be loaded.
+const StarcraftError = () => {
+  const error = useRouteError();
+  console.error(error);
+  return (
+    <div className="container">
+      <div className="empty-state panel" style={{ marginTop: "2rem" }}>
+        <h2>Signal lost</h2>
+        <p>Could not load the StarCraft units. Is the backend running?</p>
+      </div>
+    </div>
+  );
+};
+
 // The Crisis Protocol pages moved under /mcp. Old links and bookmarks, like /character/storm,
 // land here and are sent to the same page at its new address.
 const MovedToMcp = () => {
@@ -131,8 +147,24 @@ const router = createBrowserRouter(
       hydrateFallbackElement: <Loading />,
       errorElement: <LoadError />,
       children: [
-        { index: true, element: <GamesScreen /> },
-        { path: "starcraft", element: <StarcraftScreen /> },
+        {
+          index: true,
+          element: <GamesScreen />,
+          loader: starcraftLoader,
+          errorElement: <StarcraftError />,
+        },
+        {
+          path: "starcraft",
+          element: <StarcraftScreen />,
+          loader: starcraftLoader,
+          errorElement: <StarcraftError />,
+        },
+        {
+          path: "starcraft/unit/:id",
+          element: <ScUnitScreen />,
+          loader: starcraftLoader,
+          errorElement: <StarcraftError />,
+        },
         ...OLD_MCP_PATHS.map((path) => ({ path, element: <MovedToMcp /> })),
         { path: "mcp", element: <HomeScreen /> },
         { path: "mcp/character/:id", element: <CharacterScreen /> },

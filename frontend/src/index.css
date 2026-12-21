@@ -2544,3 +2544,350 @@ a.builder__row-name:hover {
   --accent-2: #075f96;
   --tile-glow: rgba(10, 111, 173, 0.2);
 }
+
+/* ==========================================================================
+   StarCraft roster and unit pages
+   Each faction has its own colour (--faction): Terran red, Zerg violet,
+   Protoss gold. Labels are upper case to match the console look.
+   ========================================================================== */
+.sc-faction--terran {
+  --faction: #ef5148;
+}
+
+.sc-faction--zerg {
+  --faction: #b46cf4;
+}
+
+.sc-faction--protoss {
+  --faction: #f2c14e;
+}
+
+:root[data-theme="light"] .sc-faction--terran {
+  --faction: #c2302a;
+}
+
+:root[data-theme="light"] .sc-faction--zerg {
+  --faction: #8131c4;
+}
+
+:root[data-theme="light"] .sc-faction--protoss {
+  --faction: #9a6c00;
+}
+
+:root {
+  --minerals: #5fd0ff;
+}
+
+/* Roster tile: a wide art panel (photos come later) with a faction-coloured edge. */
+.sc-card .char-card__art {
+  aspect-ratio: 16 / 10;
+  border-bottom: 3px solid var(--faction);
+}
+
+.sc-art {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      color-mix(in srgb, var(--faction) 28%, transparent),
+      transparent 65%
+    ),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.025) 3px 4px),
+    var(--art-bg);
+  color: color-mix(in srgb, var(--faction) 55%, var(--placeholder-mark));
+  text-transform: uppercase;
+}
+
+.sc-card:hover .char-card__name,
+.sc-card:focus-visible .char-card__name {
+  background: color-mix(in srgb, var(--faction) 55%, var(--panel));
+}
+
+/* Mineral cost, top left, like the Crisis Protocol threat badge. */
+.sc-cost {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  min-width: 3.4rem;
+  text-align: center;
+  background: var(--minerals);
+  color: #04121c;
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.3rem 0.45rem 0.2rem;
+  box-shadow: 0 2px 0 #000;
+}
+
+.sc-cost small {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flag--unique {
+  background: var(--faction);
+  color: #0b0d13;
+}
+
+.sc-slot {
+  border-left: 3px solid var(--faction);
+  padding-left: 0.35rem;
+}
+
+.sc-mini-stats .mini-stat {
+  border-top-color: var(--faction);
+}
+
+.sc-mini-stats .mini-stat b {
+  font-size: 1.15rem;
+}
+
+/* Faction picker: All / Terran / Zerg / Protoss as one row of toggle buttons. */
+.field__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.toolbar .field--faction {
+  flex: 1 1 300px;
+}
+
+.sc-faction-pick {
+  display: flex;
+  min-height: 44px;
+}
+
+.sc-faction-pick__btn {
+  --faction: var(--accent-2);
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid transparent;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+}
+
+.sc-faction-pick__btn + .sc-faction-pick__btn {
+  border-left: 0;
+}
+
+.sc-faction-pick__btn:hover {
+  color: var(--text-strong);
+}
+
+.sc-faction-pick__btn[aria-pressed="true"] {
+  color: var(--text-strong);
+  background: color-mix(in srgb, var(--faction) 18%, var(--ink));
+  border-bottom-color: var(--faction);
+}
+
+/* List view */
+.sc-faction-tag {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-left: 3px solid var(--faction);
+  padding-left: 0.4rem;
+}
+
+.sc-list__num {
+  white-space: nowrap;
+}
+
+/* Unit page */
+.sc-detail-art {
+  aspect-ratio: 4 / 3;
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--faction) 60%, #000);
+}
+
+.sc-faction--terran .detail__head .code,
+.sc-faction--zerg .detail__head .code,
+.sc-faction--protoss .detail__head .code {
+  border-left-color: var(--faction);
+}
+
+.sc-stat-row {
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+}
+
+.sc-stat-row .stat {
+  border-top-color: var(--faction);
+}
+
+.sc-stat-row .stat--shield {
+  border-top-color: var(--minerals);
+}
+
+.sc-tags {
+  margin-top: 0.7rem;
+}
+
+.sc-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.sc-table th,
+.sc-table td {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.5rem;
+}
+
+.sc-table thead th,
+.sc-table tbody th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--ink);
+}
+
+.sc-table td {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.sc-table .sc-minerals {
+  color: var(--minerals);
+}
+
+:root[data-theme="light"] .sc-table .sc-minerals,
+:root[data-theme="light"] .sc-upgrade {
+  color: #006c9c;
+}
+
+.sc-squads .side-note {
+  margin: 0.6rem 0 0;
+}
+
+.sc-weapon {
+  border-left: 4px solid var(--faction);
+}
+
+.sc-weapon .attack__nums {
+  border-top-color: var(--faction);
+}
+
+.sc-weapon--melee .attack__type {
+  color: var(--danger);
+}
+
+.sc-weapon--ranged .attack__type {
+  color: var(--accent-2);
+}
+
+.sc-weapon__target {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sc-weapon .attack__num {
+  min-width: 3.6rem;
+}
+
+.sc-upgrade {
+  color: var(--minerals);
+  font-weight: 600;
+}
+
+.power--reaction {
+  --power-type: var(--power-reactive);
+}
+
+/* Ability costs are words ("1 Command Point"), so smaller than a number. */
+.sc-ability-cost dd {
+  font-family: inherit;
+  font-size: 0.95rem;
+  max-width: 8rem;
+}
+
+/* Variant cards and tokens: folded panels that open to the full card. */
+.sc-extra {
+  margin-bottom: 0.6rem;
+  border-left: 4px solid var(--faction);
+}
+
+.sc-extra summary {
+  cursor: pointer;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+}
+
+.sc-extra[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.sc-extra__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sc-extra__meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sc-extra__body {
+  padding: 0.3rem 0.8rem 0.8rem;
+}
+
+.sc-sub {
+  margin-top: 0.9rem;
+}
+
+.sc-sub h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+
+.sc-extra:target {
+  outline: 2px solid var(--faction);
+}
+
+/* Beats ".power p" so an ability's upgrade cost shows in the minerals colour too. */
+.power p.sc-upgrade {
+  color: var(--minerals);
+}
+
+:root[data-theme="light"] .power p.sc-upgrade {
+  color: #006c9c;
+}
+
+/* Clear the sticky header when a #card link scrolls a variant or token into view. */
+.sc-extra {
+  scroll-margin-top: calc(var(--header-h, 64px) + 1rem);
+}
+
+:root[data-theme="light"] .sc-art {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      color-mix(in srgb, var(--faction) 16%, transparent),
+      transparent 65%
+    ),
+    var(--art-bg);
+}

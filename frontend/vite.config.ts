@@ -3,10 +3,11 @@ import react from "@vitejs/plugin-react";
 import characters from "../backend/data/characters.ts";
 import tactics from "../backend/data/tactics.ts";
 import crisisCards from "../backend/data/crisis.ts";
+import starcraft from "../backend/data/starcraft/index.ts";
 
 // The production build is a static site for GitHub Pages, so it can't call the Express API.
 // This writes the same data the API serves into the build as data/characters.json,
-// data/tactics.json and data/crisis.json, and copies index.html to 404.html so links straight to a page
+// data/tactics.json, data/crisis.json and data/starcraft.json, and copies index.html to 404.html so links straight to a page
 // (e.g. /crisis-protocol/character/hulk) still open the app.
 const staticSite = (): Plugin => ({
   name: "static-site",
@@ -22,6 +23,7 @@ const staticSite = (): Plugin => ({
     json("characters", characters);
     json("tactics", tactics);
     json("crisis", crisisCards);
+    json("starcraft", starcraft);
     const html = bundle["index.html"];
     if (html?.type === "asset")
       this.emitFile({

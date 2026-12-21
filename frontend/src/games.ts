@@ -47,8 +47,10 @@ export const GAMES: Game[] = [
     badge: "SC",
     publisher: "Archon Studio",
     path: "/starcraft",
-    comingSoon: true,
-    tabs: [{ label: "Units", to: "" }],
+    tabs: [
+      { label: "Units", to: "", collection: "all" },
+      { label: "My Collection", to: "?collection=owned", collection: "owned" },
+    ],
   },
 ];
 

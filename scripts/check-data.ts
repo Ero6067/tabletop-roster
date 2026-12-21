@@ -1,4 +1,5 @@
-// Checks backend/data/characters.ts, tactics.ts and crisis.ts for values TypeScript can't catch
+// Checks backend/data/characters.ts, tactics.ts and crisis.ts, and the StarCraft data
+// (backend/data/starcraft/), for values TypeScript can't catch
 // on its own: numbers out of range, repeated ids or names, stubs with stats, and
 // similar mistakes. The shape of each entry (field names and types) is checked by
 // `npm run typecheck`.
@@ -13,6 +14,9 @@ import type {
   Superpower,
 } from "../shared/types.ts";
 import { isGrunt } from "../shared/grunts.ts";
+import starcraft from "../backend/data/starcraft/index.ts";
+import scCollection from "../backend/data/starcraft/collection.ts";
+import { scOnRoster } from "../shared/starcraft.ts";
 
 const problems: string[] = [];
 const fail = (who: string, msg: string): void => {
@@ -211,14 +215,73 @@ for (const c of crisisCards) {
   }
 }
 
+// ---------- StarCraft: The Miniatures Game ----------
+// The units come from the official Command Center data, so these mostly catch a re-import that
+// changed shape, and keep collection.ts in step with the roster.
+{
+  const { units, cards } = starcraft;
+  const ids = new Set<string>();
+  for (const x of [...units, ...cards]) {
+    if (ids.has(x.index)) fail(`StarCraft ${x.name}`, `id "${x.index}" is used twice`);
+    ids.add(x.index);
+  }
+  const unitIds = new Set(units.map((u) => u.index));
+  const dice = /^\d\+$/;
+  for (const u of units) {
+    const w = `StarCraft ${u.name}`;
+    if (!isText(u.name)) fail(w, "has no name");
+    if (!isInt(u.stats.hp, 1, 30)) fail(w, `HP ${u.stats.hp} is not a number from 1 to 30`);
+    if (u.stats.size !== null && !isInt(u.stats.size, 1, 10))
+      fail(w, `size ${u.stats.size} is not a number from 1 to 10`);
+    if (!dice.test(u.stats.armour)) fail(w, `armour "${u.stats.armour}" should look like 5+`);
+    if (u.stats.evade !== "-" && !dice.test(u.stats.evade))
+      fail(w, `evade "${u.stats.evade}" should look like 5+ (or - for none)`);
+    if (!/^\d+(\/\d+)?$|^-$/.test(u.stats.speed))
+      fail(w, `speed "${u.stats.speed}" should look like 4/7 or 7`);
+    if (!u.squads.length) fail(w, "has no squad size");
+    if (u.slot !== "Other" && u.squads.some((s) => s.minerals <= 0))
+      fail(w, "a squad size has no mineral cost");
+    if (u.squads.length === 2 && u.squads[1].models <= u.squads[0].models)
+      fail(w, "the large squad should have more models than the small one");
+    if (!u.supplyChart.length) fail(w, "has no supply chart");
+    for (const id of [...u.summonedBy, ...u.excludes, ...(u.variantOf ? [u.variantOf] : [])])
+      if (!unitIds.has(id)) fail(w, `refers to a unit "${id}" that doesn't exist`);
+    // These three come from a weapon or upgrade, which the data doesn't link back to.
+    const fromUpgrade = ["Phasing Scarab", "Solarite Scarab", "Sabotage Drone"];
+    if (u.slot === "Other" && !u.summonedBy.length && !u.grantedBy.length && !fromUpgrade.includes(u.name))
+      fail(w, "is a token, but nothing summons or grants it");
+    for (const a of [...u.weapons, ...u.abilities])
+      if (!isText(a.name)) fail(w, "has a weapon or ability with no name");
+  }
+  for (const c of cards) {
+    const w = `StarCraft card ${c.name}`;
+    if (!Number.isInteger(c.gas) || c.gas < 0) fail(w, `gas cost ${c.gas} should be 0 or more`);
+    if (!c.effects.length) fail(w, "has no effects");
+    if (c.kind === "faction" && !Object.keys(c.slots).length) fail(w, "is a Faction Card with no army slots");
+  }
+  // collection.ts lists every roster unit once, by the same id and name.
+  const roster = units.filter(scOnRoster);
+  for (const u of roster)
+    if (!scCollection.some((c) => c.index === u.index))
+      fail(`StarCraft ${u.name}`, "is missing from collection.ts");
+  for (const c of scCollection) {
+    const u = roster.find((x) => x.index === c.index);
+    if (!u) fail(`StarCraft collection ${c.name}`, `"${c.index}" isn't a roster unit`);
+    else if (u.name !== c.name) fail(`StarCraft collection ${c.name}`, `the unit is now called "${u.name}"`);
+    if (c.painted === "yes" && c.owned !== "yes")
+      fail(`StarCraft collection ${c.name}`, "is painted but not owned");
+  }
+}
+
 const stubs = characters.filter((c) => c.dataStatus === "stub").length;
 if (problems.length) {
   console.error(
-    `Found ${problems.length} problem(s) in ${characters.length} characters, ${tactics.length} tactic cards and ${crisisCards.length} crisis cards:\n`,
+    `Found ${problems.length} problem(s) in ${characters.length} characters, ${tactics.length} tactic cards, ${crisisCards.length} crisis cards and the StarCraft data:\n`,
   );
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
 console.log(
-  `All ${characters.length} characters (${stubs} still waiting for stat cards), ${tactics.length} tactic cards and ${crisisCards.length} crisis cards look good.`,
+  `All ${characters.length} characters (${stubs} still waiting for stat cards), ${tactics.length} tactic cards and ${crisisCards.length} crisis cards look good. ` +
+    `StarCraft: ${starcraft.units.length} units (${starcraft.units.filter(scOnRoster).length} on the roster) and ${starcraft.cards.length} cards look good.`,
 );

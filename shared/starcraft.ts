@@ -1,0 +1,357 @@
+// StarCraft: The Miniatures Game (Archon Studio): the shape of a unit and a card, and the import that
+// turns the official StarCraft TMG Command Center data (backend/data/starcraft/source/) into them.
+// Used by the backend, the data checks and the frontend.
+import type { YesNo } from "./types.ts";
+
+export type ScFaction = "Terran" | "Zerg" | "Protoss";
+export type ScSlot = "Hero" | "Core" | "Elite" | "Support" | "Air" | "Other";
+export type ScTiming = "Active" | "Passive" | "Reaction";
+
+/** Extra minerals an upgrade costs, for the small and (when the unit has one) large squad. */
+export interface ScUpgradeCost {
+  small: number;
+  large?: number;
+}
+
+export interface ScWeapon {
+  name: string;
+  /** "Assault Phase" for ranged weapons, "Combat Phase" for close combat. */
+  phase: string;
+  /** In inches, or "E" for engaged (close combat). */
+  range: string;
+  /** "Ground", "Air" or "All". */
+  target: string;
+  /** Rate of Attack: dice rolled. */
+  roa: string;
+  /** Roll needed to hit, like "3+". */
+  hit: string;
+  /** Surge type, like "Light" or "Armoured", and its dice, like "D3". */
+  surge: string | null;
+  surgeDice: string | null;
+  damage: string;
+  /** Weapon keywords, like "LONG RANGE (18")" or "SPECIALIST". */
+  keywords: string[];
+  /** The weapon this one replaces when taken as an upgrade. */
+  replaces: string | null;
+  /** Set when the weapon is an upgrade; missing for the weapons a unit always has. */
+  upgrade?: ScUpgradeCost;
+}
+
+export interface ScAbility {
+  name: string;
+  phase: string;
+  timing: ScTiming | null;
+  /** What it costs to use, like "1 Command Point", "1 Biomass" or "1 Psionic Energy". */
+  cost: string | null;
+  text: string;
+  upgrade?: ScUpgradeCost;
+}
+
+/** A squad size the unit can be fielded at: models, mineral cost and starting supply. */
+export interface ScSquad {
+  models: number;
+  minerals: number;
+  supply: number;
+}
+
+export interface ScUnit {
+  index: string;
+  name: string;
+  faction: ScFaction;
+  /** Army slot. "Other" is a token another unit summons or a Faction Card grants. */
+  slot: ScSlot;
+  unique: boolean;
+  /** Like "Biological", "Light", "Ground". */
+  tags: string[];
+  /** Faction Cards (sub-factions) the unit can only be taken with, like "Stukov's Forces". */
+  subFactions: string[];
+  stats: {
+    /** Movement in inches, like "4/7" (move / dash) or "7"; "-" for units that don't move. */
+    speed: string;
+    armour: string;
+    evade: string;
+    hp: number;
+    /** Base size; null for units that have none on their card, like the Raven. */
+    size: number | null;
+    /** Shield points, for units that have them (mostly Protoss). */
+    shield: number | null;
+  };
+  /** Combat range in inches, if the card gives one. */
+  combatRange: number | null;
+  /** The squad sizes it can be fielded at: one, or a small and a large one. */
+  squads: ScSquad[];
+  /** Supply the unit is worth as it loses models, like 7–9 models → 2. */
+  supplyChart: { models: string; supply: number }[];
+  weapons: ScWeapon[];
+  abilities: ScAbility[];
+  /** Ids of the units that summon this token, like the Raven for the Auto-Turret. */
+  summonedBy: string[];
+  /** Faction Cards that give this token for free, like "Khalai" for the Pylon. */
+  grantedBy: string[];
+  /** Ids of units that can't be in the same army, like Nova's two modes. */
+  excludes: string[];
+  /** For a unit card that uses another unit's models, like "Raptor (Zergling)": that unit's id. */
+  variantOf: string | null;
+  owned: YesNo;
+  painted: YesNo;
+}
+
+/** A Faction Card (the army's sub-faction) or a Tactical Card (bought with Vespene Gas). */
+export interface ScCard {
+  index: string;
+  name: string;
+  faction: ScFaction;
+  kind: "faction" | "tactical";
+  /** Vespene Gas cost; 0 for Faction Cards. */
+  gas: number;
+  unique: boolean;
+  /** Faction Cards a Tactical Card is limited to. */
+  subFactions: string[];
+  /** Army slots the card adds, like a Faction Card's 3 Core and 1 Hero. */
+  slots: Partial<Record<ScSlot, number>>;
+  /** The card's effects. */
+  effects: { name: string; text: string }[];
+}
+
+export interface StarcraftData {
+  /** The Command Center's data versions this was imported from. */
+  version: { units: string; cards: string; capturedAt: string };
+  units: ScUnit[];
+  cards: ScCard[];
+}
+
+// ---------- the official data, as the Command Center stores it ----------
+
+interface RawWeapon {
+  name: string;
+  phase: string;
+  range: string;
+  target: string;
+  roa: string;
+  hit: string;
+  surge: string;
+  surgeDice: string;
+  dmg: string;
+  effects: string;
+  replaces: string;
+  costS: number;
+  costL: number;
+}
+interface RawAbility {
+  name: string;
+  phase: string;
+  state: string;
+  energy: string;
+  text: string;
+  costS: number;
+  costL: number;
+}
+interface RawSize {
+  cost: number;
+  models: number;
+  supply: number;
+}
+interface RawUnit {
+  type: "unit";
+  id: string;
+  name: string;
+  faction: string;
+  unitType: string;
+  unique: boolean;
+  tags: string;
+  restrictedTo: string[];
+  stats: Record<"speed" | "armor" | "evade" | "hp" | "size" | "shield", string>;
+  combatRange: string;
+  small: RawSize;
+  large?: RawSize;
+  squadProfile: { modelCount: string; supply: number; tier: number }[];
+  weapons: RawWeapon[];
+  abilities: RawAbility[];
+  summonedBy: string[];
+  grantedBy: string[];
+  excludes: string[];
+}
+interface RawCard {
+  type: "card";
+  id: string;
+  name: string;
+  faction: string;
+  isFactionCard: boolean;
+  isUnique: boolean;
+  cost: number;
+  factionTags: string[];
+  slots: Record<string, number>;
+  boosts: { name: string; description: string }[];
+}
+export interface CommandCenterExport {
+  source: string;
+  capturedAt: string;
+  unitsVersion: string;
+  cardsVersion: string;
+  entries: (RawUnit | RawCard)[];
+}
+
+const FACTIONS: ScFaction[] = ["Terran", "Zerg", "Protoss"];
+const SLOTS: ScSlot[] = ["Hero", "Core", "Elite", "Support", "Air", "Other"];
+const TIMINGS: ScTiming[] = ["Active", "Passive", "Reaction"];
+
+const text = (v: string | undefined): string | null =>
+  v && v.trim() && v.trim() !== "-" ? v.trim() : null;
+const list = (v: string): string[] =>
+  v
+    .split(/,|•/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+// The data spells one tag "Armored" and the rest "Armoured".
+const tag = (t: string) => (t === "Armored" ? "Armoured" : t);
+const pick = <T extends string>(v: string, allowed: T[], what: string): T => {
+  if (!allowed.includes(v as T)) throw new Error(`Unknown ${what} "${v}"`);
+  return v as T;
+};
+const num = (v: string): number | null => (/^\d+$/.test(v.trim()) ? Number(v) : null);
+// Typos in the official data: a misspelt phase, ranges written as 8'' and a full stop for a comma.
+const phase = (v: string) => v.trim().replace(/^Cobmbat /, "Combat ");
+const inches = (v: string) => v.trim().replace(/''$|"$/, "");
+const surge = (v: string) => text(v)?.replace(/\.\s*/g, ", ") ?? null;
+
+/** An upgrade's cost, or nothing for the weapons and abilities a unit always has. */
+const upgradeCost = (
+  r: { costS: number; costL: number },
+  hasLarge: boolean,
+): ScUpgradeCost | undefined =>
+  r.costS || r.costL
+    ? hasLarge
+      ? { small: r.costS, large: r.costL }
+      : { small: r.costS }
+    : undefined;
+
+/** A readable id for links, like "raynors-raider-marine" for "Raynor's Raider (Marine)". */
+export const scSlug = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** "Raptor (Zergling)" uses the Zergling's models; returns "Zergling". */
+const variantBase = (name: string): string | null =>
+  name.match(/\(([^)]+)\)\s*$/)?.[1] ?? null;
+
+/** Turns the Command Center's export into this app's units and cards, with everyone unowned. */
+export const importStarcraft = (raw: CommandCenterExport): StarcraftData => {
+  const rawUnits = raw.entries.filter((e): e is RawUnit => e.type === "unit");
+  const rawCards = raw.entries.filter((e): e is RawCard => e.type === "card");
+  const idOf = (name: string, faction: string): string => {
+    const u = rawUnits.find((x) => x.name === name && x.faction === faction);
+    if (!u) throw new Error(`No ${faction} unit is called "${name}"`);
+    return scSlug(u.name);
+  };
+
+  const units = rawUnits.map((u): ScUnit => {
+    const hasLarge = !!u.large?.cost;
+    const squads = [u.small, ...(hasLarge ? [u.large!] : [])].map((s) => ({
+      models: s.models,
+      minerals: s.cost,
+      supply: s.supply,
+    }));
+    const base = variantBase(u.name);
+    return {
+      index: scSlug(u.name),
+      name: u.name,
+      faction: pick(u.faction, FACTIONS, "faction"),
+      slot: pick(u.unitType, SLOTS, "army slot"),
+      unique: u.unique,
+      tags: list(u.tags).map(tag),
+      subFactions: u.restrictedTo,
+      stats: {
+        speed: u.stats.speed,
+        armour: u.stats.armor,
+        evade: u.stats.evade,
+        hp: Number(u.stats.hp),
+        size: num(u.stats.size),
+        shield: num(u.stats.shield),
+      },
+      combatRange: num(u.combatRange),
+      squads,
+      supplyChart: u.squadProfile
+        .slice()
+        .sort((a, b) => a.tier - b.tier)
+        .map((p) => ({ models: p.modelCount.replace(/\s*-\s*/, "–"), supply: p.supply })),
+      weapons: u.weapons.map((w) => ({
+        name: w.name,
+        phase: phase(w.phase),
+        range: inches(w.range),
+        target: w.target,
+        roa: w.roa,
+        hit: w.hit,
+        surge: surge(w.surge),
+        surgeDice: text(w.surgeDice),
+        damage: w.dmg,
+        keywords: list(w.effects),
+        replaces: text(w.replaces),
+        ...(upgradeCost(w, hasLarge) ? { upgrade: upgradeCost(w, hasLarge) } : {}),
+      })),
+      abilities: u.abilities.map((a) => ({
+        name: a.name,
+        phase: phase(a.phase),
+        timing: a.state ? pick(a.state, TIMINGS, "ability timing") : null,
+        cost: text(a.energy),
+        text: a.text,
+        ...(upgradeCost(a, hasLarge) ? { upgrade: upgradeCost(a, hasLarge) } : {}),
+      })),
+      summonedBy: u.summonedBy.map((n) => idOf(n, u.faction)),
+      grantedBy: u.grantedBy,
+      excludes: u.excludes.map((n) => idOf(n, u.faction)),
+      variantOf:
+        base && rawUnits.some((x) => x.name === base && x.faction === u.faction)
+          ? idOf(base, u.faction)
+          : null,
+      owned: "no",
+      painted: "no",
+    };
+  });
+
+  const cards = rawCards.map(
+    (c): ScCard => ({
+      index: scSlug(c.name),
+      name: c.name,
+      faction: pick(c.faction, FACTIONS, "faction"),
+      kind: c.isFactionCard ? "faction" : "tactical",
+      gas: c.cost,
+      unique: c.isUnique,
+      subFactions: c.factionTags,
+      slots: Object.fromEntries(
+        Object.entries(c.slots).filter(([, n]) => n > 0),
+      ) as Partial<Record<ScSlot, number>>,
+      // The text repeats the name and timing, as "Mass Recall <Active> <Movement Phase>: ...".
+      effects: c.boosts.map((b) => ({ name: b.name, text: b.description })),
+    }),
+  );
+
+  return {
+    version: { units: raw.unitsVersion, cards: raw.cardsVersion, capturedAt: raw.capturedAt },
+    units,
+    cards,
+  };
+};
+
+// ---------- which units get their own roster entry ----------
+
+/** True for tokens (Auto-Turret, Pylon and the like) that another unit or a Faction Card brings. */
+export const isToken = (u: ScUnit): boolean => u.slot === "Other";
+
+/** True for the units listed on the StarCraft roster: everything but tokens and variant cards,
+ * which are shown on the page of the unit they belong to. */
+export const scOnRoster = (u: ScUnit): boolean => !isToken(u) && !u.variantOf;
+
+/** The units that summon a token. Faction Card tokens have none; see grantedBy. */
+export const summonersOf = <U extends ScUnit>(token: U, all: U[]): U[] =>
+  all.filter((u) => token.summonedBy.includes(u.index));
+
+/** The tokens a unit summons. */
+export const tokensOf = <U extends ScUnit>(unit: U, all: U[]): U[] =>
+  all.filter((t) => t.summonedBy.includes(unit.index));
+
+/** Unit cards that use this unit's models, like Raptor and Swarmling for the Zergling. */
+export const variantsOf = <U extends ScUnit>(unit: U, all: U[]): U[] =>
+  all.filter((v) => v.variantOf === unit.index);
