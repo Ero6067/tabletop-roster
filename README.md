@@ -112,9 +112,10 @@ While developing, the site reads from the API, which has three routes: `/api/cha
 ```
 backend/
   server.ts            the Express API
-  data/characters.ts   every character's data
+  data/characters.ts   every character's card data
   data/tactics.ts      every Team Tactic card
   data/crisis.ts       every Crisis Card
+  data/collection/     which characters I own and have painted, and which Team Tactic and Crisis Cards I own; each data file above joins its own on
   data/starcraft/      StarCraft: the official data (source/), what's in each box (boxes.ts), how many boxes I own and have painted, and what I built the models as (collection.ts), and all of it put together (index.ts)
 shared/types.ts        the shape of a character, a tactic card and a crisis card, used by both backend and frontend
 shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability) and finds who it belongs to

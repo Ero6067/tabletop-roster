@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.5.2] - 2026-12-21
+
+### Changed
+- **The Crisis Protocol collection has its own files**, in `backend/data/collection/`, the way StarCraft's collection already works:
+  - `characters.ts`: whether I own and have painted each character, moved out of the card data in `backend/data/characters.ts`.
+  - `tactics.ts` and `crisis.ts`: which Team Tactic and Crisis Cards I own, moved out of `backend/data/tactics.ts` and `crisis.ts`.
+
+  Each data file joins its collection on by id, so the app shows exactly the same data. Updating card data can't touch the collection now, and a server could later store just these lists.
+- The data check makes sure each collection file lists every card once, with the same name (and alias and pack, where copied) as the card data.
+
 ## [4.5.1] - 2026-12-21
 
 ### Changed

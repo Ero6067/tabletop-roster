@@ -1,6 +1,13 @@
 import type { Character } from '../../shared/types.ts'
+import collection from './collection/characters.ts'
 
-const characters: Character[] = [
+// Every Crisis Protocol character's card data. Whether I own and have painted each one is in
+// collection/characters.ts, joined on at the bottom of this file.
+
+/** A character's card data, without my collection. */
+export type CharacterCard = Omit<Character, 'owned' | 'painted'>
+
+const cards: CharacterCard[] = [
   {
     index: 'baron-zemo',
     name: 'Baron Zemo',
@@ -98,8 +105,6 @@ const characters: Character[] = [
       y: 18,
       zoom: 2.4,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -193,8 +198,6 @@ const characters: Character[] = [
       y: 21.1,
       zoom: 2.49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -322,8 +325,6 @@ const characters: Character[] = [
       y: 24.3,
       zoom: 2.1,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP01',
   },
 
@@ -416,8 +417,6 @@ const characters: Character[] = [
       y: 69.5,
       zoom: 1.66,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -500,8 +499,6 @@ const characters: Character[] = [
       y: 67.4,
       zoom: 2.6,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -587,8 +584,6 @@ const characters: Character[] = [
       y: 70.8,
       zoom: 2.17,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -731,8 +726,6 @@ const characters: Character[] = [
       y: 72.2,
       zoom: 2.08,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -845,8 +838,6 @@ const characters: Character[] = [
       y: 20.7,
       zoom: 2.42,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -947,8 +938,6 @@ const characters: Character[] = [
       y: 69.5,
       zoom: 1.9,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -1045,8 +1034,6 @@ const characters: Character[] = [
       y: 55,
       zoom: 1.3,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP01',
   },
   {
@@ -1157,8 +1144,6 @@ const characters: Character[] = [
       y: 49.1,
       zoom: 1.19,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP04',
   },
   {
@@ -1272,8 +1257,6 @@ const characters: Character[] = [
     },
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/10/CP05_Modok-1.webp',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP05',
   },
   {
@@ -1388,8 +1371,6 @@ const characters: Character[] = [
       zoom: 1.8,
       pan: 37,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP07',
   },
   {
@@ -1483,8 +1464,6 @@ const characters: Character[] = [
       zoom: 1.8,
       pan: 33,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP07',
   },
   {
@@ -1576,8 +1555,6 @@ const characters: Character[] = [
       y: 49.1,
       zoom: 1.13,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP08',
   },
   {
@@ -1657,8 +1634,6 @@ const characters: Character[] = [
       y: 47.9,
       zoom: 1.13,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP08',
   },
   {
@@ -1742,8 +1717,6 @@ const characters: Character[] = [
       y: 53.5,
       zoom: 1.25,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP09',
   },
   {
@@ -1824,8 +1797,6 @@ const characters: Character[] = [
       y: 50.4,
       zoom: 1.21,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP10',
   },
   {
@@ -1919,8 +1890,6 @@ const characters: Character[] = [
       y: 48.3,
       zoom: 1.08,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP10',
   },
   {
@@ -2023,8 +1992,6 @@ const characters: Character[] = [
       zoom: 1.25,
       pan: 50,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP11',
   },
   {
@@ -2108,8 +2075,6 @@ const characters: Character[] = [
       y: 47.1,
       zoom: 1.11,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP11',
   },
   {
@@ -2241,8 +2206,6 @@ const characters: Character[] = [
       y: 49.8,
       zoom: 1.11,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP12',
   },
   {
@@ -2369,8 +2332,6 @@ const characters: Character[] = [
       zoom: 1.6,
       pan: 75,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP12',
   },
   {
@@ -2458,8 +2419,6 @@ const characters: Character[] = [
       y: 47.9,
       zoom: 1.1,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP13',
   },
   {
@@ -2550,8 +2509,6 @@ const characters: Character[] = [
       y: 46.7,
       zoom: 1.1,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP13',
   },
   {
@@ -2668,8 +2625,6 @@ const characters: Character[] = [
       y: 52.1,
       zoom: 1.07,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP15',
   },
   {
@@ -2772,8 +2727,6 @@ const characters: Character[] = [
       y: 50.8,
       zoom: 1.08,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP15',
   },
   {
@@ -2856,8 +2809,6 @@ const characters: Character[] = [
       y: 26.6,
       zoom: 2.26,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP16',
   },
   {
@@ -2957,8 +2908,6 @@ const characters: Character[] = [
       y: 71.6,
       zoom: 2.32,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP16',
   },
   {
@@ -3040,8 +2989,6 @@ const characters: Character[] = [
       y: 35.4,
       zoom: 3,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP17',
   },
   {
@@ -3105,8 +3052,6 @@ const characters: Character[] = [
       y: 73.2,
       zoom: 1.96,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP17',
   },
   {
@@ -3187,8 +3132,6 @@ const characters: Character[] = [
       zoom: 1.31,
       pan: 41,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP18',
   },
   {
@@ -3276,8 +3219,6 @@ const characters: Character[] = [
       y: 53.9,
       zoom: 1.4,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP19',
   },
   {
@@ -3379,8 +3320,6 @@ const characters: Character[] = [
       y: 45.5,
       zoom: 1.13,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP19',
   },
   {
@@ -3489,8 +3428,6 @@ const characters: Character[] = [
       y: 29.1,
       zoom: 2.49,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP20',
   },
   {
@@ -3602,8 +3539,6 @@ const characters: Character[] = [
       y: 71.6,
       zoom: 2.27,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP20',
   },
   {
@@ -3763,8 +3698,6 @@ const characters: Character[] = [
       zoom: 0.95,
       fill: '#000',
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP21',
   },
   {
@@ -3867,8 +3800,6 @@ const characters: Character[] = [
       y: 40,
       zoom: 1,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP23',
   },
   {
@@ -3927,8 +3858,6 @@ const characters: Character[] = [
     ],
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/06/Wong-Gallery-images_Background.webp',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP23',
   },
   {
@@ -4017,8 +3946,6 @@ const characters: Character[] = [
       y: 47.9,
       zoom: 1.17,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP24',
   },
   {
@@ -4093,8 +4020,6 @@ const characters: Character[] = [
       y: 46.7,
       zoom: 1.13,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP24',
   },
   {
@@ -4219,8 +4144,6 @@ const characters: Character[] = [
       zoom: 1.04,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP25',
   },
   {
@@ -4279,8 +4202,6 @@ const characters: Character[] = [
     ],
     baseType: '35mm',
     image: 'images/home/CP26_Wasp.jpg',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP26',
   },
   {
@@ -4343,8 +4264,6 @@ const characters: Character[] = [
     ],
     baseType: '35mm',
     image: 'images/home/CP26_Wasp.jpg',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP26',
   },
   {
@@ -4403,8 +4322,6 @@ const characters: Character[] = [
     ],
     baseType: '35mm',
     image: 'images/home/CP26_AntMan.jpg',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP26',
   },
   {
@@ -4462,8 +4379,6 @@ const characters: Character[] = [
     ],
     baseType: '35mm',
     image: 'images/home/CP26_AntMan.jpg',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP26',
   },
   {
@@ -4561,8 +4476,6 @@ const characters: Character[] = [
       y: 73,
       zoom: 2.11,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP27',
   },
   {
@@ -4685,8 +4598,6 @@ const characters: Character[] = [
       y: 49.1,
       zoom: 1.1,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP28',
   },
   {
@@ -4789,8 +4700,6 @@ const characters: Character[] = [
       y: 46.7,
       zoom: 1.13,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP28',
   },
   {
@@ -4893,8 +4802,6 @@ const characters: Character[] = [
       zoom: 2.1,
       pan: 50,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP29',
   },
   {
@@ -5023,8 +4930,6 @@ const characters: Character[] = [
       y: 47.9,
       zoom: 1.1,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP30',
   },
   {
@@ -5106,8 +5011,6 @@ const characters: Character[] = [
       y: 46.7,
       zoom: 1.1,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP30',
   },
   {
@@ -5211,8 +5114,6 @@ const characters: Character[] = [
       y: 47.5,
       zoom: 1.1,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP32',
   },
   {
@@ -5297,8 +5198,6 @@ const characters: Character[] = [
       y: 46.7,
       zoom: 1.1,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP32',
   },
   {
@@ -5407,8 +5306,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 52,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP33',
   },
   {
@@ -5588,8 +5485,6 @@ const characters: Character[] = [
       zoom: 2.09,
       pan: 43,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP34',
   },
   {
@@ -5695,8 +5590,6 @@ const characters: Character[] = [
       zoom: 1.62,
       pan: 30,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP34',
   },
   {
@@ -5828,8 +5721,6 @@ const characters: Character[] = [
       zoom: 1.45,
       pan: 54,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP35',
   },
   {
@@ -5913,8 +5804,6 @@ const characters: Character[] = [
       zoom: 1.62,
       pan: 67,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP35',
   },
   {
@@ -6012,8 +5901,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 54,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP37',
   },
   {
@@ -6115,8 +6002,6 @@ const characters: Character[] = [
       zoom: 1.36,
       pan: 61,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP37',
   },
   {
@@ -6213,8 +6098,6 @@ const characters: Character[] = [
       zoom: 1.04,
       pan: 54,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP38',
   },
   {
@@ -6307,8 +6190,6 @@ const characters: Character[] = [
       zoom: 1.02,
       pan: 66,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP38',
   },
   {
@@ -6393,8 +6274,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP39',
   },
   {
@@ -6507,8 +6386,6 @@ const characters: Character[] = [
       zoom: 1.08,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP40',
   },
   {
@@ -6607,8 +6484,6 @@ const characters: Character[] = [
       y: 49,
       zoom: 1.02,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP40',
   },
   {
@@ -6709,8 +6584,6 @@ const characters: Character[] = [
       y: 53,
       zoom: 1.25,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP41',
   },
   {
@@ -6810,8 +6683,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 61,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP41',
   },
   {
@@ -6896,8 +6767,6 @@ const characters: Character[] = [
       zoom: 1.43,
       pan: 61,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP42',
   },
   {
@@ -6985,8 +6854,6 @@ const characters: Character[] = [
       y: 54,
       zoom: 1.22,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP42',
   },
   {
@@ -7085,8 +6952,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 41,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP43',
   },
   {
@@ -7172,8 +7037,6 @@ const characters: Character[] = [
       y: 50.4,
       zoom: 1.21,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP43',
   },
   {
@@ -7375,8 +7238,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 46,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP45',
   },
   {
@@ -7474,8 +7335,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 44,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP45',
   },
   {
@@ -7570,8 +7429,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 47,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP46',
   },
   {
@@ -7671,8 +7528,6 @@ const characters: Character[] = [
       zoom: 1.28,
       pan: 23,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP47',
   },
   {
@@ -7781,8 +7636,6 @@ const characters: Character[] = [
       zoom: 1.26,
       pan: 32,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP47',
   },
   {
@@ -7902,8 +7755,6 @@ const characters: Character[] = [
       zoom: 1.07,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP48',
   },
   {
@@ -8002,8 +7853,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP48',
   },
   {
@@ -8101,8 +7950,6 @@ const characters: Character[] = [
       zoom: 1.48,
       pan: 57,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP49',
   },
   {
@@ -8191,8 +8038,6 @@ const characters: Character[] = [
       zoom: 1.25,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP49',
   },
   {
@@ -8315,8 +8160,6 @@ const characters: Character[] = [
       zoom: 1.04,
       pan: 65,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP50',
   },
   {
@@ -8410,8 +8253,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 60,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP50',
   },
   {
@@ -8504,8 +8345,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 62,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP52',
   },
   {
@@ -8584,8 +8423,6 @@ const characters: Character[] = [
       zoom: 1.7,
       pan: 26,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP52',
   },
   {
@@ -8697,8 +8534,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP53',
   },
   {
@@ -8811,8 +8646,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP53',
   },
   {
@@ -8906,8 +8739,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP54',
   },
 
@@ -9019,8 +8850,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP55',
   },
   {
@@ -9073,8 +8902,6 @@ const characters: Character[] = [
       y: 40,
       zoom: 1.4,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP55',
   },
   {
@@ -9205,8 +9032,6 @@ const characters: Character[] = [
       zoom: 1.1,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP56',
   },
   {
@@ -9335,8 +9160,6 @@ const characters: Character[] = [
       zoom: 1.01,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP57',
   },
   {
@@ -9434,8 +9257,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP57',
   },
   {
@@ -9517,8 +9338,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 50,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP58',
   },
   {
@@ -9600,8 +9419,6 @@ const characters: Character[] = [
       zoom: 1.01,
       pan: 50,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP58',
   },
   {
@@ -9714,8 +9531,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP60',
   },
   {
@@ -9801,8 +9616,6 @@ const characters: Character[] = [
       zoom: 1.33,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP60',
   },
   {
@@ -9890,8 +9703,6 @@ const characters: Character[] = [
       zoom: 2.05,
       pan: 38,
     },
-    painted: 'yes',
-    owned: 'yes',
     expansion: 'CP61',
   },
   {
@@ -10009,8 +9820,6 @@ const characters: Character[] = [
       zoom: 1.3,
       pan: 70,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP61',
   },
   {
@@ -10083,8 +9892,6 @@ const characters: Character[] = [
       zoom: 1.6,
       pan: 60,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP62',
   },
   {
@@ -10145,8 +9952,6 @@ const characters: Character[] = [
       zoom: 1.1,
       pan: 22,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP62',
   },
   {
@@ -10244,8 +10049,6 @@ const characters: Character[] = [
       zoom: 1.02,
       pan: 38,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP63',
   },
   {
@@ -10336,8 +10139,6 @@ const characters: Character[] = [
       zoom: 1.13,
       pan: 44,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP63',
   },
   {
@@ -10438,8 +10239,6 @@ const characters: Character[] = [
       zoom: 1.12,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP64',
   },
   {
@@ -10549,8 +10348,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP64',
   },
   {
@@ -10650,8 +10447,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP65',
   },
   {
@@ -10745,8 +10540,6 @@ const characters: Character[] = [
       zoom: 1.18,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP65',
   },
   {
@@ -10840,8 +10633,6 @@ const characters: Character[] = [
       y: 66,
       zoom: 1.55,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP65',
   },
   {
@@ -10957,8 +10748,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 44,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP67',
   },
   {
@@ -11078,8 +10867,6 @@ const characters: Character[] = [
       zoom: 1.22,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP67',
   },
   //CP68 Sanctum Sanctorum
@@ -11179,8 +10966,6 @@ const characters: Character[] = [
       zoom: 1.4,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP71',
   },
   {
@@ -11280,8 +11065,6 @@ const characters: Character[] = [
       zoom: 1.21,
       pan: 53,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP71',
   },
   {
@@ -11445,8 +11228,6 @@ const characters: Character[] = [
     },
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/11/CP51-Transparent.webp',
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP51',
   },
   {
@@ -11545,8 +11326,6 @@ const characters: Character[] = [
       y: 47.8,
       zoom: 1.05,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP66',
   },
   {
@@ -11692,8 +11471,6 @@ const characters: Character[] = [
       zoom: 1.22,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP69',
   },
   {
@@ -11818,8 +11595,6 @@ const characters: Character[] = [
       zoom: 1.59,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP69',
   },
   {
@@ -11926,8 +11701,6 @@ const characters: Character[] = [
       zoom: 1.25,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP74',
   },
   {
@@ -11982,8 +11755,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 0,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP74',
   },
   {
@@ -12081,8 +11852,6 @@ const characters: Character[] = [
       zoom: 1.23,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP75',
   },
   {
@@ -12171,8 +11940,6 @@ const characters: Character[] = [
       zoom: 1.06,
       pan: 52,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP76',
   },
   {
@@ -12271,8 +12038,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP76',
   },
   {
@@ -12369,8 +12134,6 @@ const characters: Character[] = [
       zoom: 1.28,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP77',
   },
   {
@@ -12461,8 +12224,6 @@ const characters: Character[] = [
       zoom: 1.06,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP77',
   },
   {
@@ -12615,8 +12376,6 @@ const characters: Character[] = [
       zoom: 1.3,
       pan: 50,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP79',
   },
   {
@@ -12702,8 +12461,6 @@ const characters: Character[] = [
       zoom: 1.07,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP79',
   },
   {
@@ -12773,8 +12530,6 @@ const characters: Character[] = [
       y: 51.8,
       zoom: 1.27,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP79',
   },
   {
@@ -12895,8 +12650,6 @@ const characters: Character[] = [
       zoom: 1.16,
       pan: 42,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP81',
   },
   {
@@ -13001,8 +12754,6 @@ const characters: Character[] = [
       zoom: 1.03,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP81',
   },
   {
@@ -13096,8 +12847,6 @@ const characters: Character[] = [
       zoom: 1.16,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP82',
   },
   {
@@ -13197,8 +12946,6 @@ const characters: Character[] = [
       zoom: 1.12,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP82',
   },
   {
@@ -13296,8 +13043,6 @@ const characters: Character[] = [
     ],
     baseType: '35mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2025/07/CP83-web@1400.webp',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP83',
   },
   {
@@ -13401,8 +13146,6 @@ const characters: Character[] = [
       zoom: 1.09,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP88',
   },
   {
@@ -13481,8 +13224,6 @@ const characters: Character[] = [
       zoom: 1.06,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP88',
   },
   {
@@ -13562,8 +13303,6 @@ const characters: Character[] = [
       zoom: 1.03,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP89',
   },
   {
@@ -13648,8 +13387,6 @@ const characters: Character[] = [
       zoom: 1.03,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP89',
   },
   {
@@ -13774,8 +13511,6 @@ const characters: Character[] = [
     },
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/05/CP90-Cosmic-Ghost-Rider-Product-Image.webp',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP90',
   },
   {
@@ -13884,8 +13619,6 @@ const characters: Character[] = [
       zoom: 1.17,
       pan: 50,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -13991,8 +13724,6 @@ const characters: Character[] = [
       zoom: 1.17,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -14095,8 +13826,6 @@ const characters: Character[] = [
       zoom: 1.2,
       pan: 44,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -14191,8 +13920,6 @@ const characters: Character[] = [
       zoom: 1.52,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP91',
   },
   {
@@ -14299,8 +14026,6 @@ const characters: Character[] = [
     },
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2022/10/MalekithGlamourShot_FB.webp',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP93',
   },
   {
@@ -14418,8 +14143,6 @@ const characters: Character[] = [
       y: 50,
       zoom: 1.5,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP94',
   },
   {
@@ -14546,8 +14269,6 @@ const characters: Character[] = [
       zoom: 2,
       pan: 100,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP94',
   },
   {
@@ -14635,8 +14356,6 @@ const characters: Character[] = [
       zoom: 1.37,
       pan: 41,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP96',
   },
   {
@@ -14745,8 +14464,6 @@ const characters: Character[] = [
       zoom: 1.36,
       pan: 41,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP96',
   },
   {
@@ -14820,8 +14537,6 @@ const characters: Character[] = [
       y: 49.5,
       zoom: 1.01,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP98',
   },
   {
@@ -14960,8 +14675,6 @@ const characters: Character[] = [
       zoom: 1.01,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP100',
   },
   {
@@ -15054,8 +14767,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP100',
   },
   {
@@ -15130,8 +14841,6 @@ const characters: Character[] = [
       zoom: 1.2,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP102',
   },
   {
@@ -15225,8 +14934,6 @@ const characters: Character[] = [
       zoom: 1.25,
       pan: 53,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP102',
   },
   {
@@ -15320,8 +15027,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP103',
   },
   {
@@ -15430,8 +15135,6 @@ const characters: Character[] = [
       zoom: 1.2,
       pan: 53,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP103',
   },
   {
@@ -15687,8 +15390,6 @@ const characters: Character[] = [
       zoom: 1.02,
       pan: 49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP107',
   },
   {
@@ -15866,8 +15567,6 @@ const characters: Character[] = [
       zoom: 1.34,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP109',
   },
   {
@@ -15979,8 +15678,6 @@ const characters: Character[] = [
       zoom: 1.3,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP109',
   },
   {
@@ -16069,8 +15766,6 @@ const characters: Character[] = [
       zoom: 1.19,
       pan: 49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP112',
   },
   {
@@ -16160,8 +15855,6 @@ const characters: Character[] = [
       zoom: 1.25,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP112',
   },
   {
@@ -16272,8 +15965,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP116',
   },
   {
@@ -16383,8 +16074,6 @@ const characters: Character[] = [
       zoom: 1.03,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP116',
   },
   {
@@ -16491,8 +16180,6 @@ const characters: Character[] = [
       y: 49.3,
       zoom: 1.8,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP126',
   },
   {
@@ -16611,8 +16298,6 @@ const characters: Character[] = [
       zoom: 1.54,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP126',
   },
   {
@@ -16715,8 +16400,6 @@ const characters: Character[] = [
       y: 47.8,
       zoom: 1.26,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP129',
   },
   {
@@ -16825,8 +16508,6 @@ const characters: Character[] = [
       y: 49.6,
       zoom: 1.81,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP129',
   },
   {
@@ -16943,8 +16624,6 @@ const characters: Character[] = [
       y: 34.7,
       zoom: 1.44,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP130',
   },
   {
@@ -17038,8 +16717,6 @@ const characters: Character[] = [
       zoom: 1.08,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP130',
   },
   {
@@ -17153,8 +16830,6 @@ const characters: Character[] = [
       zoom: 1.09,
       pan: 44,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP137',
   },
   {
@@ -17273,8 +16948,6 @@ const characters: Character[] = [
       y: 37.9,
       zoom: 1.34,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP137',
   },
   {
@@ -17391,8 +17064,6 @@ const characters: Character[] = [
       zoom: 1.41,
       pan: 54,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17497,8 +17168,6 @@ const characters: Character[] = [
       zoom: 1.32,
       pan: 53,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17624,8 +17293,6 @@ const characters: Character[] = [
       zoom: 1.22,
       pan: 40,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17737,8 +17404,6 @@ const characters: Character[] = [
       zoom: 1.37,
       pan: 64,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17850,8 +17515,6 @@ const characters: Character[] = [
       zoom: 1.04,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -17947,8 +17610,6 @@ const characters: Character[] = [
       zoom: 1.03,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -18049,8 +17710,6 @@ const characters: Character[] = [
       zoom: 1.08,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -18149,8 +17808,6 @@ const characters: Character[] = [
       zoom: 1.18,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -18233,8 +17890,6 @@ const characters: Character[] = [
       zoom: 1.3,
       pan: 50,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -18365,8 +18020,6 @@ const characters: Character[] = [
       zoom: 1.26,
       pan: 43,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -18469,8 +18122,6 @@ const characters: Character[] = [
       zoom: 1.14,
       pan: 79,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -18525,8 +18176,6 @@ const characters: Character[] = [
       zoom: 1.61,
       pan: 29,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP143',
   },
   {
@@ -18614,8 +18263,6 @@ const characters: Character[] = [
     ],
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/03/CP144-Product-Image.webp',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP144',
   },
   {
@@ -18745,8 +18392,6 @@ const characters: Character[] = [
     },
     baseType: '65mm',
     image: 'https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2023/03/CP145-Product-Image.webp',
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP145',
   },
   {
@@ -18840,8 +18485,6 @@ const characters: Character[] = [
       zoom: 1.56,
       pan: 42,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP151',
   },
   {
@@ -18958,8 +18601,6 @@ const characters: Character[] = [
       zoom: 1.04,
       pan: 53,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP151',
   },
   {
@@ -19038,8 +18679,6 @@ const characters: Character[] = [
       zoom: 1.01,
       pan: 49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP152',
   },
   {
@@ -19139,8 +18778,6 @@ const characters: Character[] = [
       zoom: 1.2,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP152',
   },
   {
@@ -19234,8 +18871,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 41,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP153',
   },
   {
@@ -19348,8 +18983,6 @@ const characters: Character[] = [
       zoom: 1.32,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP153',
   },
   {
@@ -19452,8 +19085,6 @@ const characters: Character[] = [
       y: 20.7,
       zoom: 2.42,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -19556,8 +19187,6 @@ const characters: Character[] = [
       y: 27.2,
       zoom: 2.39,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -19652,8 +19281,6 @@ const characters: Character[] = [
       y: 68.8,
       zoom: 1.6,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -19756,8 +19383,6 @@ const characters: Character[] = [
       y: 78.4,
       zoom: 2.31,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP154',
   },
   {
@@ -19847,8 +19472,6 @@ const characters: Character[] = [
       zoom: 1.66,
       pan: 51,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP155',
   },
   {
@@ -19966,8 +19589,6 @@ const characters: Character[] = [
       zoom: 1.81,
       pan: 44,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP155',
   },
   {
@@ -20050,8 +19671,6 @@ const characters: Character[] = [
       zoom: 1.1,
       pan: 49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -20137,8 +19756,6 @@ const characters: Character[] = [
       zoom: 1.31,
       pan: 54,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -20222,8 +19839,6 @@ const characters: Character[] = [
       zoom: 1.25,
       pan: 49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -20320,8 +19935,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 31,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -20381,8 +19994,6 @@ const characters: Character[] = [
       y: 26.6,
       zoom: 2.21,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP156',
   },
   {
@@ -20474,8 +20085,6 @@ const characters: Character[] = [
       zoom: 1.3,
       pan: 52,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP158',
   },
   {
@@ -20551,8 +20160,6 @@ const characters: Character[] = [
       zoom: 1.17,
       pan: 52,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP158',
   },
   {
@@ -20683,8 +20290,6 @@ const characters: Character[] = [
       zoom: 1.07,
       pan: 48,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP160',
   },
   {
@@ -20800,8 +20405,6 @@ const characters: Character[] = [
       y: 36.3,
       zoom: 1.47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP162',
   },
   {
@@ -20902,8 +20505,6 @@ const characters: Character[] = [
       zoom: 1.16,
       pan: 52,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP162',
   },
   {
@@ -21016,8 +20617,6 @@ const characters: Character[] = [
       y: 65.9,
       zoom: 1.76,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP166',
   },
   {
@@ -21114,8 +20713,6 @@ const characters: Character[] = [
       y: 25.4,
       zoom: 2.52,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP166',
   },
   {
@@ -21231,8 +20828,6 @@ const characters: Character[] = [
       y: 25.2,
       zoom: 2.47,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP166',
   },
   {
@@ -21326,8 +20921,6 @@ const characters: Character[] = [
       y: 71,
       zoom: 2.27,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP166',
   },
   {
@@ -21416,8 +21009,6 @@ const characters: Character[] = [
       y: 66.9,
       zoom: 1.81,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP168',
   },
   {
@@ -21523,8 +21114,6 @@ const characters: Character[] = [
       y: 65.5,
       zoom: 1.76,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP168',
   },
   {
@@ -21658,8 +21247,6 @@ const characters: Character[] = [
       zoom: 1.15,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP168',
   },
   {
@@ -21767,8 +21354,6 @@ const characters: Character[] = [
       y: 73.2,
       zoom: 2.14,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP169',
   },
   {
@@ -21879,8 +21464,6 @@ const characters: Character[] = [
       y: 26.9,
       zoom: 1.86,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP169',
   },
   {
@@ -22001,8 +21584,6 @@ const characters: Character[] = [
       y: 71.6,
       zoom: 1.84,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP169',
   },
   {
@@ -22104,8 +21685,6 @@ const characters: Character[] = [
       y: 67.4,
       zoom: 1.79,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP170',
   },
   {
@@ -22229,8 +21808,6 @@ const characters: Character[] = [
       y: 24.3,
       zoom: 2.61,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP170',
   },
   {
@@ -22313,8 +21890,6 @@ const characters: Character[] = [
       y: 57.4,
       zoom: 2,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP170',
   },
   {
@@ -22387,8 +21962,6 @@ const characters: Character[] = [
       y: 70.6,
       zoom: 2.1,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP173',
   },
   {
@@ -22502,8 +22075,6 @@ const characters: Character[] = [
       y: 55.9,
       zoom: 1.76,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP173',
   },
   {
@@ -22596,8 +22167,6 @@ const characters: Character[] = [
       y: 23.8,
       zoom: 2.47,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP173',
   },
   {
@@ -22691,8 +22260,6 @@ const characters: Character[] = [
       y: 65.8,
       zoom: 1.96,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP186',
   },
   {
@@ -22778,8 +22345,6 @@ const characters: Character[] = [
       y: 44.2,
       zoom: 1.42,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CP186',
   },
   {
@@ -22882,8 +22447,6 @@ const characters: Character[] = [
       y: 29.9,
       zoom: 1.77,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP191',
   },
   {
@@ -22981,8 +22544,6 @@ const characters: Character[] = [
       y: 72.2,
       zoom: 2.27,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP191',
   },
   {
@@ -23093,8 +22654,6 @@ const characters: Character[] = [
       y: 73.3,
       zoom: 2.35,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP191',
   },
   {
@@ -23191,8 +22750,6 @@ const characters: Character[] = [
       zoom: 1.44,
       pan: 49,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -23291,8 +22848,6 @@ const characters: Character[] = [
       y: 73.7,
       zoom: 2,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -23387,8 +22942,6 @@ const characters: Character[] = [
       y: 25.8,
       zoom: 2,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -23496,8 +23049,6 @@ const characters: Character[] = [
       y: 76.1,
       zoom: 2.18,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CP245',
   },
   {
@@ -23584,8 +23135,6 @@ const characters: Character[] = [
       y: 53.3,
       zoom: 2.01,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CA23',
   },
   {
@@ -23702,8 +23251,6 @@ const characters: Character[] = [
       y: 61.7,
       zoom: 1.49,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP09',
   },
   {
@@ -23812,8 +23359,6 @@ const characters: Character[] = [
       y: 49.8,
       zoom: 1.09,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP09',
   },
   {
@@ -23907,8 +23452,6 @@ const characters: Character[] = [
       y: 45.2,
       zoom: 1.45,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP09',
   },
   {
@@ -24019,8 +23562,6 @@ const characters: Character[] = [
       zoom: 1.32,
       pan: 47,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CPE03',
   },
   {
@@ -24130,8 +23671,6 @@ const characters: Character[] = [
       zoom: 1.21,
       pan: 45,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CPE03',
   },
   {
@@ -24220,8 +23759,6 @@ const characters: Character[] = [
       zoom: 1.05,
       pan: 46,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CPE04',
   },
   {
@@ -24312,8 +23849,6 @@ const characters: Character[] = [
       zoom: 1,
       pan: 43,
     },
-    painted: 'no',
-    owned: 'yes',
     expansion: 'CPE04',
   },
   {
@@ -24436,8 +23971,6 @@ const characters: Character[] = [
       y: 51.8,
       zoom: 1.21,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'CA13',
   },
   {
@@ -24545,8 +24078,6 @@ const characters: Character[] = [
       y: 49.2,
       zoom: 1.28,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP07',
   },
   {
@@ -24642,8 +24173,6 @@ const characters: Character[] = [
       y: 23.6,
       zoom: 2.17,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP08',
   },
   {
@@ -24745,8 +24274,6 @@ const characters: Character[] = [
       y: 59.6,
       zoom: 2.12,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP08',
   },
   {
@@ -24833,8 +24360,6 @@ const characters: Character[] = [
       y: 72.2,
       zoom: 2.08,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP08',
   },
   {
@@ -24928,8 +24453,6 @@ const characters: Character[] = [
       y: 62.5,
       zoom: 2.03,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP08',
   },
   {
@@ -25026,8 +24549,6 @@ const characters: Character[] = [
       y: 41.4,
       zoom: 1.74,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP17',
   },
   {
@@ -25120,8 +24641,6 @@ const characters: Character[] = [
       y: 48.3,
       zoom: 1.27,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP17',
   },
   {
@@ -25218,8 +24737,6 @@ const characters: Character[] = [
       y: 64.5,
       zoom: 1.81,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP17',
   },
   {
@@ -25346,8 +24863,6 @@ const characters: Character[] = [
       y: 42.9,
       zoom: 1.76,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP24',
   },
   {
@@ -25440,8 +24955,6 @@ const characters: Character[] = [
       y: 25.9,
       zoom: 2.17,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP24',
   },
   {
@@ -25533,8 +25046,6 @@ const characters: Character[] = [
       y: 70.6,
       zoom: 1.96,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP24',
   },
   {
@@ -25563,8 +25074,6 @@ const characters: Character[] = [
       y: 47.3,
       zoom: 1.42,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP25',
     dataStatus: 'stub',
   },
@@ -25594,8 +25103,6 @@ const characters: Character[] = [
       y: 21.4,
       zoom: 2.63,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP25',
     dataStatus: 'stub',
   },
@@ -25625,11 +25132,18 @@ const characters: Character[] = [
       y: 70.3,
       zoom: 1.88,
     },
-    painted: 'no',
-    owned: 'no',
     expansion: 'MCP25',
     dataStatus: 'stub',
   },
 ]
+
+const mine = new Map(collection.map((c) => [c.index, c]))
+
+/** The characters with my collection joined on. One missing from the collection counts as not owned. */
+const characters: Character[] = cards.map((c) => ({
+  ...c,
+  painted: mine.get(c.index)?.painted ?? 'no',
+  owned: mine.get(c.index)?.owned ?? 'no',
+}))
 
 export default characters

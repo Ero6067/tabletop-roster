@@ -1,10 +1,14 @@
-// Checks backend/data/characters.ts, tactics.ts and crisis.ts, and the StarCraft data
+// Checks backend/data/characters.ts, tactics.ts and crisis.ts (and the collection/ files they join
+// on), and the StarCraft data
 // (backend/data/starcraft/), for values TypeScript can't catch
 // on its own: numbers out of range, repeated ids or names, stubs with stats, and
 // similar mistakes. The shape of each entry (field names and types) is checked by
 // `npm run typecheck`.
 // Run with `npm run check:data`. Exits with code 1 and lists every problem it finds.
 import characters from "../backend/data/characters.ts";
+import characterCollection from "../backend/data/collection/characters.ts";
+import tacticCollection from "../backend/data/collection/tactics.ts";
+import crisisCollection from "../backend/data/collection/crisis.ts";
 import tactics from "../backend/data/tactics.ts";
 import crisisCards from "../backend/data/crisis.ts";
 import type {
@@ -170,6 +174,32 @@ for (const c of characters) {
     if (x.superpowers) checkPowers(w, x.superpowers);
   }
 }
+
+// Each collection/ file has one entry per card, and its copied fields (name, and so on) match the
+// card data.
+const checkCollection = <E extends { index: string }>(
+  file: string,
+  entries: E[],
+  cards: (E & Record<string, unknown>)[] | { index: string }[],
+  copied: (keyof E & string)[],
+): void => {
+  const listed = new Set<string>();
+  for (const e of entries) {
+    const who = `collection/${file} ${e.index}`;
+    const card = (cards as Record<string, unknown>[]).find((x) => x.index === e.index);
+    if (listed.has(e.index)) fail(who, "is listed twice");
+    listed.add(e.index);
+    if (!card) fail(who, `isn't in ${file}`);
+    else
+      for (const key of copied)
+        if (e[key] !== card[key]) fail(who, `${key} "${String(e[key])}" should be "${String(card[key])}" as in ${file}`);
+  }
+  for (const c of cards)
+    if (!listed.has(c.index)) fail(c.index, `is missing from collection/${file}`);
+};
+checkCollection("characters.ts", characterCollection, characters, ["name", "alias", "expansion"]);
+checkCollection("tactics.ts", tacticCollection, tactics, ["name", "pack"]);
+checkCollection("crisis.ts", crisisCollection, crisisCards, ["name"]);
 
 // Team Tactic cards: ids and names must be unique, and every card needs a name.
 const tacticIds = new Set<string>();
