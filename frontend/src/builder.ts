@@ -25,12 +25,24 @@ export const RESTRICTED: readonly string[] = [
 ];
 export const MAX_RESTRICTED = 2;
 
-export type Format = "standard" | "extended";
+export type Format = "standard" | "extended" | "beer-and-pretzel";
 
 export const FORMAT_LABELS: Record<Format, string> = {
   standard: "Standard",
   extended: "Extended",
+  "beer-and-pretzel": "Beer and Pretzel",
 };
+
+/**
+ * Beer and Pretzel is a house format, not one of AMG's: characters up to a chosen Threat value,
+ * 5 Team Tactic cards and no Crisis Cards. The whole list is the squad, and any card is allowed.
+ */
+export const isCasual = (format: Format): boolean => format === "beer-and-pretzel";
+export const CASUAL_TACTICS = 5;
+
+/** How many Team Tactic cards a list holds. */
+export const tacticLimit = (format: Format): number =>
+  isCasual(format) ? CASUAL_TACTICS : ROSTER_LIMITS.tactics;
 
 /** A saved list: ids of the characters and cards on the Roster. */
 export interface RosterList {
@@ -56,7 +68,23 @@ export const emptyList = (): RosterList => ({
 });
 
 /** Threat values printed on Crisis Cards. */
-export const THREAT_LEVELS = [15, 16, 17, 18, 19, 20] as const;
+export const THREAT_LEVELS: readonly number[] = [15, 16, 17, 18, 19, 20];
+
+/** Beer and Pretzel isn't tied to a Crisis Card, so it offers smaller and bigger games too: 10 to 30. */
+const CASUAL_THREAT_LEVELS: readonly number[] = Array.from({ length: 21 }, (_, i) => i + 10);
+
+export const threatLevels = (format: Format): readonly number[] =>
+  isCasual(format) ? CASUAL_THREAT_LEVELS : THREAT_LEVELS;
+
+/** Changes a list's format, resetting a Threat value the new format doesn't offer. */
+export const withFormat = (list: RosterList, format: Format): RosterList => ({
+  ...list,
+  format,
+  threat: threatLevels(format).includes(list.threat) ? list.threat : emptyList().threat,
+});
+
+export const totalThreat = (chars: Character[]): number =>
+  chars.reduce((sum, c) => sum + (c.statistics.points ?? 0), 0);
 
 /**
  * Characters that can go on a Roster here: the ones on the app's roster that have a Threat value.
@@ -73,10 +101,10 @@ export const alterEgo = (c: Character): string => c.alias || c.name;
 const rosterKey = (c: Character) => `${c.name}|${c.alias}`;
 
 export const isLegalTactic = (t: TacticCard, format: Format): boolean =>
-  format === "extended" || t.standard;
+  format !== "standard" || t.standard;
 
 export const isLegalCrisis = (c: CrisisCard, format: Format): boolean =>
-  format === "extended" || c.standard;
+  format !== "standard" || c.standard;
 
 /** Every affiliation on the Roster, with how many characters have it, most common first. */
 export const affiliationCounts = (
@@ -127,6 +155,13 @@ export const rosterIssues = (list: RosterList, data: ListData): string[] => {
     if (have < need) issues.push(`Add ${need - have} more ${what}.`);
     if (have > need) issues.push(`Remove ${have - need} ${what}.`);
   };
+
+  if (isCasual(list.format)) {
+    if (characters.length === 0) issues.push("Add some characters.");
+    count(tactics.length, CASUAL_TACTICS, "Team Tactic cards");
+    return [...issues, ...checkSquad(characters, list.threat).issues];
+  }
+
   count(characters.length, ROSTER_LIMITS.characters, "characters");
   count(tactics.length, ROSTER_LIMITS.tactics, "Team Tactic cards");
   count(secure.length, ROSTER_LIMITS.secure, "Secure Crisis Cards");
@@ -208,7 +243,7 @@ export interface SquadCheck {
 
 /** Checks a squad against the Maximum Threat: total Threat, shared Alter Egos and Squad Affiliation. */
 export const checkSquad = (squad: Character[], maxThreat: number): SquadCheck => {
-  const threat = squad.reduce((sum, c) => sum + (c.statistics.points ?? 0), 0);
+  const threat = totalThreat(squad);
   const egos = new Map<string, number>();
   for (const c of squad) egos.set(alterEgo(c), (egos.get(alterEgo(c)) ?? 0) + 1);
   const duplicates = [...egos].filter(([, n]) => n > 1).map(([e]) => e);
@@ -246,9 +281,10 @@ export const parseList = (raw: string | null): RosterList => {
     const v = JSON.parse(raw) as Partial<RosterList>;
     const ids = (x: unknown) =>
       Array.isArray(x) ? x.filter((i): i is string => typeof i === "string") : [];
+    const format = (Object.keys(FORMAT_LABELS) as Format[]).find((f) => f === v.format);
     return {
       name: typeof v.name === "string" ? v.name : "",
-      format: v.format === "extended" ? "extended" : "standard",
+      format: format ?? "standard",
       characters: ids(v.characters),
       tactics: ids(v.tactics),
       crises: ids(v.crises),

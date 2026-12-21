@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [3.19.0] - 2026-12-20
+
+### Added
+- A **Beer and Pretzel** format in the List Builder, a house format for casual games. Pick a Threat value (10 to 30), add characters up to it and choose 5 Team Tactic cards. There are no Crisis Cards.
+  - The whole list is the squad, so the squad check covers everyone on it: total Threat, shared Alter Egos, Squad Affiliation and Leadership.
+  - Every Team Tactic card is allowed, including rotated-out ones, with no limit on Restricted cards.
+- Tests for the new format.
+
 ## [3.18.5] - 2026-12-18
 
 ### Changed

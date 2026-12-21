@@ -8,6 +8,8 @@ import {
   parseList,
   rosterIssues,
   tacticNeedsMissing,
+  isLegalTactic,
+  withFormat,
   type ListData,
   type RosterList,
 } from "./builder";
@@ -244,5 +246,50 @@ describe("leadership", () => {
     const r = checkSquad([dormammu, cap, thor], 20);
     expect(r.options).toMatchObject([{ name: "Dark Dimension", forced: true }]);
     expect(r.inactive.map((l) => l.character.index)).toEqual(["cap"]);
+  });
+});
+
+describe("Beer and Pretzel format", () => {
+  // Five 3-Threat characters and 5 Team Tactics, with no Crisis Cards.
+  const casual = (patch: Partial<RosterList> = {}): RosterList => ({
+    ...emptyList(),
+    format: "beer-and-pretzel",
+    threat: 15,
+    characters: range(5, (i) => `c${i}`),
+    tactics: range(5, (i) => `t${i}`),
+    ...patch,
+  });
+
+  it("passes with characters up to the Threat value, 5 tactics and no crises", () => {
+    expect(rosterIssues(casual(), data)).toEqual([]);
+    expect(rosterIssues(casual({ threat: 17 }), data)).toEqual([]);
+  });
+
+  it("asks for characters and 5 tactics, and never for crises", () => {
+    expect(rosterIssues(casual({ characters: [], tactics: [] }), data)).toEqual([
+      "Add some characters.",
+      "Add 5 more Team Tactic cards.",
+    ]);
+  });
+
+  it("flags going over the Threat value or over 5 tactics", () => {
+    expect(
+      rosterIssues(casual({ threat: 14, tactics: range(6, (i) => `t${i}`) }), data),
+    ).toEqual([
+      "Remove 1 Team Tactic cards.",
+      "Threat 15 is over the Maximum Threat of 14.",
+    ]);
+  });
+
+  it("allows rotated-out cards and any number of Restricted ones", () => {
+    const tactics = ["old-card", "brace-for-impact", "fall-back", "patch-up", "t0"];
+    expect(isLegalTactic(tactic("old", { standard: false }), "beer-and-pretzel")).toBe(true);
+    expect(rosterIssues(casual({ tactics }), data)).toEqual([]);
+  });
+
+  it("is remembered, and resets a Threat value the next format doesn't offer", () => {
+    expect(parseList(JSON.stringify(casual())).format).toBe("beer-and-pretzel");
+    expect(withFormat(casual({ threat: 25 }), "standard").threat).toBe(17);
+    expect(withFormat(casual({ threat: 18 }), "standard").threat).toBe(18);
   });
 });

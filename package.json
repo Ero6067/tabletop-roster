@@ -1,6 +1,6 @@
 {
   "name": "crisis-protocol",
-  "version": "3.18.5",
+  "version": "3.19.0",
   "description": "Marvel: Crisis Protocol collection tracker and character reference (React + Express)",
   "main": "backend/server.ts",
   "type": "module",
