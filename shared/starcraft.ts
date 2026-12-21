@@ -97,6 +97,9 @@ export interface ScUnit {
   owned: number;
   /** Of those, models in boxes I've finished painting. */
   painted: number;
+  /** Models in boxes I've preordered but don't have yet. Not counted as owned. Always 0 for a
+   * variant card. */
+  preordered: number;
   /** For a unit with variant cards: how many of its models I built as each variant. The rest are
    * built as the unit itself. */
   builtAs: ScBuild[];
@@ -123,6 +126,8 @@ export interface ScBox {
   /** How many of this box I own, and how many of those are fully painted. */
   owned: number;
   painted: number;
+  /** How many of this box I've preordered and don't have yet. */
+  preordered: number;
   /** Models I built as a variant card, by the variant's id, across every copy I own: like
    * { "raptor-zergling": 12 }. Models not listed are built as the unit itself. */
   built: Record<string, number>;
@@ -343,6 +348,7 @@ export const importStarcraft = (raw: CommandCenterExport): StarcraftData => {
       boxes: [],
       owned: 0,
       painted: 0,
+      preordered: 0,
       builtAs: [],
     };
   });
@@ -418,6 +424,7 @@ export const withBoxes = (data: StarcraftData, boxes: ScBox[]): StarcraftData =>
           boxes: mine.map((b) => b.index),
           owned: mine.reduce((n, b) => n + builtIn(b, u.index), 0),
           painted: mine.reduce((n, b) => n + paintedShare(b, builtIn(b, u.index)), 0),
+          preordered: 0,
           builtAs: [],
         };
       const variants = data.units.filter((v) => v.variantOf === u.index);
@@ -426,6 +433,7 @@ export const withBoxes = (data: StarcraftData, boxes: ScBox[]): StarcraftData =>
         boxes: mine.map((b) => b.index),
         owned: mine.reduce((n, b) => n + inBox(b, u.index) * b.owned, 0),
         painted: mine.reduce((n, b) => n + inBox(b, u.index) * b.painted, 0),
+        preordered: mine.reduce((n, b) => n + inBox(b, u.index) * b.preordered, 0),
         builtAs: variants
           .map((v) => ({
             unit: v.index,

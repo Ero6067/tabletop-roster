@@ -282,6 +282,8 @@ for (const c of crisisCards) {
     if (!isInt(c.owned, 0, 99)) fail(w, `owned ${c.owned} should be a whole number from 0`);
     if (!isInt(c.painted, 0, 99)) fail(w, `painted ${c.painted} should be a whole number from 0`);
     else if (c.painted > c.owned) fail(w, `has ${c.painted} painted but only ${c.owned} owned`);
+    if (c.preordered !== undefined && !isInt(c.preordered, 1, 99))
+      fail(w, `preordered ${c.preordered} should be a whole number from 1, or left out`);
     // Builds are variants of a unit in the box, and never more models than the boxes hold.
     const built = new Map<string, number>();
     for (const [id, n] of Object.entries(c.built ?? {})) {

@@ -257,6 +257,11 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
         <span className={`collection-pill painted ${u.owned && u.painted === u.owned ? "is-yes" : ""}`}>
           {!u.owned ? "Unpainted" : u.painted === u.owned ? "✓ All painted" : `${u.painted} of ${u.owned} painted`}
         </span>
+        {u.preordered > 0 && (
+          <span className="collection-pill preorder is-yes">
+            {u.preordered} {u.preordered === 1 ? "model" : "models"} on preorder
+          </span>
+        )}
       </div>
       {builds.length > 0 && (
         <table className="sc-table sc-builds">
@@ -301,6 +306,9 @@ const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; 
               <tr key={b.index}>
                 <th scope="row">
                   {b.name}
+                  {b.preordered > 0 && (
+                    <span className="flag flag--preorder">{b.preordered} on preorder</span>
+                  )}
                   {b.note && <small>{b.note}</small>}
                 </th>
                 <td>{b.contents.find((c) => c.unit === id)?.models}</td>

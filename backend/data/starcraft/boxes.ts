@@ -8,16 +8,23 @@ import type { ScBox } from '../../../shared/starcraft.ts'
 // assembly manuals for them (StarCraft-2P-Starter-Set-FE_EN.pdf and
 // StarCraft-Protoss-Starter-Set-FE_EN.pdf on https://starcraft-tmg.com/downloads).
 //
-// Not in the shop yet, so not listed: the Wave 4 units Alarak, Reaver, Stukov, Infested Marine,
-// Infested Trooper, Infested Goliath and Infested Siege Tank, and the current two-player starter set.
+// The Purification two-player starter set (Zerg against Protoss, a one-time run released in
+// December 2026) isn't in the shop yet. Its contents come from Frontline Gaming's write-up, which
+// matches ICv2's count of 20 miniatures and 57 cards. Its Goliath is taken to be the Infested Goliath,
+// since the set has no Terran side.
+//
+// Not in the shop yet, so in no box: the Wave 4 units Infested Trooper and Infested Siege Tank, and
+// the current Terran-Zerg two-player starter set.
 // How many of each box I own is in collection.ts.
 
-export type BoxContents = Omit<ScBox, 'owned' | 'painted' | 'built'>
+export type BoxContents = Omit<ScBox, 'owned' | 'painted' | 'preordered' | 'built'>
 
 const boxes: BoxContents[] = [
   // Founders Edition
   { index: 'two-player-starter-set-founders-edition', name: 'Two-Player Starter Set (Founders Edition)', faction: 'Mixed', kind: 'starter', contents: [{ unit: 'marine', models: 12 }, { unit: 'marauder', models: 2 }, { unit: 'medic', models: 3 }, { unit: 'jim-raynor', models: 1 }, { unit: 'point-defense-drone', models: 1 }, { unit: 'zergling', models: 24 }, { unit: 'roach', models: 3 }, { unit: 'roachling', models: 3 }, { unit: 'queen', models: 1 }, { unit: 'kerrigan', models: 1 }, { unit: 'omega-worm', models: 1 }], note: 'Each Zergling builds as a Raptor or a Swarmling, and each Roach as a Roach or a Corpser. Marines have rifle, pistol, grenade launcher and grenade options; Jim Raynor a rifle or a sniper rifle.' },
   { index: 'protoss-starter-set-founders-edition', name: 'Protoss Starter Set (Founders Edition)', faction: 'Protoss', kind: 'starter', contents: [{ unit: 'zealot', models: 6 }, { unit: 'adept', models: 4 }, { unit: 'sentry', models: 2 }, { unit: 'artanis', models: 1 }, { unit: 'pylon', models: 1 }], note: 'Also has an Adept Shade and two Force Fields.' },
+  // Two-player starter sets
+  { index: 'purification-two-player-starter-set', name: 'Purification Two-Player Starter Set', faction: 'Mixed', kind: 'starter', contents: [{ unit: 'alarak', models: 1 }, { unit: 'taldarim-pylon', models: 1 }, { unit: 'reaver', models: 1 }, { unit: 'zealot', models: 3 }, { unit: 'high-templar', models: 4 }, { unit: 'stukov', models: 1 }, { unit: 'infested-marine', models: 6 }, { unit: 'infested-missile-turret', models: 1 }, { unit: 'infested-goliath', models: 1 }, { unit: 'defiler', models: 1 }], note: 'Contents from retailer and news listings: Archon\'s shop doesn\'t list this set yet.' },
   // Terran
   { index: 'terran-starter-set', name: 'Terran Starter Set', faction: 'Terran', kind: 'starter', contents: [{ unit: 'marine', models: 9 }, { unit: 'marauder', models: 4 }, { unit: 'medic', models: 3 }, { unit: 'goliath', models: 1 }] },
   { index: 'jim-raynor-point-defense-drone', name: 'Jim Raynor & Point Defense Drone', faction: 'Terran', kind: 'hero', contents: [{ unit: 'jim-raynor', models: 1 }, { unit: 'point-defense-drone', models: 1 }] },

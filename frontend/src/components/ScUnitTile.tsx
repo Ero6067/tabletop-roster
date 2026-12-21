@@ -35,6 +35,11 @@ const ScUnitTile = ({ unit: u, variants, from, hideOwned = false }: Props) => (
           <span className="flag flag--owned">{u.owned} {u.owned === 1 ? "model" : "models"}</span>
         )}
         {u.owned > 0 && u.painted === u.owned && <span className="flag flag--painted">Painted</span>}
+        {u.preordered > 0 && (
+          <span className="flag flag--preorder" title={`${u.preordered} ${u.preordered === 1 ? "model" : "models"} on preorder`}>
+            Preorder
+          </span>
+        )}
         {!u.boxes.length && <span className="flag flag--pending">No box yet</span>}
         {u.unique && <span className="flag flag--unique">Unique</span>}
       </div>

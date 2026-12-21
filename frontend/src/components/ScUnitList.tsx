@@ -38,12 +38,19 @@ const ScUnitList = ({ units, from }: Props) => (
             {u.squads.map((s) => `${s.models} for ${s.minerals}`).join(" · ")}
           </td>
           <td className="roster-list__owned">
-            {u.owned > 0 ? (
+            {u.owned > 0 || u.preordered > 0 ? (
               <span className="sc-list__owned">
-                <span className="flag flag--owned">
-                  {u.owned} models{u.painted ? `, ${u.painted === u.owned ? "all" : u.painted} painted` : ""}
-                </span>
-                <small>{squadText(u, u.owned)}</small>
+                {u.owned > 0 && (
+                  <span className="flag flag--owned">
+                    {u.owned} {u.owned === 1 ? "model" : "models"}{u.painted ? `, ${u.painted === u.owned ? "all" : u.painted} painted` : ""}
+                  </span>
+                )}
+                {u.preordered > 0 && (
+                  <span className="flag flag--preorder">
+                    {u.owned > 0 ? "+" : ""}{u.preordered} on preorder
+                  </span>
+                )}
+                {u.owned > 0 && <small>{squadText(u, u.owned)}</small>}
               </span>
             ) : (
               <span className="roster-list__not-owned">{u.boxes.length ? "Not owned" : "No box yet"}</span>

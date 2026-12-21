@@ -115,6 +115,7 @@ describe("StarCraft unit links", () => {
     expect(u("zergling").boxes).toEqual(["two-player-starter-set-founders-edition", "zerg-starter-set", "zergling"]);
     expect(u("swarmling-zergling").boxes).toEqual(u("zergling").boxes);
     expect(u("bile-launcher").boxes).toEqual(["zagara"]);
-    expect(u("alarak").boxes).toEqual([]); // not in Archon's shop yet
+    expect(u("alarak").boxes).toEqual(["purification-two-player-starter-set"]);
+    expect(u("infested-trooper").boxes).toEqual([]); // in no box yet
   });
 });

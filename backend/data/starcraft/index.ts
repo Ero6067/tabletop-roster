@@ -20,7 +20,7 @@ const starcraft: StarcraftData = withBoxes(
   importStarcraft(source as CommandCenterExport),
   boxes.map((b) => {
     const mine = collection.find((c) => c.box === b.index);
-    return { ...b, owned: mine?.owned ?? 0, painted: mine?.painted ?? 0, built: mine?.built ?? {} };
+    return { ...b, owned: mine?.owned ?? 0, painted: mine?.painted ?? 0, preordered: mine?.preordered ?? 0, built: mine?.built ?? {} };
   }),
 );
 

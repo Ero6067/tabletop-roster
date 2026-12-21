@@ -12,7 +12,7 @@ import {
 export const SC_FACTIONS: ScFaction[] = ["Terran", "Zerg", "Protoss"];
 export const SC_SLOTS: ScSlot[] = ["Hero", "Core", "Elite", "Support", "Air", "Other"];
 
-export type ScCollectionKey = "all" | "owned" | "painted" | "unpainted" | "wanted";
+export type ScCollectionKey = "all" | "owned" | "painted" | "unpainted" | "preorder" | "wanted";
 export type ScSortKey = "faction" | "name" | "minerals-desc" | "minerals-asc";
 
 export const SC_COLLECTION_FILTERS: Record<
@@ -23,6 +23,7 @@ export const SC_COLLECTION_FILTERS: Record<
   owned: { label: "Owned", test: (u) => u.owned > 0 },
   painted: { label: "Owned & all painted", test: (u) => u.owned > 0 && u.painted === u.owned },
   unpainted: { label: "Owned, not all painted", test: (u) => u.owned > 0 && u.painted < u.owned },
+  preorder: { label: "On preorder", test: (u) => u.preordered > 0 },
   wanted: { label: "Don't own yet", test: (u) => u.owned === 0 },
 };
 

@@ -20,6 +20,7 @@ const TITLES: Record<ScCollectionKey, [title: string, subtitle: string]> = {
   owned: ["My Collection", "Boxes on your shelf"],
   painted: ["Painted", "Battle-ready"],
   unpainted: ["Unpainted", "Owned but still grey plastic"],
+  preorder: ["On Preorder", "Boxes on the way"],
   wanted: ["Not Owned Yet", "Units you don't own yet"],
 };
 

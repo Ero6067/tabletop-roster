@@ -6,9 +6,12 @@ import { builtAsSelf, withBoxes, type ScUnit } from "../../shared/starcraft";
 const all: ScQuery = { q: "", faction: "", slot: "", collection: "all", sort: "faction" };
 const names = (units: ScUnit[]) => units.map((u) => u.name);
 const units = starcraft.units;
-/** The real units, given these boxes as owned / painted ({ box: [owned, painted, built?] }). */
+/** The real units, given these boxes as owned / painted ({ box: [owned, painted, built?, preordered?] }). */
 const withCollection = (
-  mine: Record<string, [owned: number, painted: number, built?: Record<string, number>]>,
+  mine: Record<
+    string,
+    [owned: number, painted: number, built?: Record<string, number>, preordered?: number]
+  >,
 ) =>
   withBoxes(
     starcraft,
@@ -17,6 +20,7 @@ const withCollection = (
       owned: mine[b.index]?.[0] ?? 0,
       painted: mine[b.index]?.[1] ?? 0,
       built: mine[b.index]?.[2] ?? {},
+      preordered: mine[b.index]?.[3] ?? 0,
     })),
   ).units;
 const unit = (all: ScUnit[], id: string) => all.find((u) => u.index === id)!;
@@ -90,6 +94,19 @@ describe("StarCraft roster filters", () => {
     expect(unit(mine, "zagara").owned).toBe(1);
     expect(unit(mine, "bile-launcher").owned).toBe(1);
     expect(unit(mine, "roachling").owned).toBe(3);
+  });
+
+  it("keeps preordered boxes apart from owned ones", () => {
+    const mine = withCollection({
+      zealot: [1, 0],
+      "purification-two-player-starter-set": [0, 0, {}, 1],
+    });
+    expect(unit(mine, "zealot")).toMatchObject({ owned: 3, preordered: 3 });
+    expect(unit(mine, "alarak")).toMatchObject({ owned: 0, preordered: 1 });
+    expect(unit(mine, "praetor-guard-zealot").preordered).toBe(0); // variants share the base's tag
+    const onPreorder = filterUnits(mine, { ...all, collection: "preorder" });
+    expect(names(onPreorder)).toContain("Alarak");
+    expect(names(filterUnits(mine, { ...all, collection: "owned" }))).not.toContain("Alarak");
   });
 
   it("says how many squads the models make", () => {

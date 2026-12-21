@@ -24,6 +24,7 @@
   --injured: #f28c38; /* the orange of a stat card's injured side */
   --owned: #4ade80;
   --painted: #f472b6;
+  --preorder: #fb923c; /* boxes on the way */
   /* defence types (same everywhere) */
   --physical: #ff6b4a;
   --energy: #38c6f4;
@@ -85,6 +86,7 @@
   --injured: #e07a20;
   --owned: #1f9d55;
   --painted: #db2f8f;
+  --preorder: #ea7a2b;
   --physical: #d2401f;
   --energy: #0a7fb0;
   --mystic: #7a4fd6;
@@ -2897,6 +2899,23 @@ a.builder__row-name:hover {
   background: var(--painted);
 }
 
+/* Boxes preordered but not here yet: tagged, not counted as owned. */
+.flag--preorder {
+  background: var(--preorder);
+}
+
+.collection-pill.is-yes.preorder {
+  background: var(--preorder);
+  border-color: var(--preorder);
+  color: #0b0d13;
+}
+
+.sc-boxes th .flag--preorder {
+  margin-left: 0.5rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
 .sc-squad-count {
   margin: 0.7rem 0 0;
   color: var(--text-soft);
@@ -2925,9 +2944,9 @@ a.builder__row-name:hover {
 }
 
 .sc-list__owned {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 0.2rem;
 }
 

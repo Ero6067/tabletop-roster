@@ -8,6 +8,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.5.0] - 2026-12-21
+
+### Added
+- **Preorders for StarCraft boxes.** A box in `collection.ts` can be marked `preordered` until it arrives. Its models don't count as owned; instead they get a Preorder tag on roster tiles, "N on preorder" in the list view, a pill and a tag on the box on unit pages, and an "On preorder" collection filter.
+- The **Purification Two-Player Starter Set** (Zerg against Protoss): Alarak, a Tal'darim Pylon, a Reaver, 3 Zealots, 4 High Templar, Stukov, 6 Infested Marines, an Infested Missile Turret, an Infested Goliath and a Defiler. Archon's shop doesn't list it yet, so its contents come from retailer and news listings.
+
+### Changed
+- Marked the Purification set as preordered.
+- Marked 8 StarCraft boxes as owned, all unpainted: the Two-Player Starter Set (Founders Edition), Goliath, Siege Tank, Hydralisk, Ravager, Immortal, Zeratul and Stalker.
+- In the Founders Edition set, of its 24 Zerglings, 6 are built as Raptors, 6 as Swarmlings and 12 as plain Zerglings, and of its 3 Roaches, 1 is built as a Corpser.
+
+### Fixed
+- In the StarCraft list view, the models tag and squad count line up on the left under the Owned heading in every row, and one model reads "1 model", not "1 models".
+
 ## [4.4.0] - 2026-12-21
 
 ### Added
