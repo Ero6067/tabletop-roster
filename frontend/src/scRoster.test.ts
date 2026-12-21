@@ -28,7 +28,7 @@ const unit = (all: ScUnit[], id: string) => all.find((u) => u.index === id)!;
 describe("StarCraft roster filters", () => {
   it("lists every roster unit, Terran then Zerg then Protoss, heroes first", () => {
     const list = filterUnits(units, all);
-    expect(list).toHaveLength(35);
+    expect(list).toHaveLength(34);
     expect(list[0].faction).toBe("Terran");
     expect(list[0].slot).toBe("Hero");
     expect(list.at(-1)!.faction).toBe("Protoss");
@@ -56,7 +56,7 @@ describe("StarCraft roster filters", () => {
     expect(names(filterUnits(mine, { ...all, collection: "owned" }))).toEqual(["Marine", "Zergling"]);
     expect(names(filterUnits(mine, { ...all, collection: "painted" }))).toEqual(["Marine"]);
     expect(names(filterUnits(mine, { ...all, collection: "unpainted" }))).toEqual(["Zergling"]);
-    expect(filterUnits(mine, { ...all, collection: "wanted" })).toHaveLength(33);
+    expect(filterUnits(mine, { ...all, collection: "wanted" })).toHaveLength(32);
   });
 
   it("counts a unit's models across every box it comes in", () => {

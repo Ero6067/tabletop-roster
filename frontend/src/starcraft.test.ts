@@ -94,7 +94,7 @@ describe("StarCraft unit links", () => {
 
   it("keeps tokens and variant cards off the roster", () => {
     const roster = starcraft.units.filter(scOnRoster);
-    expect(roster).toHaveLength(35);
+    expect(roster).toHaveLength(34);
     expect(roster.some((u) => u.slot === "Other" || u.variantOf)).toBe(false);
   });
 
@@ -116,6 +116,10 @@ describe("StarCraft unit links", () => {
     expect(u("swarmling-zergling").boxes).toEqual(u("zergling").boxes);
     expect(u("bile-launcher").boxes).toEqual(["zagara"]);
     expect(u("alarak").boxes).toEqual(["purification-two-player-starter-set"]);
-    expect(u("infested-trooper").boxes).toEqual([]); // in no box yet
+    expect(u("infested-siege-tank").boxes).toEqual([]); // in no box yet
+    // Infested Troopers are built from the Infested Marine models, though the name doesn't say so.
+    expect(u("infested-trooper").variantOf).toBe("infested-marine");
+    expect(u("infested-trooper").boxes).toEqual(u("infested-marine").boxes);
+    expect(u("infested-trooper").photo).toEqual(u("infested-marine").photo);
   });
 });

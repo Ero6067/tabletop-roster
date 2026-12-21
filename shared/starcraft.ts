@@ -357,9 +357,16 @@ export const scSlug = (name: string): string =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** Variant cards the Command Center doesn't name after their base unit. Archon's Purification
+ * preview calls Infested Troopers "the same infested soldiers with a different job": an
+ * alternative build of the Infested Marine models. */
+const unnamedVariants: Record<string, string> = {
+  "Infested Trooper": "Infested Marine",
+};
+
 /** "Raptor (Zergling)" uses the Zergling's models; returns "Zergling". */
 const variantBase = (name: string): string | null =>
-  name.match(/\(([^)]+)\)\s*$/)?.[1] ?? null;
+  name.match(/\(([^)]+)\)\s*$/)?.[1] ?? unnamedVariants[name] ?? null;
 
 /** Turns the Command Center's export into this app's units and cards, with everyone unowned.
  * The boxes are added after, from backend/data/starcraft/boxes.ts. */

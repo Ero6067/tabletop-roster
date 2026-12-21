@@ -8,6 +8,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.10.0] - 2026-12-21
+
+### Changed
+- **Infested Troopers are now a variant card of the Infested Marine**, like Raptor (Zergling), so they show the Infested Marines' photo and the Purification set they come in. Archon's Purification preview describes them as "the same infested soldiers with a different job", an alternative build of the Infested Marine models, but the Command Center data doesn't name them "(Infested Marine)" the way it does other variants, so the app had listed them as a separate unit with no box. They're named as an exception in `shared/starcraft.ts`, and models built as Troopers can be recorded in `collection.ts` like any other variant.
+  - The Infested Trooper now appears on the Infested Marine's page instead of its own roster tile, so the roster has 34 units, 33 of them with photos. Its old link opens the Infested Marine page at the Trooper's card.
+- Only the Infested Siege Tank still has no photo: Archon hasn't shown or announced a miniature for it yet.
+
 ## [4.9.0] - 2026-12-21
 
 ### Added
