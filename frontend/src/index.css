@@ -844,10 +844,19 @@ h3,
   color: var(--muted);
 }
 
-/* A Team Tactic card's own page: one column of panels, with Previous / Next below at the same width. */
+/* A Team Tactic or Crisis Card's own page: one column of panels, with Previous / Next below at the
+   same width. The page's container narrows to that column on wide screens, so the column and its
+   back link sit in the middle rather than at the left of a wider, mostly empty page. */
 .tactic-detail,
 .tactic-detail + .prev-next {
   max-width: 48rem;
+}
+
+@media (min-width: 992px) {
+  .container.card-page {
+    /* 48rem of column plus the container's own padding on each side. */
+    max-width: calc(48rem + 2 * var(--bs-gutter-x, 0.75rem));
+  }
 }
 
 /* Beside the Owned pill, the format tag fills the row's height with its text centred. */

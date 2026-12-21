@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.5.4] - 2026-12-21
+
+### Fixed
+- On wide screens, a Team Tactic or Crisis Card's own page, including its back link, sits in the middle of the page instead of hugging the left edge.
+
 ## [4.5.3] - 2026-12-21
 
 ### Changed

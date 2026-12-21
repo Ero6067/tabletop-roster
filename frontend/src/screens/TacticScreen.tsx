@@ -40,7 +40,7 @@ const TacticScreen = () => {
   const owned = isYes(card.owned);
 
   return (
-    <div className="container">
+    <div className="container card-page">
       <Link to={backTo} className="back-link">
         ← Back to Team Tactics
       </Link>
