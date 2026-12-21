@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { isYes } from "../utils";
+import { squadText } from "../scRoster";
 import type { ScUnit } from "../../../shared/starcraft";
 
 interface Props {
@@ -38,10 +38,15 @@ const ScUnitList = ({ units, from }: Props) => (
             {u.squads.map((s) => `${s.models} for ${s.minerals}`).join(" · ")}
           </td>
           <td className="roster-list__owned">
-            {isYes(u.owned) ? (
-              <span className="flag flag--owned">{isYes(u.painted) ? "Painted" : "Owned"}</span>
+            {u.owned > 0 ? (
+              <span className="sc-list__owned">
+                <span className="flag flag--owned">
+                  {u.owned} models{u.painted ? `, ${u.painted === u.owned ? "all" : u.painted} painted` : ""}
+                </span>
+                <small>{squadText(u, u.owned)}</small>
+              </span>
             ) : (
-              <span className="roster-list__not-owned">Not owned</span>
+              <span className="roster-list__not-owned">{u.boxes.length ? "Not owned" : "No box yet"}</span>
             )}
           </td>
         </tr>

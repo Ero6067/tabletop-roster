@@ -14,7 +14,7 @@ const SHOWCASE = 5;
 const GamesScreen = () => {
   const { search } = useLocation();
   const characters = useCharacters();
-  const { units } = useLoaderData<typeof starcraftLoader>();
+  const { units, boxes } = useLoaderData<typeof starcraftLoader>();
 
   // Old links to the Crisis Protocol roster, like "/?collection=owned", now live under /mcp.
   if (search) return <Navigate to={`/mcp${search}`} replace />;
@@ -35,12 +35,12 @@ const GamesScreen = () => {
       ["Painted", `${painted.length} of ${owned.length}`],
     ],
     starcraft: (() => {
-      const sc = units.filter(scOnRoster);
-      const scOwned = sc.filter((u) => isYes(u.owned));
+      const owned = boxes.reduce((n, b) => n + b.owned, 0);
+      const painted = boxes.reduce((n, b) => n + b.painted, 0);
       return [
-        ["Units", String(sc.length)],
-        ["Owned", String(scOwned.length)],
-        ["Painted", `${scOwned.filter((u) => isYes(u.painted)).length} of ${scOwned.length}`],
+        ["Units", String(units.filter(scOnRoster).length)],
+        ["Boxes owned", String(owned)],
+        ["Painted", `${painted} of ${owned}`],
       ];
     })(),
   };

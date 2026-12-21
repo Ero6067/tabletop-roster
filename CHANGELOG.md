@@ -8,6 +8,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.4.0] - 2026-12-21
+
+### Added
+- **Builds for StarCraft variant cards.** Each box in `collection.ts` can record how many models I built as each variant card, like `built: { 'raptor-zergling': 12, 'swarmling-zergling': 6 }`. The rest count as the unit itself.
+  - A unit's page shows a Built as table: models and painted models for the unit and for each variant it's built as, and the squads each makes.
+  - Each variant card on the page shows how many I built as it.
+  - Painted builds are worked out from painted boxes, assuming the painted copies were built like the rest. This is exact when none or all of the copies are painted.
+- The two **Founders Edition** starter sets, with their contents from Archon's assembly manuals for them:
+  - **Two-Player Starter Set:** 12 Marines, 2 Marauders, 3 Medics, Jim Raynor, a Point Defense Drone, 24 Zerglings, 3 Roaches, 3 Roachlings, a Queen, Kerrigan and the Omega Worm.
+  - **Protoss Starter Set:** 6 Zealots, 4 Adepts, 2 Sentries, Artanis and a Pylon.
+- Box notes for which variants the models build as: Zerglings as Raptors or Swarmlings, Roaches as Roaches, Viles or Corpsers, plus the Founders Edition weapon options.
+- Data checks that a box's builds are variants of a unit in it and never use more models than the boxes hold, and tests for splitting models between builds.
+
+### Changed
+- A variant card now counts only the models built as it, not all of its base unit's models.
+- A box can hold more than one faction (the Two-Player Starter Set is Terran and Zerg).
+
+## [4.3.0] - 2026-12-21
+
+### Added
+- **StarCraft boxes.** `boxes.ts` lists the 29 boxes in Archon Studio's shop and the unit models in each, from each product page's contents list: 10 Terran, 9 Zerg and 10 Protoss, including the three starter sets. Some boxes hold more than one unit: Zagara comes with the Bile Launcher, and the Roach box with three Roachlings.
+- Each unit page's Collection section shows the models I own and how many are painted, the squads they make (like "2 large or 3 small squads"), and every box the unit comes in with how many I own and have painted.
+- The roster tiles show how many models I own and a Painted flag when they're all painted. The list view shows the models and squads.
+- The home page's StarCraft tile counts boxes owned and painted.
+- Tests for counting models across boxes and working out squads.
+
+### Changed
+- StarCraft ownership is now **counted in boxes**. `collection.ts` records how many of each box I own and how many of those are fully painted, instead of yes or no per unit. Each unit's models add up across every box it comes in, like the Zergling box and the Zerg Starter Set, and a variant card counts its base unit's models.
+- The Collection filter's painted options now mean all painted, or not all painted.
+- The 7 Wave 4 units that aren't in Archon's shop yet (Alarak, Reaver, Stukov and the four Infested units) are marked No box yet.
+
 ## [4.2.0] - 2026-12-21
 
 ### Added

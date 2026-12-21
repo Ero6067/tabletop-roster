@@ -110,8 +110,11 @@ describe("StarCraft unit links", () => {
     expect(weapons.some((w) => w.surge?.includes("."))).toBe(false);
   });
 
-  it("starts every unit unowned until the collection says otherwise", () => {
-    for (const u of starcraft.units.filter((x) => !scOnRoster(x)))
-      expect(u).toMatchObject({ owned: "no", painted: "no" });
+  it("knows which boxes each unit comes in", () => {
+    const u = (id: string) => starcraft.units.find((x) => x.index === id)!;
+    expect(u("zergling").boxes).toEqual(["two-player-starter-set-founders-edition", "zerg-starter-set", "zergling"]);
+    expect(u("swarmling-zergling").boxes).toEqual(u("zergling").boxes);
+    expect(u("bile-launcher").boxes).toEqual(["zagara"]);
+    expect(u("alarak").boxes).toEqual([]); // not in Archon's shop yet
   });
 });

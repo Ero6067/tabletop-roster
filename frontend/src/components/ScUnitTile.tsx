@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { initials, isYes } from "../utils";
+import { initials } from "../utils";
 import { minerals } from "../scRoster";
 import type { ScUnit } from "../../../shared/starcraft";
 
@@ -9,7 +9,7 @@ interface Props {
   variants: number;
   /** Roster URL to return to from the unit page. */
   from: string;
-  /** Hide the Owned flag, e.g. in My Collection where every tile is owned. */
+  /** Hide the models-owned flag, e.g. in My Collection where every tile is owned. */
   hideOwned?: boolean;
 }
 
@@ -31,7 +31,11 @@ const ScUnitTile = ({ unit: u, variants, from, hideOwned = false }: Props) => (
         {minerals(u)}
       </div>
       <div className="status-flags">
-        {!hideOwned && isYes(u.owned) && <span className="flag flag--owned">Owned</span>}
+        {!hideOwned && u.owned > 0 && (
+          <span className="flag flag--owned">{u.owned} {u.owned === 1 ? "model" : "models"}</span>
+        )}
+        {u.owned > 0 && u.painted === u.owned && <span className="flag flag--painted">Painted</span>}
+        {!u.boxes.length && <span className="flag flag--pending">No box yet</span>}
         {u.unique && <span className="flag flag--unique">Unique</span>}
       </div>
     </div>

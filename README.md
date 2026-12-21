@@ -14,7 +14,7 @@ Links from before the move, like `/character/storm`, still work and open the sam
 
 ### StarCraft: The Miniatures Game
 
-It lists every Terran, Zerg and Protoss unit (35 so far) with its stats, squad sizes, minerals and supply, weapons and abilities, and tracks which boxes I own and have painted. Variant cards that use another unit's models, like Raptor (Zergling), and tokens a unit summons, like the Raven's Auto-Turret, are shown on that unit's page. Photos are still to come.
+It lists every Terran, Zerg and Protoss unit (35 so far) with its stats, squad sizes, minerals and supply, weapons and abilities, and tracks how many of each box I own and have painted. From what's in each box, it works out how many models of each unit I have and how many squads they make, including how many I built as each variant card. Variant cards that use another unit's models, like Raptor (Zergling), and tokens a unit summons, like the Raven's Auto-Turret, are shown on that unit's page. Photos are still to come.
 
 ### Marvel: Crisis Protocol
 
@@ -115,7 +115,7 @@ backend/
   data/characters.ts   every character's data
   data/tactics.ts      every Team Tactic card
   data/crisis.ts       every Crisis Card
-  data/starcraft/      StarCraft: the official data (source/), my owned and painted units (collection.ts), and the two put together (index.ts)
+  data/starcraft/      StarCraft: the official data (source/), what's in each box (boxes.ts), how many boxes I own and have painted, and what I built the models as (collection.ts), and all of it put together (index.ts)
 shared/types.ts        the shape of a character, a tactic card and a crisis card, used by both backend and frontend
 shared/grunts.ts       how the app tells a grunt unit from a character (its "Grunts [...]" ability) and finds who it belongs to
 shared/forms.ts        how the app spots alternate forms (like Wasp (Tiny)) and reserves (Iron Man (Hulkbuster)), and who they belong to
@@ -145,7 +145,7 @@ The data was gathered from the [Atomic Mass Games product gallery](https://www.a
 - Team Tactic card names come from AMG's Formats document (effective 1 December 2026), which lists the 371 cards legal in Standard. The 47 older cards marked Extended only come from the wiki and the [Cerebro](https://cerebromcp.com/) fan builder. 37 cards have their affiliation, Active or Reactive timing and effect text from AMG's own documents (2022 to August 2026). 374 more have them read from the card images in Cerebro, with characters and pack from Cerebro's list. The 8 cards Cerebro doesn't list still have no text.
 - Crisis Card names come from the same Formats document, which lists the 43 cards legal in Standard. All 45 have their type, Threat, setup, scoring and rules: 22 from AMG's Crisis Cards 2022 print-and-play document (the CA09 pack), 10 read from the card images on AMG's Operation: Zero Tolerance (CA23) page, and 2 from AMG's War of Kings (CA13) preview article. The other 9 were read from the card images in the [Cerebro](https://cerebromcp.com/) fan builder, which also supplied the 2 Extended-only Daily Bugle cards. Every card's type and Threat were checked against Cerebro. Map positions aren't stored yet.
 
-StarCraft's units and cards come from Archon Studio's official [StarCraft TMG Command Center](https://sc.starcraft-tmg.com) app, saved to `backend/data/starcraft/source/command-center.json` and turned into the app's own shape by `shared/starcraft.ts`. To update it after Archon changes the data, save a fresh copy of that file and run `npm run check`.
+StarCraft's units and cards come from Archon Studio's official [StarCraft TMG Command Center](https://sc.starcraft-tmg.com) app, saved to `backend/data/starcraft/source/command-center.json` and turned into the app's own shape by `shared/starcraft.ts`. To update it after Archon changes the data, save a fresh copy of that file and run `npm run check`. What's in each box comes from the contents list on each product page of [Archon's shop](https://starcraft-tmg.com/shop/products), and for the Founders Edition sets, which are no longer sold, from Archon's assembly manuals.
 
 `npm run check` type-checks the whole project, which catches wrong or missing fields such as an unknown speed or a misspelt attack type. It also checks values TypeScript can't, such as stats out of range or a character id used twice, and runs the tests.
 

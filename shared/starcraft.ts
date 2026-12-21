@@ -1,7 +1,6 @@
 // StarCraft: The Miniatures Game (Archon Studio): the shape of a unit and a card, and the import that
 // turns the official StarCraft TMG Command Center data (backend/data/starcraft/source/) into them.
 // Used by the backend, the data checks and the frontend.
-import type { YesNo } from "./types.ts";
 
 export type ScFaction = "Terran" | "Zerg" | "Protoss";
 export type ScSlot = "Hero" | "Core" | "Elite" | "Support" | "Air" | "Other";
@@ -92,8 +91,41 @@ export interface ScUnit {
   excludes: string[];
   /** For a unit card that uses another unit's models, like "Raptor (Zergling)": that unit's id. */
   variantOf: string | null;
-  owned: YesNo;
-  painted: YesNo;
+  /** Ids of the boxes this unit's models come in (for a variant card, its base unit's boxes). */
+  boxes: string[];
+  /** Models I own, counted from the boxes I own. For a variant card, the models I built as it. */
+  owned: number;
+  /** Of those, models in boxes I've finished painting. */
+  painted: number;
+  /** For a unit with variant cards: how many of its models I built as each variant. The rest are
+   * built as the unit itself. */
+  builtAs: ScBuild[];
+}
+
+/** Models of a unit built as one of its variant cards, like 12 Zerglings built as Raptors. */
+export interface ScBuild {
+  unit: string;
+  models: number;
+  painted: number;
+}
+
+/** A box Archon sells and the unit models in it. */
+export interface ScBox {
+  index: string;
+  name: string;
+  /** "Mixed" for a box with more than one faction, like the Two-Player Starter Set. */
+  faction: ScFaction | "Mixed";
+  kind: "unit" | "hero" | "starter";
+  /** Unit models in the box, by unit id. Tokens such as the Roachlings count too. */
+  contents: { unit: string; models: number }[];
+  /** Anything else worth knowing about the box, like extra sculpts or templates. */
+  note?: string;
+  /** How many of this box I own, and how many of those are fully painted. */
+  owned: number;
+  painted: number;
+  /** Models I built as a variant card, by the variant's id, across every copy I own: like
+   * { "raptor-zergling": 12 }. Models not listed are built as the unit itself. */
+  built: Record<string, number>;
 }
 
 /** A Faction Card (the army's sub-faction) or a Tactical Card (bought with Vespene Gas). */
@@ -118,6 +150,7 @@ export interface StarcraftData {
   version: { units: string; cards: string; capturedAt: string };
   units: ScUnit[];
   cards: ScCard[];
+  boxes: ScBox[];
 }
 
 // ---------- the official data, as the Command Center stores it ----------
@@ -237,7 +270,8 @@ export const scSlug = (name: string): string =>
 const variantBase = (name: string): string | null =>
   name.match(/\(([^)]+)\)\s*$/)?.[1] ?? null;
 
-/** Turns the Command Center's export into this app's units and cards, with everyone unowned. */
+/** Turns the Command Center's export into this app's units and cards, with everyone unowned.
+ * The boxes are added after, from backend/data/starcraft/boxes.ts. */
 export const importStarcraft = (raw: CommandCenterExport): StarcraftData => {
   const rawUnits = raw.entries.filter((e): e is RawUnit => e.type === "unit");
   const rawCards = raw.entries.filter((e): e is RawCard => e.type === "card");
@@ -306,8 +340,10 @@ export const importStarcraft = (raw: CommandCenterExport): StarcraftData => {
         base && rawUnits.some((x) => x.name === base && x.faction === u.faction)
           ? idOf(base, u.faction)
           : null,
-      owned: "no",
-      painted: "no",
+      boxes: [],
+      owned: 0,
+      painted: 0,
+      builtAs: [],
     };
   });
 
@@ -332,6 +368,7 @@ export const importStarcraft = (raw: CommandCenterExport): StarcraftData => {
     version: { units: raw.unitsVersion, cards: raw.cardsVersion, capturedAt: raw.capturedAt },
     units,
     cards,
+    boxes: [],
   };
 };
 
@@ -355,3 +392,68 @@ export const tokensOf = <U extends ScUnit>(unit: U, all: U[]): U[] =>
 /** Unit cards that use this unit's models, like Raptor and Swarmling for the Zergling. */
 export const variantsOf = <U extends ScUnit>(unit: U, all: U[]): U[] =>
   all.filter((v) => v.variantOf === unit.index);
+
+// ---------- what my boxes add up to ----------
+
+/** Painted models among some of a box's models, assuming the painted copies were built like the
+ * rest. Exact when none or all of the copies are painted. */
+const paintedShare = (b: ScBox, models: number) =>
+  b.owned ? Math.round((models * b.painted) / b.owned) : 0;
+
+/** Puts boxes onto the units: which boxes each unit's models come in, how many I own and have
+ * painted, and how many of them I built as each variant card. A variant card's models are the ones
+ * I built as it, from its base unit's boxes. */
+export const withBoxes = (data: StarcraftData, boxes: ScBox[]): StarcraftData => {
+  const inBox = (b: ScBox, id: string) => b.contents.find((c) => c.unit === id)?.models ?? 0;
+  const builtIn = (b: ScBox, id: string) => b.built[id] ?? 0;
+  return {
+    ...data,
+    boxes,
+    units: data.units.map((u) => {
+      const base = u.variantOf ?? u.index;
+      const mine = boxes.filter((b) => inBox(b, base) > 0);
+      if (u.variantOf)
+        return {
+          ...u,
+          boxes: mine.map((b) => b.index),
+          owned: mine.reduce((n, b) => n + builtIn(b, u.index), 0),
+          painted: mine.reduce((n, b) => n + paintedShare(b, builtIn(b, u.index)), 0),
+          builtAs: [],
+        };
+      const variants = data.units.filter((v) => v.variantOf === u.index);
+      return {
+        ...u,
+        boxes: mine.map((b) => b.index),
+        owned: mine.reduce((n, b) => n + inBox(b, u.index) * b.owned, 0),
+        painted: mine.reduce((n, b) => n + inBox(b, u.index) * b.painted, 0),
+        builtAs: variants
+          .map((v) => ({
+            unit: v.index,
+            models: mine.reduce((n, b) => n + builtIn(b, v.index), 0),
+            painted: mine.reduce((n, b) => n + paintedShare(b, builtIn(b, v.index)), 0),
+          }))
+          .filter((x) => x.models > 0),
+      };
+    }),
+  };
+};
+
+/** A unit's models built as the unit itself: those not built as one of its variants. */
+export const builtAsSelf = (u: Pick<ScUnit, "owned" | "painted" | "builtAs">) => ({
+  models: u.owned - u.builtAs.reduce((n, x) => n + x.models, 0),
+  painted: u.painted - u.builtAs.reduce((n, x) => n + x.painted, 0),
+});
+
+/** How many squads a number of models can field: all large, or all small. A unit with one squad
+ * size has only "small". Units with no squad sizes (tokens) field none. */
+export const squadsFrom = (
+  u: Pick<ScUnit, "squads">,
+  models: number,
+): { small: number; large: number | null } => {
+  const [small, large] = u.squads;
+  return {
+    small: small?.models ? Math.floor(models / small.models) : 0,
+    large: large?.models ? Math.floor(models / large.models) : null,
+  };
+};
+

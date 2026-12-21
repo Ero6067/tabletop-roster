@@ -1,13 +1,15 @@
 import { useEffect } from "react";
 import { Link, Navigate, useLoaderData, useLocation, useParams } from "react-router";
-import { initials, isYes } from "../utils";
-import { SC_FACTIONS, SC_SLOTS } from "../scRoster";
+import { initials } from "../utils";
+import { SC_FACTIONS, SC_SLOTS, squadText } from "../scRoster";
 import {
+  builtAsSelf,
   scOnRoster,
   summonersOf,
   tokensOf,
   variantsOf,
   type ScAbility,
+  type ScBox,
   type ScUnit,
   type ScUpgradeCost,
   type ScWeapon,
@@ -210,6 +212,7 @@ const ExtraUnit = ({ unit: u, note }: { unit: ScUnit; note: string }) => (
       <span className="sc-extra__name">{u.name}</span>
       <span className="sc-extra__meta">
         {note}
+        {u.variantOf && u.owned > 0 && ` · ${u.owned} built${u.painted ? `, ${u.painted} painted` : ""}`}
         {u.slot !== "Other" && ` · ${u.slot} · ${u.squads.map((s) => `${s.models} for ${s.minerals}`).join(" / ")} minerals`}
       </span>
     </summary>
@@ -230,9 +233,93 @@ const rosterOrder = (units: ScUnit[]) =>
         a.name.localeCompare(b.name),
     );
 
+// What I own of a unit: its models and the squads they make, and the boxes its models come in.
+const Collection = ({ unit: u, units, boxes }: { unit: ScUnit; units: ScUnit[]; boxes: ScBox[] }) => {
+  const mine = boxes.filter((b) => u.boxes.includes(b.index));
+  const id = u.variantOf ?? u.index;
+  const squads = squadText(u, u.owned);
+  const paintedSquads = squadText(u, u.painted);
+  // How the models are built: as the unit itself and as each variant card, with the squads each makes.
+  const self = builtAsSelf(u);
+  const builds = u.builtAs.length
+    ? [
+        { unit: u, ...self },
+        ...u.builtAs.map((b) => ({ ...b, unit: units.find((x) => x.index === b.unit)! })),
+      ]
+    : [];
+  return (
+    <section className="section panel" aria-labelledby="h-collection">
+      <h2 id="h-collection">Collection</h2>
+      <div className="collection-row">
+        <span className={`collection-pill owned ${u.owned ? "is-yes" : ""}`}>
+          {u.owned ? `✓ ${u.owned} ${u.owned === 1 ? "model" : "models"}` : "Not owned"}
+        </span>
+        <span className={`collection-pill painted ${u.owned && u.painted === u.owned ? "is-yes" : ""}`}>
+          {!u.owned ? "Unpainted" : u.painted === u.owned ? "✓ All painted" : `${u.painted} of ${u.owned} painted`}
+        </span>
+      </div>
+      {builds.length > 0 && (
+        <table className="sc-table sc-builds">
+          <thead>
+            <tr>
+              <th scope="col">Built as</th>
+              <th scope="col">Models</th>
+              <th scope="col">Painted</th>
+              <th scope="col">Enough for</th>
+            </tr>
+          </thead>
+          <tbody>
+            {builds.map((b) => (
+              <tr key={b.unit.index}>
+                <th scope="row">{b.unit.name}</th>
+                <td>{b.models}</td>
+                <td>{b.painted}</td>
+                <td className="sc-builds__squads">{squadText(b.unit, b.models) || "–"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {u.owned > 0 && squads && !builds.length && (
+        <p className="sc-squad-count">
+          Enough for <strong>{squads}</strong>
+          {u.painted > 0 && u.painted < u.owned && paintedSquads && <> · painted: {paintedSquads}</>}
+        </p>
+      )}
+      {mine.length ? (
+        <table className="sc-table sc-boxes">
+          <thead>
+            <tr>
+              <th scope="col">Box</th>
+              <th scope="col">In the box</th>
+              <th scope="col">Owned</th>
+              <th scope="col">Painted</th>
+            </tr>
+          </thead>
+          <tbody>
+            {mine.map((b) => (
+              <tr key={b.index}>
+                <th scope="row">
+                  {b.name}
+                  {b.note && <small>{b.note}</small>}
+                </th>
+                <td>{b.contents.find((c) => c.unit === id)?.models}</td>
+                <td>{b.owned}</td>
+                <td>{b.painted}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p className="side-note">Archon hasn't listed a box for this unit yet.</p>
+      )}
+    </section>
+  );
+};
+
 // One StarCraft unit's page, with the variant cards that use its models and the tokens it brings.
 const ScUnitScreen = () => {
-  const { units } = useLoaderData<typeof starcraftLoader>();
+  const { units, boxes } = useLoaderData<typeof starcraftLoader>();
   const { id } = useParams();
   const location = useLocation();
   const backTo = (location.state as LocationState | null)?.from || "/starcraft";
@@ -310,17 +397,7 @@ const ScUnitScreen = () => {
             )}
           </div>
 
-          <section className="section panel" aria-labelledby="h-collection">
-            <h2 id="h-collection">Collection</h2>
-            <div className="collection-row">
-              <span className={`collection-pill owned ${isYes(unit.owned) ? "is-yes" : ""}`}>
-                {isYes(unit.owned) ? "✓ Owned" : "Not owned"}
-              </span>
-              <span className={`collection-pill painted ${isYes(unit.painted) ? "is-yes" : ""}`}>
-                {isYes(unit.painted) ? "✓ Painted" : "Unpainted"}
-              </span>
-            </div>
-          </section>
+          <Collection unit={unit} units={units} boxes={boxes} />
 
           <Profile unit={unit} level={2} />
 
@@ -328,7 +405,7 @@ const ScUnitScreen = () => {
             <section className="section panel" aria-labelledby="h-variants">
               <h2 id="h-variants">Variant cards</h2>
               <p className="side-note">
-                These unit cards use the {unit.name}'s models, so they share its owned and painted status.
+                These unit cards use the {unit.name}'s models. Models you build as one count for that card; the rest count as the {unit.name}.
               </p>
               {variants.map((v) => (
                 <ExtraUnit

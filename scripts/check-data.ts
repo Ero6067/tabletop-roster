@@ -259,17 +259,43 @@ for (const c of crisisCards) {
     if (!c.effects.length) fail(w, "has no effects");
     if (c.kind === "faction" && !Object.keys(c.slots).length) fail(w, "is a Faction Card with no army slots");
   }
-  // collection.ts lists every roster unit once, by the same id and name.
-  const roster = units.filter(scOnRoster);
-  for (const u of roster)
-    if (!scCollection.some((c) => c.index === u.index))
-      fail(`StarCraft ${u.name}`, "is missing from collection.ts");
+  // Boxes hold real units (not variant cards, which use their base unit's models).
+  for (const b of starcraft.boxes) {
+    const w = `StarCraft box ${b.name}`;
+    if (!b.contents.length) fail(w, "has no models");
+    for (const c of b.contents) {
+      const u = units.find((x) => x.index === c.unit);
+      if (!u) fail(w, `holds a unit "${c.unit}" that doesn't exist`);
+      else if (u.variantOf) fail(w, `holds ${u.name}, a variant card: count its base unit instead`);
+      else if (b.faction !== "Mixed" && u.faction !== b.faction) fail(w, `holds ${u.name}, a ${u.faction} unit`);
+      if (!isInt(c.models, 1, 50)) fail(w, `has ${c.models} ${c.unit} models`);
+    }
+  }
+  // collection.ts lists every box once, with sensible counts.
+  for (const b of starcraft.boxes)
+    if (!scCollection.some((c) => c.box === b.index)) fail(`StarCraft box ${b.name}`, "is missing from collection.ts");
   for (const c of scCollection) {
-    const u = roster.find((x) => x.index === c.index);
-    if (!u) fail(`StarCraft collection ${c.name}`, `"${c.index}" isn't a roster unit`);
-    else if (u.name !== c.name) fail(`StarCraft collection ${c.name}`, `the unit is now called "${u.name}"`);
-    if (c.painted === "yes" && c.owned !== "yes")
-      fail(`StarCraft collection ${c.name}`, "is painted but not owned");
+    const w = `StarCraft collection ${c.name}`;
+    const b = starcraft.boxes.find((x) => x.index === c.box);
+    if (!b) fail(w, `"${c.box}" isn't a box in boxes.ts`);
+    else if (b.name !== c.name) fail(w, `the box is called "${b.name}"`);
+    if (!isInt(c.owned, 0, 99)) fail(w, `owned ${c.owned} should be a whole number from 0`);
+    if (!isInt(c.painted, 0, 99)) fail(w, `painted ${c.painted} should be a whole number from 0`);
+    else if (c.painted > c.owned) fail(w, `has ${c.painted} painted but only ${c.owned} owned`);
+    // Builds are variants of a unit in the box, and never more models than the boxes hold.
+    const built = new Map<string, number>();
+    for (const [id, n] of Object.entries(c.built ?? {})) {
+      const v = units.find((x) => x.index === id);
+      const base = v?.variantOf ? b?.contents.find((x) => x.unit === v.variantOf) : undefined;
+      if (!v) fail(w, `built "${id}", which isn't a unit`);
+      else if (!base) fail(w, `built ${v.name}, but it isn't a variant of a unit in this box`);
+      if (!isInt(n, 1, 999)) fail(w, `built ${n} ${id}: should be a whole number from 1`);
+      if (v?.variantOf) built.set(v.variantOf, (built.get(v.variantOf) ?? 0) + n);
+    }
+    for (const [id, n] of built) {
+      const have = (b?.contents.find((x) => x.unit === id)?.models ?? 0) * c.owned;
+      if (n > have) fail(w, `built ${n} ${id} models as variants, but ${c.owned} box(es) hold ${have}`);
+    }
   }
 }
 

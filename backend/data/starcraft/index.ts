@@ -1,26 +1,27 @@
 // The StarCraft: The Miniatures Game data the API serves: the official StarCraft TMG Command Center
 // data (source/command-center.json, saved from https://sc.starcraft-tmg.com) turned into units and
-// cards by shared/starcraft.ts, with my owned and painted status from collection.ts. A variant card,
-// like Raptor (Zergling), uses another unit's models, so it shares that unit's status.
+// cards by shared/starcraft.ts, plus the boxes Archon sells (boxes.ts) with how many I own and have
+// painted (collection.ts), and which variant cards I built their models as. Each unit's owned and
+// painted models are counted from those boxes.
 //
 // To update after Archon changes the data, save a new copy of source/command-center.json the
 // same way, then run `npm run check`: the data checks list anything that no longer fits.
 import source from "./source/command-center.json" with { type: "json" };
 import {
   importStarcraft,
+  withBoxes,
   type CommandCenterExport,
   type StarcraftData,
 } from "../../../shared/starcraft.ts";
+import boxes from "./boxes.ts";
 import collection from "./collection.ts";
 
-const imported = importStarcraft(source as CommandCenterExport);
-
-const starcraft: StarcraftData = {
-  ...imported,
-  units: imported.units.map((u) => {
-    const mine = collection.find((c) => c.index === (u.variantOf ?? u.index));
-    return mine ? { ...u, owned: mine.owned, painted: mine.painted } : u;
+const starcraft: StarcraftData = withBoxes(
+  importStarcraft(source as CommandCenterExport),
+  boxes.map((b) => {
+    const mine = collection.find((c) => c.box === b.index);
+    return { ...b, owned: mine?.owned ?? 0, painted: mine?.painted ?? 0, built: mine?.built ?? {} };
   }),
-};
+);
 
 export default starcraft;

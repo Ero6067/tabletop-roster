@@ -2891,3 +2891,63 @@ a.builder__row-name:hover {
     ),
     var(--art-bg);
 }
+
+/* StarCraft collection: models owned, the squads they make, and the boxes they come in. */
+.flag--painted {
+  background: var(--painted);
+}
+
+.sc-squad-count {
+  margin: 0.7rem 0 0;
+  color: var(--text-soft);
+}
+
+.sc-squad-count strong {
+  color: var(--text-strong);
+}
+
+.sc-boxes {
+  margin-top: 0.8rem;
+}
+
+.sc-boxes tbody th {
+  text-align: left;
+  text-transform: none;
+  color: var(--text);
+}
+
+.sc-boxes tbody th small {
+  display: block;
+  font-family: var(--font-body, inherit);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.sc-list__owned {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.sc-list__owned small {
+  color: var(--muted);
+}
+
+.sc-builds {
+  margin-top: 0.8rem;
+}
+
+.sc-builds tbody th {
+  text-align: left;
+  text-transform: none;
+  color: var(--text);
+}
+
+.sc-builds td.sc-builds__squads {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 0.95rem;
+  text-align: left;
+}

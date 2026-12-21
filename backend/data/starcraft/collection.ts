@@ -1,57 +1,59 @@
-import type { YesNo } from '../../../shared/types.ts'
-
-// Which StarCraft units I own and have painted. I buy units in full boxes, so ownership is per
-// unit, like the Crisis Protocol characters. Kept apart from the unit data (source/), so
-// re-importing the official data never touches it. Tokens such as the Auto-Turret aren't listed:
-// they come with the unit or Faction Card that brings them. Nor are variant cards like Raptor
-// (Zergling): they use another unit's models, so they share that unit's status.
+// How many of each StarCraft box I own, and how many of those are fully painted. I buy units in
+// full boxes, so the app works out the models (and how many squads they make) from what's in each
+// box (boxes.ts).
+//
+// A variant card like Raptor (Zergling) uses its base unit's models. `built` says how many models,
+// across every copy of the box, I built as each variant, by the variant's id: for example
+// built: { 'raptor-zergling': 12, 'swarmling-zergling': 12 }. The rest count as the unit itself.
+// Kept apart from the official unit data (source/), so re-importing it never touches this.
 
 export interface ScCollectionEntry {
-  index: string
+  box: string
   name: string
-  owned: YesNo
-  painted: YesNo
+  /** Boxes owned. */
+  owned: number
+  /** Of those, boxes fully painted. */
+  painted: number
+  /** Models built as a variant card, by the variant's id. */
+  built?: Record<string, number>
 }
 
 const collection: ScCollectionEntry[] = [
+  // Founders Edition
+  { box: 'two-player-starter-set-founders-edition', name: 'Two-Player Starter Set (Founders Edition)', owned: 0, painted: 0 },
+  { box: 'protoss-starter-set-founders-edition', name: 'Protoss Starter Set (Founders Edition)', owned: 0, painted: 0 },
   // Terran
-  { index: 'firebat', name: 'Firebat', owned: 'no', painted: 'no' },
-  { index: 'goliath', name: 'Goliath', owned: 'no', painted: 'no' },
-  { index: 'jim-raynor', name: 'Jim Raynor', owned: 'no', painted: 'no' },
-  { index: 'marauder', name: 'Marauder', owned: 'no', painted: 'no' },
-  { index: 'marine', name: 'Marine', owned: 'no', painted: 'no' },
-  { index: 'medic', name: 'Medic', owned: 'no', painted: 'no' },
-  { index: 'nova-assault-mode', name: 'Nova Assault Mode', owned: 'no', painted: 'no' },
-  { index: 'nova-stealth-mode', name: 'Nova Stealth Mode', owned: 'no', painted: 'no' },
-  { index: 'raven', name: 'Raven', owned: 'no', painted: 'no' },
-  { index: 'siege-tank', name: 'Siege Tank', owned: 'no', painted: 'no' },
+  { box: 'terran-starter-set', name: 'Terran Starter Set', owned: 0, painted: 0 },
+  { box: 'jim-raynor-point-defense-drone', name: 'Jim Raynor & Point Defense Drone', owned: 0, painted: 0 },
+  { box: 'nova-terra', name: 'Nova Terra', owned: 0, painted: 0 },
+  { box: 'marine', name: 'Marine', owned: 0, painted: 0 },
+  { box: 'marauder', name: 'Marauder', owned: 0, painted: 0 },
+  { box: 'medic', name: 'Medic', owned: 0, painted: 0 },
+  { box: 'firebat', name: 'Firebat', owned: 0, painted: 0 },
+  { box: 'goliath', name: 'Goliath', owned: 0, painted: 0 },
+  { box: 'siege-tank', name: 'Siege Tank', owned: 0, painted: 0 },
+  { box: 'raven', name: 'Raven', owned: 0, painted: 0 },
   // Zerg
-  { index: 'bile-launcher', name: 'Bile Launcher', owned: 'no', painted: 'no' },
-  { index: 'defiler', name: 'Defiler', owned: 'no', painted: 'no' },
-  { index: 'hydralisk', name: 'Hydralisk', owned: 'no', painted: 'no' },
-  { index: 'infested-goliath', name: 'Infested Goliath', owned: 'no', painted: 'no' },
-  { index: 'infested-marine', name: 'Infested Marine', owned: 'no', painted: 'no' },
-  { index: 'infested-siege-tank', name: 'Infested Siege Tank', owned: 'no', painted: 'no' },
-  { index: 'infested-trooper', name: 'Infested Trooper', owned: 'no', painted: 'no' },
-  { index: 'kerrigan', name: 'Kerrigan', owned: 'no', painted: 'no' },
-  { index: 'queen', name: 'Queen', owned: 'no', painted: 'no' },
-  { index: 'ravager', name: 'Ravager', owned: 'no', painted: 'no' },
-  { index: 'roach', name: 'Roach', owned: 'no', painted: 'no' },
-  { index: 'stukov', name: 'Stukov', owned: 'no', painted: 'no' },
-  { index: 'zagara', name: 'Zagara', owned: 'no', painted: 'no' },
-  { index: 'zergling', name: 'Zergling', owned: 'no', painted: 'no' },
+  { box: 'zerg-starter-set', name: 'Zerg Starter Set', owned: 0, painted: 0 },
+  { box: 'kerrigan-omega-worm', name: 'Kerrigan & Omega Worm', owned: 0, painted: 0 },
+  { box: 'zagara', name: 'Zagara', owned: 0, painted: 0 },
+  { box: 'zergling', name: 'Zergling', owned: 0, painted: 0 },
+  { box: 'roach', name: 'Roach', owned: 0, painted: 0 },
+  { box: 'hydralisk', name: 'Hydralisk', owned: 0, painted: 0 },
+  { box: 'ravager', name: 'Ravager', owned: 0, painted: 0 },
+  { box: 'queen', name: 'Queen', owned: 0, painted: 0 },
+  { box: 'defiler', name: 'Defiler', owned: 0, painted: 0 },
   // Protoss
-  { index: 'adept', name: 'Adept', owned: 'no', painted: 'no' },
-  { index: 'alarak', name: 'Alarak', owned: 'no', painted: 'no' },
-  { index: 'artanis', name: 'Artanis', owned: 'no', painted: 'no' },
-  { index: 'high-templar', name: 'High Templar', owned: 'no', painted: 'no' },
-  { index: 'immortal', name: 'Immortal', owned: 'no', painted: 'no' },
-  { index: 'reaver', name: 'Reaver', owned: 'no', painted: 'no' },
-  { index: 'sentry', name: 'Sentry', owned: 'no', painted: 'no' },
-  { index: 'stalker', name: 'Stalker', owned: 'no', painted: 'no' },
-  { index: 'tassadar', name: 'Tassadar', owned: 'no', painted: 'no' },
-  { index: 'zealot', name: 'Zealot', owned: 'no', painted: 'no' },
-  { index: 'zeratul', name: 'Zeratul', owned: 'no', painted: 'no' },
+  { box: 'protoss-starter-set', name: 'Protoss Starter Set', owned: 0, painted: 0 },
+  { box: 'artanis-pylon', name: 'Artanis & Pylon', owned: 0, painted: 0 },
+  { box: 'tassadar', name: 'Tassadar', owned: 0, painted: 0 },
+  { box: 'zeratul', name: 'Zeratul', owned: 0, painted: 0 },
+  { box: 'zealot', name: 'Zealot', owned: 0, painted: 0 },
+  { box: 'adept', name: 'Adept', owned: 0, painted: 0 },
+  { box: 'sentry', name: 'Sentry', owned: 0, painted: 0 },
+  { box: 'stalker', name: 'Stalker', owned: 0, painted: 0 },
+  { box: 'high-templar', name: 'High Templar', owned: 0, painted: 0 },
+  { box: 'immortal', name: 'Immortal', owned: 0, painted: 0 },
 ]
 
 export default collection

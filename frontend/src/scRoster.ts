@@ -1,7 +1,7 @@
 // StarCraft roster search, filters and sorting. Plain functions with no React, so they can be tested on their own.
-import { isYes } from "./utils";
 import {
   scOnRoster,
+  squadsFrom,
   tokensOf,
   variantsOf,
   type ScFaction,
@@ -20,10 +20,22 @@ export const SC_COLLECTION_FILTERS: Record<
   { label: string; test: (u: ScUnit) => boolean }
 > = {
   all: { label: "Everything", test: () => true },
-  owned: { label: "Owned", test: (u) => isYes(u.owned) },
-  painted: { label: "Owned & painted", test: (u) => isYes(u.owned) && isYes(u.painted) },
-  unpainted: { label: "Owned, not painted", test: (u) => isYes(u.owned) && !isYes(u.painted) },
-  wanted: { label: "Don't own yet", test: (u) => !isYes(u.owned) },
+  owned: { label: "Owned", test: (u) => u.owned > 0 },
+  painted: { label: "Owned & all painted", test: (u) => u.owned > 0 && u.painted === u.owned },
+  unpainted: { label: "Owned, not all painted", test: (u) => u.owned > 0 && u.painted < u.owned },
+  wanted: { label: "Don't own yet", test: (u) => u.owned === 0 },
+};
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/** How many squads a number of the unit's models make, like "1 large or 1 small squad".
+ * '' for a token, which isn't fielded as a squad. */
+export const squadText = (u: ScUnit, models: number): string => {
+  if (u.slot === "Other" || !u.squads.length) return "";
+  const { small, large } = squadsFrom(u, models);
+  if (large === null) return small ? plural(small, "squad") : "not enough for a squad";
+  if (!small) return "not enough for a squad";
+  return large ? `${large} large or ${plural(small, "small squad")}` : plural(small, "small squad");
 };
 
 /** The cheapest way to field the unit: its small squad's minerals. */
