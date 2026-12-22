@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.18.1] - 2026-12-22
+
+### Changed
+- **The Pages deploy now waits for the checks to pass.** Before, a push to `main` started the checks and the deploy side by side, so a commit with a failing test would still go live. The deploy workflow now runs the Check workflow as its first job (`check.yml` is a reusable workflow) and only builds and publishes once it succeeds. Pushes to `main` no longer start a separate Check run, because the deploy's own check covers them; other branches and pull requests are checked as before.
+
 ## [4.18.0] - 2026-12-22
 
 ### Added

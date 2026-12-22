@@ -113,7 +113,7 @@ The site opens at http://localhost:3000, and the API runs at http://localhost:50
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). The repository's **Settings → Pages → Source** must be set to **GitHub Actions**. The site lives under `/tabletop-roster/`, which `frontend/vite.config.ts` sets as the base path, and a copy of `index.html` saved as `404.html` lets links straight to a character or card page open the app.
+Every push to `main` runs the checks first and, only if they pass, builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`, which runs `check.yml` as its first job). The repository's **Settings → Pages → Source** must be set to **GitHub Actions**. The site lives under `/tabletop-roster/`, which `frontend/vite.config.ts` sets as the base path, and a copy of `index.html` saved as `404.html` lets links straight to a character or card page open the app.
 
 While developing, the site reads from the API, which has three routes: `/api/characters` returns every character, `/api/characters/:id` returns one (or a 404 if the id is unknown), `/api/tactics` returns every Team Tactic card, and `/api/crisis` returns every Crisis Card.
 

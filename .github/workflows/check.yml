@@ -4,8 +4,13 @@
 name: Check
 
 on:
+  # Pushes to main are checked by the Pages deploy instead (pages.yml runs this file first), so a
+  # push to main doesn't run the same checks twice.
   push:
+    branches-ignore: [main]
   pull_request:
+  # Lets another workflow run these checks as one of its jobs (a "reusable workflow").
+  workflow_call:
 
 jobs:
   check:

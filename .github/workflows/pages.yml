@@ -1,4 +1,5 @@
-# Publishes the app to GitHub Pages (https://ero6067.github.io/tabletop-roster/) on every push to main.
+# Publishes the app to GitHub Pages (https://ero6067.github.io/tabletop-roster/) on every push to main,
+# but only once the project's checks (check.yml) pass: a failing check stops the deploy.
 # The site is static: the build includes the character and tactic data as JSON, so no server is needed.
 # Needs Settings → Pages → Source set to "GitHub Actions" (once).
 name: Deploy to GitHub Pages
@@ -21,7 +22,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The same checks as every other push: type-check, data check, tests and a production build.
+  check:
+    uses: ./.github/workflows/check.yml
+    # The checks only read the code; they don't get the Pages permissions below.
+    permissions:
+      contents: read
+
   build:
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
