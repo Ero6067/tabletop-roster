@@ -10,9 +10,7 @@ describe("splitMcpKeywords", () => {
     expect(splitMcpKeywords("the defender gains the Bleed special condition.")).toEqual([
       "the defender gains the ",
       { word: "Bleed", keyword: mcpKeywords.Bleed },
-      " ",
-      { word: "special condition", keyword: mcpKeywords["special condition"] },
-      ".",
+      " special condition.",
     ]);
   });
 
@@ -43,9 +41,6 @@ describe("splitMcpKeywords", () => {
     expect(found("make an additional Shield Throw attack, then Throw it Short")).toEqual([
       "Throw=Throw",
     ]);
-    expect(found("the Shock special condition")).toEqual([
-      "Shock=Shock",
-      "special condition=Special condition",
-    ]);
+    expect(found("the Shock special condition")).toEqual(["Shock=Shock"]);
   });
 });

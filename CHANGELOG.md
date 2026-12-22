@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.13.1] - 2026-12-21
+
+### Removed
+- The Crisis Protocol tooltip on the words "special condition". It's on almost every card and only repeated what the condition's own tooltip says, so it was mostly noise. Each condition, like Bleed or Stun, still has its own tooltip, and so does Shake. That leaves 18 Crisis Protocol terms.
+
 ## [4.13.0] - 2026-12-21
 
 ### Added

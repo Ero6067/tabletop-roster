@@ -58,11 +58,6 @@ export const mcpKeywords: Record<string, Keyword> = {
     "Stun",
     "Whenever an effect would give the character more than 1 Power, it gains only 1.",
   ),
-  "special condition": {
-    term: "Special condition",
-    text: "A token on the Stat Card, like Bleed or Stun. A character can't have the same one twice, and damage from one doesn't give Power. A Shake action removes one.",
-    source: book("17, 20"),
-  },
   Shake: {
     term: "Shake",
     text: "An action that removes one special condition from the character.",
@@ -110,7 +105,6 @@ const variants: Record<string, string> = {
   Advances: "Advance",
   Advancing: "Advance",
   Climbs: "Climb",
-  "special conditions": "special condition",
   "KO's": "KO'd",
   "Knocked Out": "KO'd",
   Placed: "Place",
