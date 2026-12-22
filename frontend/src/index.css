@@ -3596,10 +3596,23 @@ a.builder__row-name:hover {
   padding: 0.75rem 1rem 0.9rem;
 }
 
-.sc-faction-panel__gives {
+/* A Faction Card's Creep or Virus Card rule: amber while still needed, green once met, red if
+   there are too many. */
+.sc-pick-note {
   margin: 0 0 0.6rem;
+  padding: 0.3rem 0.6rem;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--text);
+  border: 1px solid var(--threat);
+  background: color-mix(in srgb, var(--threat) 10%, transparent);
+}
+.sc-pick-note.is-good {
+  border-color: var(--owned);
+  background: color-mix(in srgb, var(--owned) 10%, transparent);
+}
+.sc-pick-note.is-bad {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
 }
 
 /* The effects sit in a darker, inset well so they read as the card's rules text. */

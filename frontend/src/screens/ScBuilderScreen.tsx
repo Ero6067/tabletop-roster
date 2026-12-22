@@ -12,8 +12,9 @@ import {
   armyIssues,
   cardAllowed,
   cardMatchesSlot,
-  cardSlotFilters,
-  type CardSlotFilter,
+  slotFilters,
+  type SlotFilter,
+  unitMatchesSlot,
   emptyArmy,
   gasLimit,
   parseArmy,
@@ -51,9 +52,14 @@ const ScBuilderScreen = () => {
   const data = useLoaderData<typeof starcraftLoader>();
   const [army, setArmy] = useSavedArmy();
   const [tab, setTab] = useState<PickerTab>("cards");
-  const [q, setQ] = useState("");
+  // Each tab keeps its own search and slot filter, so switching tabs and back finds them as left.
+  const [filters, setFilters] = useState<Record<PickerTab, { q: string; slot: SlotFilter }>>({
+    cards: { q: "", slot: "all" },
+    units: { q: "", slot: "all" },
+  });
   const [ownedOnly, setOwnedOnly] = useState(false);
-  const [slotFilter, setSlotFilter] = useState<CardSlotFilter>("all");
+  const setFilter = (patch: Partial<{ q: string; slot: SlotFilter }>) =>
+    setFilters((f) => ({ ...f, [tab]: { ...f[tab], ...patch } }));
 
   const update = (patch: Partial<Army>) => setArmy((a) => ({ ...a, ...patch }));
   const r = resolveArmy(army, data);
@@ -63,26 +69,43 @@ const ScBuilderScreen = () => {
   const pick = faction ? requiredPick(faction) : null;
 
   const factions = data.cards.filter((c) => c.kind === "faction");
-  const needle = q.trim().toLowerCase();
-  const matches = (...fields: string[]) => !needle || fields.join(" ").toLowerCase().includes(needle);
+  /** Search a tab's items, then offer slot filters for what the search found. A slot the search
+   * (or the faction) no longer offers falls back to showing everything. */
+  const filterTab = <T,>(
+    t: PickerTab,
+    items: T[],
+    fields: (item: T) => string[],
+    matchesSlot: (item: T, filter: SlotFilter) => boolean,
+  ) => {
+    const needle = filters[t].q.trim().toLowerCase();
+    const searched = items.filter((i) => !needle || fields(i).join(" ").toLowerCase().includes(needle));
+    const options = slotFilters(searched, matchesSlot);
+    const active = options.some((o) => o.filter === filters[t].slot) ? filters[t].slot : "all";
+    return { options, active, shown: searched.filter((i) => matchesSlot(i, active)) };
+  };
 
-  const pickUnits = faction
-    ? data.units
-        .filter((u) => unitAllowed(u, faction))
-        .filter((u) => !ownedOnly || u.owned > 0)
-        .filter((u) => matches(u.name, u.slot, ...u.tags))
-        .sort((a, b) => ARMY_SLOTS.indexOf(a.slot as never) - ARMY_SLOTS.indexOf(b.slot as never) || a.name.localeCompare(b.name))
-    : [];
-  const searchedCards = faction
-    ? data.cards
-        .filter((c) => cardAllowed(c, faction))
-        .filter((c) => matches(c.name, ...c.effects.map((e) => e.name)))
-        .sort((a, b) => a.name.localeCompare(b.name))
-    : [];
-  const slotFilters = cardSlotFilters(searchedCards);
-  // A slot the faction's cards (or the search) no longer offer falls back to showing every card.
-  const activeSlot = slotFilters.some((f) => f.filter === slotFilter) ? slotFilter : "all";
-  const pickCards = searchedCards.filter((c) => cardMatchesSlot(c, activeSlot));
+  const unitTab = filterTab(
+    "units",
+    faction
+      ? data.units
+          .filter((u) => unitAllowed(u, faction))
+          .filter((u) => !ownedOnly || u.owned > 0)
+          .sort((a, b) => ARMY_SLOTS.indexOf(a.slot as never) - ARMY_SLOTS.indexOf(b.slot as never) || a.name.localeCompare(b.name))
+      : [],
+    (u) => [u.name, u.slot, ...u.tags],
+    unitMatchesSlot,
+  );
+  const cardTab = filterTab(
+    "cards",
+    faction
+      ? data.cards.filter((c) => cardAllowed(c, faction)).sort((a, b) => a.name.localeCompare(b.name))
+      : [],
+    (c) => [c.name, ...c.effects.map((e) => e.name)],
+    cardMatchesSlot,
+  );
+  const pickUnits = unitTab.shown;
+  const pickCards = cardTab.shown;
+  const current = tab === "units" ? unitTab : cardTab;
 
   /** Choosing another Faction Card drops what it can't take, after asking. */
   const chooseFaction = (id: string) => {
@@ -179,10 +202,6 @@ const ScBuilderScreen = () => {
             ))}
           </select>
         </div>
-        <label className="builder__check">
-          <input type="checkbox" checked={ownedOnly} onChange={(e) => setOwnedOnly(e.target.checked)} />
-          Only units I own
-        </label>
         <button
           type="button"
           className="btn-clear"
@@ -247,10 +266,7 @@ const ScBuilderScreen = () => {
                 </div>
               </header>
               <div className="sc-faction-panel__body">
-                <p className="sc-faction-panel__gives">
-                  Gives {slotsText(faction.slots)}
-                  {pick && <> and needs exactly one {pick.label}</>}.
-                </p>
+                {pick && <PickNote label={pick.label} chosen={r.cards.filter((c) => pick.ids.includes(c.index))} />}
                 <CardEffects card={faction} />
               </div>
             </section>
@@ -318,30 +334,33 @@ const ScBuilderScreen = () => {
                   id="pick-q"
                   type="search"
                   placeholder={tab === "units" ? "Name, slot, tag…" : "Name, effect…"}
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
+                  value={filters[tab].q}
+                  onChange={(e) => setFilter({ q: e.target.value })}
                 />
               </div>
-              {tab === "cards" && (
-                <div className="field">
-                  <span className="field__label" id="slot-filter-label">
-                    Adds a slot
-                  </span>
-                  <div className="sc-slot-pick" role="group" aria-labelledby="slot-filter-label">
-                    {slotFilters.map(({ filter, count }) => (
-                      <button
-                        key={filter}
-                        type="button"
-                        className="sc-faction-pick__btn"
-                        aria-pressed={activeSlot === filter}
-                        onClick={() => setSlotFilter(filter)}
-                      >
-                        {filter === "all" ? "All" : filter === "none" ? "No slot" : filter}{" "}
-                        <small>{count}</small>
-                      </button>
-                    ))}
-                  </div>
+              <div className="field">
+                <span className="field__label" id="slot-filter-label">
+                  {tab === "units" ? "Fills a slot" : "Adds a slot"}
+                </span>
+                <div className="sc-slot-pick" role="group" aria-labelledby="slot-filter-label">
+                  {current.options.map(({ filter, count }) => (
+                    <button
+                      key={filter}
+                      type="button"
+                      className="sc-faction-pick__btn"
+                      aria-pressed={current.active === filter}
+                      onClick={() => setFilter({ slot: filter })}
+                    >
+                      {filter === "all" ? "All" : filter === "none" ? "No slot" : filter} <small>{count}</small>
+                    </button>
+                  ))}
                 </div>
+              </div>
+              {tab === "units" && (
+                <label className="builder__check">
+                  <input type="checkbox" checked={ownedOnly} onChange={(e) => setOwnedOnly(e.target.checked)} />
+                  Only units I own
+                </label>
               )}
               <ul className="builder__pick-list">
                 {tab === "units" &&
@@ -419,6 +438,27 @@ const Meter = ({ label, have, limit }: { label: string; have: number; limit: num
     </span>
   </div>
 );
+
+/** A Faction Card's "pick exactly one" rule (a Creep or Virus Card) and where the army stands on
+ * it: still needed, met (naming the card), or too many. The slot badges can't show this. */
+const PickNote = ({ label, chosen }: { label: string; chosen: { index: string; name: string }[] }) => {
+  const state = chosen.length === 1 ? "is-good" : chosen.length ? "is-bad" : "";
+  return (
+    <p className={`sc-pick-note ${state}`}>
+      {chosen.length === 1 ? (
+        <>
+          ✓ {label}: <strong>{chosen[0].name}</strong>
+        </>
+      ) : chosen.length ? (
+        <>
+          {chosen.length} {label}s taken: needs exactly one
+        </>
+      ) : (
+        <>Needs exactly one {label}</>
+      )}
+    </p>
+  );
+};
 
 /** One part of the army list (Units, Tactical Cards): a header strip edged in the resource it's
  * paid for with, then its rows. */

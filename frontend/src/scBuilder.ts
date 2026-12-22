@@ -117,20 +117,28 @@ export const cardAllowed = (c: ScCard, faction: ScCard): boolean => {
   return !isPick || !!requiredPick(faction)?.ids.includes(c.index);
 };
 
-/** The Tactical Cards picker's slot filter: every card, the cards that add a given Army Slot, or
- * the cards that add none (Creep and Virus Cards, and cards bought only for their effects). */
-export type CardSlotFilter = "all" | (typeof ARMY_SLOTS)[number] | "none";
+/** The picker's slot filter, the same on both tabs: everything, one Army Slot, or (for Tactical
+ * Cards) the cards that add no slot: Creep and Virus Cards, and cards bought only for their effects. */
+export type SlotFilter = "all" | (typeof ARMY_SLOTS)[number] | "none";
 
 const addsSlots = (c: ScCard) => ARMY_SLOTS.some((s) => (c.slots[s] ?? 0) > 0);
 
-export const cardMatchesSlot = (c: ScCard, filter: CardSlotFilter): boolean =>
+/** A Tactical Card matches a slot it adds. */
+export const cardMatchesSlot = (c: ScCard, filter: SlotFilter): boolean =>
   filter === "all" ? true : filter === "none" ? !addsSlots(c) : (c.slots[filter] ?? 0) > 0;
 
-/** The filters worth offering for these cards, in slot order, each with how many cards it shows.
- * A slot no card adds is left out, so every button finds something. */
-export const cardSlotFilters = (cards: ScCard[]): { filter: CardSlotFilter; count: number }[] =>
-  (["all", ...ARMY_SLOTS, "none"] as CardSlotFilter[])
-    .map((filter) => ({ filter, count: cards.filter((c) => cardMatchesSlot(c, filter)).length }))
+/** A unit matches the slot it fills. Every unit the builder offers fills one, so "none" finds none. */
+export const unitMatchesSlot = (u: ScUnit, filter: SlotFilter): boolean =>
+  filter === "all" || u.slot === filter;
+
+/** The filters worth offering for these items, in slot order, each with how many items it shows.
+ * A slot nothing matches is left out, so every button finds something. */
+export const slotFilters = <T>(
+  items: T[],
+  matches: (item: T, filter: SlotFilter) => boolean,
+): { filter: SlotFilter; count: number }[] =>
+  (["all", ...ARMY_SLOTS, "none"] as SlotFilter[])
+    .map((filter) => ({ filter, count: items.filter((i) => matches(i, filter)).length }))
     .filter(({ filter, count }) => filter === "all" || count > 0);
 
 /** Which "pick exactly one" card the Faction Card asks for, if any. */

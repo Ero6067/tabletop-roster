@@ -5,7 +5,8 @@ import {
   armyIssues,
   cardAllowed,
   cardMatchesSlot,
-  cardSlotFilters,
+  slotFilters,
+  unitMatchesSlot,
   emptyArmy,
   gasLimit,
   parseArmy,
@@ -107,14 +108,29 @@ describe("army building", () => {
 
     const swarm = card("kerrigans-swarm");
     const cards = starcraft.cards.filter((c) => cardAllowed(c, swarm));
-    const filters = cardSlotFilters(cards);
+    const filters = slotFilters(cards, cardMatchesSlot);
     expect(filters[0]).toEqual({ filter: "all", count: cards.length });
     // every offered filter finds something, and "No slot" holds the Creep Cards Kerrigan's Swarm can take
     expect(filters.every((f) => f.count > 0)).toBe(true);
     const noSlot = cards.filter((c) => cardMatchesSlot(c, "none")).map((c) => c.index);
     expect(noSlot).toEqual(expect.arrayContaining(["accelerating-creep", "malignant-creep"]));
     // a slot no card adds isn't offered
-    expect(cardSlotFilters([card("barracks")]).map((f) => f.filter)).toEqual(["all", "Core"]);
+    expect(slotFilters([card("barracks")], cardMatchesSlot).map((f) => f.filter)).toEqual(["all", "Core"]);
+  });
+
+  it("filters units by the Army Slot they fill, with the same filter as the cards", () => {
+    expect(unitMatchesSlot(unit("marine"), "Core")).toBe(true);
+    expect(unitMatchesSlot(unit("marine"), "Hero")).toBe(false);
+    expect(unitMatchesSlot(unit("marine"), "all")).toBe(true);
+    expect(unitMatchesSlot(unit("marine"), "none")).toBe(false);
+
+    const raiders = card("raynors-raiders");
+    const units = starcraft.units.filter((u) => unitAllowed(u, raiders));
+    const filters = slotFilters(units, unitMatchesSlot);
+    expect(filters[0]).toEqual({ filter: "all", count: units.length });
+    expect(filters.map((f) => f.filter)).not.toContain("none");
+    // the slot counts add up to every unit, since each unit fills exactly one slot
+    expect(filters.slice(1).reduce((n, f) => n + f.count, 0)).toBe(units.length);
   });
 
   it("reads a saved army, and starts fresh from a broken one", () => {

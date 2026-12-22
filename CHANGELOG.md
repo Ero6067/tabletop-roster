@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.18.0] - 2026-12-22
+
+### Added
+- **Slot filter in the Army Builder's Units picker** ("Fills a slot"): the same row of buttons as the Tactical Cards tab, with a count on each, showing only the units that fill that Army Slot.
+
+### Changed
+- **One way of filtering on both picker tabs**: each tab has a search box, then the slot filter, in the same place and working the same way, and keeps its own search and slot choice when you switch tabs and back. Before, one search box was shared, so a Tactical Card's name carried over to Units and found nothing.
+- **"Only units I own"** moved from the top toolbar into the Units tab, beside the other unit filters. The toolbar now holds only the army's own settings.
+- **Faction Card panel**: the "Gives 1 × Hero, 3 × Core…" line is gone, since the slot counters in the panel's header show the same thing. The four Faction Cards that need exactly one Creep or Virus Card (Kerrigan's Swarm, Zagara's Swarm, Zerg Swarm and Stukov's Forces) show that rule as a note instead. It's amber while the card is still needed, green and naming the card once one is taken, and red if there are too many.
+
 ## [4.17.0] - 2026-12-21
 
 ### Added
