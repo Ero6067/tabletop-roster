@@ -2470,7 +2470,27 @@ a.builder__row-name:hover {
   color: var(--muted);
 }
 
-/* StarCraft has no photos yet: its banner shows the three factions instead */
+/* StarCraft's banner: Archon's key art of its three heroes. The banner takes the art's 16:9 shape,
+   so the whole picture shows, copyright notices included, at any width. */
+.game-tile--starcraft .game-tile__art {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  padding: 0;
+}
+.game-tile__key-art {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.game-tile:hover .game-tile__key-art {
+  transform: scale(1.03);
+}
+
+/* If the key art can't be loaded, the banner shows the three factions' names instead */
 .game-tile__factions {
   grid-column: 1 / -1;
   align-self: center;

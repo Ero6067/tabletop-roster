@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, Navigate, useLoaderData, useLocation } from "react-router";
 import type { homeLoader } from "../data";
 import { scOnRoster } from "../../../shared/starcraft";
@@ -10,11 +11,19 @@ import type { Character } from "../../../shared/types";
 /** How many minis a game's tile shows in its banner. */
 const SHOWCASE = 5;
 
+/** StarCraft's banner: Archon's key art of Jim Raynor, Artanis and Kerrigan, the cover image on
+ * the game's home page (https://starcraft-tmg.com), linked rather than copied. It's 16:9 like the
+ * banner, at the 676px size (about 70 KB), so it shows whole, with its copyright notices. */
+const SC_KEY_ART =
+  "https://starcraft-tmg.com/files/thumbs/cover.png/676_382_crop.webp?ts=1773127819&pn=676x382-webp";
+
 // The home page: one showcase tile per game, with what's in the collection so far.
 const GamesScreen = () => {
   const { search } = useLocation();
   const { characters, starcraft } = useLoaderData<typeof homeLoader>();
   const { units, boxes } = starcraft;
+  // Set if Archon's key art can't be loaded, to show the races' names instead.
+  const [artFailed, setArtFailed] = useState(false);
 
   // Old links to the Crisis Protocol roster, like "/?collection=owned", now live under /mcp.
   if (search) return <Navigate to={`/mcp${search}`} replace />;
@@ -35,12 +44,12 @@ const GamesScreen = () => {
       ["Painted", `${painted.length} of ${owned.length}`],
     ],
     starcraft: (() => {
-      const owned = boxes.reduce((n, b) => n + b.owned, 0);
-      const painted = boxes.reduce((n, b) => n + b.painted, 0);
+      const boxesOwned = boxes.reduce((n, b) => n + b.owned, 0);
+      const boxesPainted = boxes.reduce((n, b) => n + b.painted, 0);
       return [
         ["Units", String(units.filter(scOnRoster).length)],
-        ["Boxes owned", String(owned)],
-        ["Painted", `${painted} of ${owned}`],
+        ["Boxes owned", String(boxesOwned)],
+        ["Painted", `${boxesPainted} of ${boxesOwned}`],
       ];
     })(),
   };
@@ -58,11 +67,22 @@ const GamesScreen = () => {
             <div className="game-tile__art" aria-hidden="true">
               <span className="game-tile__badge">{g.badge}</span>
               {g.id === "starcraft" ? (
-                <div className="game-tile__factions">
-                  <span>Terran</span>
-                  <span>Zerg</span>
-                  <span>Protoss</span>
-                </div>
+                !artFailed ? (
+                  <img
+                    className="game-tile__key-art"
+                    src={SC_KEY_ART}
+                    alt=""
+                    loading="lazy"
+                    onError={() => setArtFailed(true)}
+                  />
+                ) : (
+                  // If Archon ever moves the image, fall back to the three races' names.
+                  <div className="game-tile__factions">
+                    <span>Terran</span>
+                    <span>Zerg</span>
+                    <span>Protoss</span>
+                  </div>
+                )
               ) : (
                 (showcase[g.id] ?? []).map((c) => (
                   <span key={c.index} className="game-tile__mini">

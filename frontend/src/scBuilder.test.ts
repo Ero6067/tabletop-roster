@@ -130,7 +130,7 @@ describe("army building", () => {
     expect(filters[0]).toEqual({ filter: "all", count: units.length });
     expect(filters.map((f) => f.filter)).not.toContain("none");
     // the slot counts add up to every unit, since each unit fills exactly one slot
-    expect(filters.slice(1).reduce((n, f) => n + f.count, 0)).toBe(units.length);
+    expect(filters.slice(1).reduce((sum, f) => sum + f.count, 0)).toBe(units.length);
   });
 
   it("reads a saved army, and starts fresh from a broken one", () => {

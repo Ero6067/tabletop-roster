@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.19.1] - 2026-12-22
+
+### Added
+- **A linter**: `npm run lint` runs [Oxlint](https://oxc.rs), and `npm run check` (so GitHub Actions too) now runs it before the data checks and tests. It catches likely bugs that types and tests miss, such as a React hook after an early `return`. ESLint's TypeScript plugin doesn't support TypeScript 7 yet; Oxlint reads TypeScript itself. The rules, and why a few are off, are in `.oxlintrc.json`. Warnings fail the check too, so they can't pile up.
+
+### Fixed
+- **What the linter found**: the character and unit photos no longer reset their "failed to load" state in an effect. Each remembers which photo failed, so the next one gets its own try without an extra render. A character page goes back to the healthy side for each new character during render rather than in an effect, so it no longer draws the new character on the old side first. The rest tidies up names that hid another of the same name (the home page's StarCraft counts, a list on the character page, a few tests) and simplifies a test and a string check.
+
+## [4.19.0] - 2026-12-22
+
+### Added
+- **StarCraft hero banner on the home page**: the StarCraft tile's banner, which showed only the three races' names, now shows Archon's key art of Jim Raynor, Artanis and Kerrigan (the cover image on the game's official home page, starcraft-tmg.com). It's linked from Archon's site, not copied, at its 676px size (about 70 KB). The banner takes the art's 16:9 shape, so the whole picture shows at any width, including its Archon and Blizzard copyright notices. If the image can't be loaded, the banner falls back to the three races' names.
+
 ## [4.18.1] - 2026-12-22
 
 ### Changed

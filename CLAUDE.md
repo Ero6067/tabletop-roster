@@ -10,8 +10,9 @@ Personal, machine-specific instructions live in `CLAUDE.local.md`, which isn't c
 
 - Day-to-day work happens on the `multi-game` branch.
 - `npm run dev` starts the API (port 5000) and Vite (port 3000) together.
-- `npm run check` runs the typecheck, the data checks (`scripts/check-data.ts`) and the tests. Run
-  it, and `npm run build --prefix frontend`, before saying a change is done.
+- `npm run check` runs the typecheck, the linter (Oxlint, `npm run lint`), the data checks
+  (`scripts/check-data.ts`) and the tests. Run it, and `npm run build --prefix frontend`, before
+  saying a change is done.
 - After a change the browser can show, check it in the running app.
 
 ## Every change

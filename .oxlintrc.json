@@ -1,0 +1,34 @@
+// Oxlint, the linter `npm run lint` runs (and `npm run check`, and so GitHub Actions). It checks the
+// code against rules that catch likely bugs, such as React's rules of hooks. ESLint's TypeScript
+// plugin doesn't support TypeScript 7 yet; Oxlint parses TypeScript itself. Rule docs:
+// https://oxc.rs/docs/guide/usage/linter/rules.html
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "oxc", "unicorn", "vitest"],
+  "categories": {
+    // Code that is almost certainly wrong.
+    "correctness": "error",
+    // Code that is often wrong; worth a look.
+    "suspicious": "warn"
+  },
+  "rules": {
+    // Hooks must run in the same order on every render (not after an early return, say).
+    "react/rules-of-hooks": "error",
+    // Vitest's expect() takes a second argument, the message shown when the check fails.
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+
+    // Off: React 17+ doesn't need `React` imported to use JSX.
+    "react/react-in-jsx-scope": "off",
+    // Off: the data tests loop over every character or unit and check each one, which these rules
+    // read as checks that might never run.
+    "vitest/no-conditional-expect": "off",
+    "vitest/expect-expect": "off",
+    // Off: every sort here sorts a fresh copy (from filter, map or [...spread]), so it can't change
+    // shared data. toSorted() would need ES2023, newer than the frontend targets.
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    // Off: small helpers kept next to the code that uses them read better here.
+    "unicorn/consistent-function-scoping": "off"
+  },
+  "ignorePatterns": ["frontend/build/**", "frontend/dist/**", "**/node_modules/**"]
+}

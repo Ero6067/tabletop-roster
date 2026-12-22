@@ -230,10 +230,10 @@ describe("printed maps", () => {
   });
 
   it("notes the lettered map card a printed map matches", () => {
-    const card = (id: string) => realCrisisCards.find((c) => c.index === id)!;
-    expect(card("scientific-samples-found-in-discovered-universe").layout?.sameAs).toBe("D");
-    expect(card("terrigen-canisters-fuel-doomsday-device").layout?.sameAs).toBe("F");
-    expect(card("jailbreak-leads-to-mass-mutant-escape").layout?.sameAs).toBeUndefined();
+    const crisis = (id: string) => realCrisisCards.find((c) => c.index === id)!;
+    expect(crisis("scientific-samples-found-in-discovered-universe").layout?.sameAs).toBe("D");
+    expect(crisis("terrigen-canisters-fuel-doomsday-device").layout?.sameAs).toBe("F");
+    expect(crisis("jailbreak-leads-to-mass-mutant-escape").layout?.sameAs).toBeUndefined();
   });
 
   it("matches maps by where their tokens are, in any order", () => {

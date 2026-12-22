@@ -403,7 +403,8 @@ const ScUnitScreen = () => {
   const backTo = (location.state as LocationState | null)?.from || "/starcraft";
   const unit = units.find((u) => u.index === id);
 
-  // A link to a variant or token (#card-…) opens its folded panel and scrolls to it.
+  // A link to a variant or token (#card-…) opens its folded panel and scrolls to it, again on a new
+  // unit's page even when the #card-… is the same, hence `id`.
   useEffect(() => {
     const el = location.hash
       ? document.getElementById(location.hash.slice(1))
@@ -412,6 +413,7 @@ const ScUnitScreen = () => {
       el.open = true;
       el.scrollIntoView({ block: "start" });
     }
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `id` is on purpose (above)
   }, [location.hash, id]);
 
   // Variants and tokens live on another unit's page: send their links there.

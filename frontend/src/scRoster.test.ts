@@ -23,7 +23,7 @@ const withCollection = (
       preordered: mine[b.index]?.[3] ?? 0,
     })),
   ).units;
-const unit = (all: ScUnit[], id: string) => all.find((u) => u.index === id)!;
+const unit = (list: ScUnit[], id: string) => list.find((u) => u.index === id)!;
 
 describe("StarCraft roster filters", () => {
   it("lists every roster unit, Terran then Zerg then Protoss, heroes first", () => {

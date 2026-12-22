@@ -1,6 +1,6 @@
 {
   "name": "tabletop-roster",
-  "version": "4.18.1",
+  "version": "4.19.1",
   "description": "Tabletop Roster: a collection tracker and reference for Marvel: Crisis Protocol and StarCraft: The Miniatures Game (React + Express)",
   "main": "backend/server.ts",
   "type": "module",
@@ -13,8 +13,9 @@
     "client": "npm start --prefix frontend",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "typecheck": "tsc -p . && tsc -p frontend",
+    "lint": "oxlint --deny-warnings",
     "check:data": "node scripts/check-data.ts",
-    "check": "npm run typecheck && npm run check:data && npm test",
+    "check": "npm run typecheck && npm run lint && npm run check:data && npm test",
     "test": "npm test --prefix frontend"
   },
   "repository": {
@@ -32,6 +33,7 @@
     "@types/node": "^26.6.12",
     "concurrently": "^10.1.0",
     "nodemon": "^3.1.14",
+    "oxlint": "^1.99.0",
     "typescript": "^7.1.2"
   }
 }

@@ -30,7 +30,7 @@ describe("StarCraft data import", () => {
       { models: 9, minerals: 220, supply: 2 },
     ]);
     expect(marine.supplyChart.map((s) => s.supply)).toEqual(
-      [...marine.supplyChart.map((s) => s.supply)].sort((a, b) => a - b),
+      marine.supplyChart.map((s) => s.supply).sort((a, b) => a - b),
     );
     expect(marine.supplyChart[0].models).toMatch(/^\d+–\d+$/);
   });

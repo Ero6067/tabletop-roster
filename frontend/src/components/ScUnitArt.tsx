@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { initials } from "../utils";
 import type { CSSProperties } from "react";
 import type { ScUnit } from "../../../shared/starcraft";
@@ -16,9 +16,10 @@ interface Props {
 // scene fills the frame instead, zoomed in on the unit when `focus` says where it is: the photo
 // is scaled up, then moved so that point sits in the centre, as CharacterArt does for MCP.
 const ScUnitArt = ({ unit, alt = "", placeholderSize }: Props) => {
-  const [failed, setFailed] = useState(false);
   const photo = unit.photo;
-  useEffect(() => setFailed(false), [photo?.src]);
+  // The photo that failed to load, if any: a new unit's photo gets its own try (see CharacterArt).
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const failed = photo !== undefined && failedSrc === photo.src;
 
   if (!photo || failed)
     return (
@@ -44,7 +45,7 @@ const ScUnitArt = ({ unit, alt = "", placeholderSize }: Props) => {
       alt={alt}
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(photo.src)}
     />
   );
 };

@@ -198,16 +198,21 @@ const CharacterScreen = () => {
   const characters = useCharacters();
   // Which side of the stat card to show; only characters with an `injured` block can switch.
   const [side, setSide] = useState<Side>("healthy");
-
-  // Each character opens on the healthy side.
-  useEffect(() => {
+  // Each character opens on the healthy side: when the page moves to another character, reset it
+  // during render (React's pattern for adjusting state when a prop changes), not in an effect,
+  // which would first draw the new character on the old side.
+  const [sideFor, setSideFor] = useState(id);
+  if (sideFor !== id) {
+    setSideFor(id);
     setSide("healthy");
-  }, [id]);
+  }
 
-  // Arriving from a grunt's or alternate form's old link (#card-…), scroll to its card.
+  // Arriving from a grunt's or alternate form's old link (#card-…), scroll to its card. It runs
+  // again for a new character even when the link's #card-… is the same, hence `id`.
   useEffect(() => {
     if (location.hash.startsWith("#card-"))
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `id` is on purpose (above)
   }, [id, location.hash]);
 
   // Prev / next follow release order, like flipping through the binder.
@@ -269,7 +274,7 @@ const CharacterScreen = () => {
   // On its own page a character with an alternate form is titled as its stat card names it,
   // "Wasp (Normal)", to pair with the "Wasp (Tiny)" card below. The roster shows just "Wasp".
   const title =
-    forms.length > 0 && !/\)$/.test(character.name)
+    forms.length > 0 && !character.name.endsWith(")")
       ? `${character.name} (Normal)`
       : character.name;
   const reserves = reservesOf(character, characters);
@@ -521,15 +526,15 @@ const CharacterScreen = () => {
                   {c.eligible && c.eligible.length > 0 && (
                     <p className="extra-card__eligible">
                       <span className="extra-card__label">Can be assigned to</span>
-                      {c.eligible.map((id, i) => {
-                        const who = characters.find((o) => o.index === id);
+                      {c.eligible.map((otherId, i) => {
+                        const who = characters.find((o) => o.index === otherId);
                         return (
-                          <span key={id}>
+                          <span key={otherId}>
                             {i > 0 && ", "}
                             {who ? (
-                              <Link to={`/mcp/character/${id}`}>{who.name}</Link>
+                              <Link to={`/mcp/character/${otherId}`}>{who.name}</Link>
                             ) : (
-                              id
+                              otherId
                             )}
                           </span>
                         );

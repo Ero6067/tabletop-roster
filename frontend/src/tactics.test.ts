@@ -119,8 +119,8 @@ describe("search", () => {
 
 describe("card page neighbours", () => {
   it("finds the cards either side in name order", () => {
-    const { card, prev, next } = tacticNeighbours(cards, "escort-to-safety");
-    expect(card?.name).toBe("Escort to Safety");
+    const { card: found, prev, next } = tacticNeighbours(cards, "escort-to-safety");
+    expect(found?.name).toBe("Escort to Safety");
     expect(prev?.name).toBe("Brace for Impact");
     expect(next?.name).toBe("Mothership");
   });

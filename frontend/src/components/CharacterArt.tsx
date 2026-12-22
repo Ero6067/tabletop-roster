@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import type { CSSProperties } from "react";
 import { initials, imageSrc } from "../utils";
 import type { Character } from "../../../shared/types";
@@ -21,10 +21,11 @@ interface Props {
 // around it so the frame shows no border. `pan` picks which part of a wide photo
 // fills the square first, for a figure near its side; x / y are then % of that square.
 const CharacterArt = ({ character, alt = "", placeholderSize }: Props) => {
-  const [failed, setFailed] = useState(false);
   const src = imageSrc(character);
-
-  useEffect(() => setFailed(false), [src]);
+  // The photo that failed to load, if any. Remembering which one (not just "failed") means a new
+  // character's photo gets its own try, with no effect needed to reset it.
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const failed = !!src && failedSrc === src;
 
   if (!src || failed) {
     return (
@@ -66,7 +67,7 @@ const CharacterArt = ({ character, alt = "", placeholderSize }: Props) => {
       style={style}
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
     />
   );
 };
