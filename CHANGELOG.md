@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.19.3] - 2026-12-22
+
+### Changed
+- **Home page layout**: the game tiles sit in one column on phones and never more than two columns from 768px up, so four games make two even rows instead of three and one. Every banner is now 16:9, the shape of StarCraft's key art, so the tiles in a row always line up however wide they get. Crisis Protocol's banner fills its taller frame with two rows of five recently painted minis instead of one.
+
 ## [4.19.2] - 2026-12-22
 
 ### Security

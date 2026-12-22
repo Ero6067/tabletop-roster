@@ -2384,10 +2384,17 @@ a.builder__row-name:hover {
 /* ---------- home page: one showcase tile per game ----------
    Each tile is a little cover for its game: a banner of painted minis over that game's
    own background (halftone dots, or scanlines), then its name and collection counts. */
+/* One column on phones, then never more than two, so four games make two even rows instead of
+   three and one. 768px is where the page widens to fit two tiles side by side. */
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .game-tile {
@@ -2406,12 +2413,15 @@ a.builder__row-name:hover {
   box-shadow: 0 10px 28px var(--tile-glow);
 }
 
+/* Every banner is 16:9, the shape of StarCraft's key art, so the tiles in a row always line up. */
 .game-tile__art {
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: end;
-  min-height: 150px;
+  align-content: end;
+  row-gap: 0.4rem;
+  aspect-ratio: 16 / 9;
   padding: 1rem 0.75rem 0;
   overflow: hidden;
   background: var(--tile-bg);
@@ -2473,8 +2483,6 @@ a.builder__row-name:hover {
 /* StarCraft's banner: Archon's key art of its three heroes. The banner takes the art's 16:9 shape,
    so the whole picture shows, copyright notices included, at any width. */
 .game-tile--starcraft .game-tile__art {
-  aspect-ratio: 16 / 9;
-  min-height: 0;
   padding: 0;
 }
 .game-tile__key-art {

@@ -8,8 +8,8 @@ import CharacterArt from "../components/CharacterArt";
 import { GAMES } from "../games";
 import type { Character } from "../../../shared/types";
 
-/** How many minis a game's tile shows in its banner. */
-const SHOWCASE = 5;
+/** How many minis a game's tile shows in its banner: two rows of five. */
+const SHOWCASE = 10;
 
 /** StarCraft's banner: Archon's key art of Jim Raynor, Artanis and Kerrigan, the cover image on
  * the game's home page (https://starcraft-tmg.com), linked rather than copied. It's 16:9 like the
