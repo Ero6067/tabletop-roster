@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.15.0] - 2026-12-21
+
+### Added
+- **Tooltips for Crisis Protocol keyword superpowers:** Flight, Wall Crawler, Stealth, Immunity, Healing Factor, Peerless, Gem Bearer, Grunts and Reserve. Stat Cards name these Passive powers without their rules, so hovering or tapping one now shows them, with the rulebook page (Appendix E, p. 21).
+  - They work in a superpower's name, where a list like "Flight, Immunity [Bleed, Poison]" gets a tooltip for each keyword, and in card text, like "ignores the Stealth superpower".
+  - Superpower names only mark these nine keywords, so a power named "Shield Throw" isn't taken for a Throw.
+  - Two characters' data spell them "Wallcrawler" and "Immune", which match too.
+- A data check makes sure every Passive superpower with no text is made of keyword superpowers that have a tooltip.
+
+### Changed
+- A rules term followed by "superpower" now gets its tooltip ("the Stealth superpower"). Only a term followed by "attack" is skipped, as the end of an attack's name.
+
 ## [4.14.0] - 2026-12-21
 
 ### Added

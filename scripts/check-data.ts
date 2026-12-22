@@ -26,7 +26,7 @@ import scCollection from "../backend/data/starcraft/collection.ts";
 import scPhotos from "../backend/data/starcraft/photos.ts";
 import { scOnRoster } from "../shared/starcraft.ts";
 import { scKeywords, splitKeywords } from "../shared/scKeywords.ts";
-import { splitMcpKeywords } from "../shared/mcpKeywords.ts";
+import { splitMcpKeywords, splitMcpPowerName } from "../shared/mcpKeywords.ts";
 import { DIE_FACES } from "../shared/mcpDice.ts";
 
 const problems: string[] = [];
@@ -491,6 +491,19 @@ for (const c of crisisCards)
   for (const t of texts)
     for (const m of t.matchAll(/((?:[A-Z][a-z]+(?:, | and | or |, and |, or ))*[A-Z][a-z]+) special conditions?/g))
       for (const w of m[1].split(/, and |, or |, | and | or /)) named.add(w);
+  // A Passive superpower with no text is a list of keyword superpowers, like "Flight, Immunity
+  // [Poison]", whose rules are in the rulebook. Each must be in shared/mcpKeywords.ts to get a tooltip.
+  for (const c of characters)
+    for (const s of [c, c.injured ?? {}])
+      for (const p of s.superpowers ?? [])
+        if (p.type === "Passive" && !p.text) {
+          const rest = splitMcpPowerName(p.name)
+            .filter((x) => typeof x === "string")
+            .join("")
+            .replace(/\[[^\]]*\]/g, "")
+            .replace(/[,\s]/g, "");
+          if (rest) fail(c.name, `the Passive superpower "${p.name}" has no text and isn't all keyword superpowers`);
+        }
   // Dice faces show as icons only when spelled as one of DIE_FACES, so "[Wild]" or "[Critical]"
   // would quietly stay as text.
   const diceLike = /\[(Wild|Wilds|Wildcards|Critical|Criticals|Crits|Hits|Blocks|Failures|Fail|Blank|Blanks)\]/;

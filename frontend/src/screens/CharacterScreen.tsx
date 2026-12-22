@@ -55,7 +55,9 @@ const PowerBlock = ({ power: p }: { power: Superpower }) => (
           </span>
           {p.type}
         </span>
-        <span className="power__name">{p.name}</span>
+        <span className="power__name">
+          <KeywordText text={p.name} game="crisisPowerName" />
+        </span>
       </div>
       {p.cost !== undefined && (
         <dl className="power__cost">

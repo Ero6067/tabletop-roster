@@ -20,7 +20,8 @@ const condition = (term: string, text: string): Keyword => ({
   source: book("20"),
 });
 
-export const mcpKeywords: Record<string, Keyword> = {
+// The special conditions, Dazed and KO'd, and movement.
+const rulesTerms: Record<string, Keyword> = {
   Bleed: condition(
     "Bleed",
     "The character suffers 1 damage at the end of each of its Activations.",
@@ -100,6 +101,54 @@ export const mcpKeywords: Record<string, Keyword> = {
   },
 };
 
+// Keyword superpowers: common Passive powers that a Stat Card names without their rules, which are
+// in the rulebook's Appendix E (p. 21). AMG's FAQ of 12 November 2026 only records when Peerless,
+// Reserve and Stealth were added.
+const keywordPower = (term: string, text: string, page = "21"): Keyword => ({
+  term,
+  text: `A keyword superpower. ${text}`,
+  source: book(page),
+});
+
+export const mcpKeywordPowers: Record<string, Keyword> = {
+  Flight: keywordPower(
+    "Flight",
+    "When it Advances, it counts as Size 5 for placing the Movement Tool, so it can move over most terrain.",
+  ),
+  "Wall Crawler": keywordPower(
+    "Wall Crawler",
+    "When it Advances, it counts as Size 5 for placing the Movement Tool, so it can move over most terrain.",
+    "13, 21",
+  ),
+  Stealth: keywordPower("Stealth", "Attacks can only target it from within Range 3."),
+  Immunity: keywordPower(
+    "Immunity [Special condition]",
+    "It can't suffer the special conditions listed. Gaining Immunity to one it already has removes it.",
+    "17, 21",
+  ),
+  "Healing Factor": keywordPower(
+    "Healing Factor [X]",
+    "At the end of each of its Activations, it may remove X damage from itself.",
+  ),
+  Peerless: keywordPower("Peerless", "It can't be in the same Squad as another Peerless character."),
+  "Gem Bearer": keywordPower(
+    "Gem Bearer [Infinity Gem]",
+    "Lists the Infinity Gems it may carry. It can hold only one at a time.",
+    "20, 21",
+  ),
+  Grunts: keywordPower(
+    "Grunts [X]",
+    "It can't be put in a Roster or Squad. One is deployed alongside its Parent character.",
+  ),
+  Reserve: keywordPower(
+    "Reserve",
+    "It can't be put in a Roster, isn't deployed at the start of the game, and only comes into play through an effect that names it.",
+  ),
+};
+
+/** Every Crisis Protocol term with a tooltip. */
+export const mcpKeywords: Record<string, Keyword> = { ...rulesTerms, ...mcpKeywordPowers };
+
 const variants: Record<string, string> = {
   Advanced: "Advance",
   Advances: "Advance",
@@ -119,7 +168,8 @@ const variants: Record<string, string> = {
 
 // The same words as other things: placing tokens on a Crisis Card ("Place 4 Unexhausted tokens",
 // "Place a token"), attacks named after a condition ("Shock Batons", "Hex Shot"), and the last word
-// of an attack or superpower's name ("its Shield Throw attack").
+// of an attack's name ("its Shield Throw attack"). A word before "superpower" still matches, as in
+// "the Stealth superpower".
 const notBefore: Record<string, string> = {
   Place: " (?:\\d|an? (?:token|unused))",
   Shock: " (?:Batons|and Awe)",
@@ -131,5 +181,15 @@ export const splitMcpKeywords = keywordSplitter({
   entries: mcpKeywords,
   variants,
   notBefore,
-  notBeforeAny: " (?:attack|superpower)\\b",
+  notBeforeAny: " attack\\b",
+});
+
+/**
+ * Splits a superpower's name, like "Flight, Immunity [Bleed, Poison]", into its keyword
+ * superpowers. Only those match, so a power named "Shield Throw" isn't taken for a Throw.
+ */
+export const splitMcpPowerName = keywordSplitter({
+  entries: mcpKeywordPowers,
+  // Two cards' data spell these as they aren't in the rulebook.
+  variants: { Wallcrawler: "Wall Crawler", Immune: "Immunity" },
 });

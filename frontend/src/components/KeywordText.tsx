@@ -15,10 +15,16 @@ import { createPortal } from "react-dom";
 import DieIcon from "./DieIcon";
 import type { Keyword as KeywordInfo } from "../../../shared/keywords";
 import { splitDice } from "../../../shared/mcpDice";
-import { splitMcpKeywords } from "../../../shared/mcpKeywords";
+import { splitMcpKeywords, splitMcpPowerName } from "../../../shared/mcpKeywords";
 import { splitKeywords } from "../../../shared/scKeywords";
 
-const splitters = { starcraft: splitKeywords, crisis: splitMcpKeywords };
+// "crisisPowerName" is for superpower names, where only the keyword superpowers (Flight, Stealth
+// and so on) are marked.
+const splitters = {
+  starcraft: splitKeywords,
+  crisis: splitMcpKeywords,
+  crisisPowerName: splitMcpPowerName,
+};
 
 const GAP = 8; // px between the keyword and its tooltip, and the least gap to the window's edge
 
