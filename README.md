@@ -14,7 +14,7 @@ Links from before the move, like `/character/storm`, still work and open the sam
 
 ### StarCraft: The Miniatures Game
 
-It lists every Terran, Zerg and Protoss unit (34 so far) with its stats, squad sizes, minerals and supply, weapons and abilities, and tracks how many of each box I own and have painted, and which I have on preorder. From what's in each box, it works out how many models of each unit I have and how many squads they make, including how many I built as each variant card. Variant cards that use another unit's models, like Raptor (Zergling), and tokens a unit summons, like the Raven's Auto-Turret, are shown on that unit's page, with a photo of the miniatures from Archon's shop. It also has every Faction Card, Tactical Card, Mission and Deployment, with each Deployment's map redrawn from the card. Hovering a rules keyword, like PRECISION or HIDDEN, with a mouse shows what it does.
+It lists every Terran, Zerg and Protoss unit (34 so far) with its stats, squad sizes, minerals and supply, weapons and abilities, and tracks how many of each box I own and have painted, and which I have on preorder. From what's in each box, it works out how many models of each unit I have and how many squads they make, including how many I built as each variant card. Variant cards that use another unit's models, like Raptor (Zergling), and tokens a unit summons, like the Raven's Auto-Turret, are shown on that unit's page, with a photo of the miniatures from Archon's shop. It also has every Faction Card, Tactical Card, Mission and Deployment, with each Deployment's map redrawn from the card. Hovering a rules keyword, like PRECISION or HIDDEN, with a mouse, or tapping it on a touch screen, shows what it does.
 
 ### Marvel: Crisis Protocol
 

@@ -1,7 +1,16 @@
-// StarCraft rules text with its keywords marked. Hovering a keyword with a mouse shows what it
-// does, in a tooltip drawn above the page so a card's edges never clip it. Touch screens see plain
-// text: there's no hover there, and a tap would be easy to trigger by accident while scrolling.
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+// StarCraft rules text with its keywords marked. Hovering a keyword with a mouse, or tapping it on a
+// touch screen, shows what it does, in a tooltip drawn above the page so a card's edges never clip
+// it. A tap opens it, and tapping anywhere (the keyword again included) or scrolling closes it.
+// A scrolling swipe isn't a tap, so the browser never sends a click for it.
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 import { createPortal } from "react-dom";
 import { splitKeywords, type ScKeyword } from "../../../shared/scKeywords";
 
@@ -52,13 +61,51 @@ const Tooltip = ({
 
 const Keyword = ({ word, keyword }: { word: string; keyword: ScKeyword }) => {
   const [anchor, setAnchor] = useState<DOMRect | null>(null);
-  const hide = () => setAnchor(null);
-  const show = (e: PointerEvent<HTMLSpanElement>) => {
-    if (e.pointerType === "mouse") setAnchor(e.currentTarget.getBoundingClientRect());
+  const span = useRef<HTMLSpanElement>(null);
+  // What last pressed the keyword: a click event doesn't say whether it came from a mouse or a finger.
+  const pressedWith = useRef("mouse");
+  const hide = useCallback(() => setAnchor(null), []);
+  const showAt = (el: HTMLElement) => setAnchor(el.getBoundingClientRect());
+
+  // A mouse opens it on hover and closes it on leaving.
+  const enter = (e: PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType === "mouse") showAt(e.currentTarget);
   };
+  const leave = (e: PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType === "mouse") hide();
+  };
+  // A finger or pen opens it with a tap, and a second tap closes it.
+  const tap = (e: MouseEvent<HTMLSpanElement>) => {
+    if (pressedWith.current === "mouse") return;
+    if (anchor) hide();
+    else showAt(e.currentTarget);
+  };
+
+  // While it's open after a tap, a tap anywhere else closes it (and the Escape key, for keyboards).
+  useEffect(() => {
+    if (!anchor) return;
+    const outside = (e: globalThis.PointerEvent) => {
+      if (!span.current?.contains(e.target as Node)) hide();
+    };
+    const escape = (e: KeyboardEvent) => e.key === "Escape" && hide();
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [anchor, hide]);
+
   return (
     <>
-      <span className="kw" onPointerEnter={show} onPointerLeave={hide}>
+      <span
+        ref={span}
+        className="kw"
+        onPointerEnter={enter}
+        onPointerLeave={leave}
+        onPointerDown={(e) => (pressedWith.current = e.pointerType)}
+        onClick={tap}
+      >
         {word}
       </span>
       {anchor && <Tooltip keyword={keyword} anchor={anchor} onClose={hide} />}

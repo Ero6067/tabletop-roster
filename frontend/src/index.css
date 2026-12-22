@@ -3423,15 +3423,16 @@ a.builder__row-name:hover {
   color: var(--muted);
 }
 
-/* StarCraft keywords in rules text: dotted underline and a tooltip on mouse hover. Only on
-   screens with a mouse, so touch screens show plain text. */
-@media (hover: hover) and (pointer: fine) {
-  .kw {
-    text-decoration: underline dotted color-mix(in srgb, var(--text-soft) 60%, transparent);
-    text-underline-offset: 0.2em;
-    cursor: help;
-  }
+/* StarCraft keywords in rules text: a dotted underline, and a tooltip on mouse hover or a tap. */
+.kw {
+  text-decoration: underline dotted color-mix(in srgb, var(--text-soft) 60%, transparent);
+  text-underline-offset: 0.2em;
+  cursor: help;
+  -webkit-tap-highlight-color: transparent; /* no grey flash on tap: the tooltip is the feedback */
+}
 
+/* Only where there's a real hover: on a phone, :hover sticks after a tap. */
+@media (hover: hover) and (pointer: fine) {
   .kw:hover {
     color: var(--text-strong);
     text-decoration-color: var(--link-hover);

@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.12.0] - 2026-12-21
+
+### Added
+- **Keyword tooltips on touch screens.** Tapping a StarCraft keyword opens its tooltip, and tapping it again, tapping anywhere else, or scrolling closes it. Keywords are underlined on touch screens too, so it's clear they can be tapped. A scrolling swipe never opens one, since the browser doesn't treat a swipe as a tap. A mouse still opens them by hovering, and Escape closes an open one.
+
 ## [4.11.0] - 2026-12-21
 
 ### Added
