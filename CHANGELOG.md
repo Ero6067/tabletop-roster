@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.17.0] - 2026-12-21
+
+### Added
+- **Slot filter in the Army Builder's Tactical Cards picker**: a row of buttons (All, Hero, Core, Elite, Support, Air, No slot) shows only the cards that add that Army Slot, each with how many cards it finds. Only the slots your faction's cards (and your search) offer get a button. "No slot" finds the Creep and Virus Cards and the cards bought only for their effects. If a search leaves the chosen slot empty, the list falls back to All.
+
+### Changed
+- **Army list sections and order**: the army list and the picker both follow the rulebook's Army Building order (Tactical Cards, which add Army Slots, then the units that fill them). The picker's Tactical Cards tab now comes first and is the one it opens on. A gap and a divider line separate the two sections. Each has a header strip edged in what it's paid with (mineral blue for Units, gas green for Tactical Cards), a counter of how many it holds, and its Minerals or Gas total.
+
 ## [4.16.1] - 2026-12-21
 
 ### Changed

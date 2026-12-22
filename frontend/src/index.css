@@ -2725,6 +2725,26 @@ a.builder__row-name:hover {
   border-bottom-color: var(--faction);
 }
 
+/* The army builder's Tactical Card slot filter: the same toggle buttons, in a grid so that when
+   there are too many for one row (up to seven) they wrap into equal columns. */
+.sc-slot-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+  gap: 0.25rem;
+}
+.sc-slot-pick .sc-faction-pick__btn {
+  min-height: 38px;
+  font-size: 0.85rem;
+}
+.sc-slot-pick .sc-faction-pick__btn + .sc-faction-pick__btn {
+  border-left: 1px solid var(--line);
+}
+.sc-slot-pick small {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
 /* List view */
 .sc-faction-tag {
   font-family: var(--font-display);
@@ -3617,6 +3637,58 @@ a.builder__row-name:hover {
 }
 .sc-meter.is-over .sc-meter__value strong {
   color: var(--danger);
+}
+
+/* The army list's parts (Units, then Tactical Cards), each set off by space, a divider and a
+   header strip edged in the resource it's paid for with. */
+.sc-army__section {
+  --tone: var(--accent-2);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.sc-army__section--minerals {
+  --tone: var(--minerals);
+}
+.sc-army__section--gas {
+  --tone: var(--gas);
+}
+
+.sc-army__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  background: color-mix(in srgb, var(--tone) 10%, var(--panel-2));
+  border-left: 4px solid var(--tone);
+}
+.sc-army__section-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sc-army__section-head small {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* How many units or cards are in the section, as a small counter beside the title. */
+.sc-army__section-items {
+  min-width: 1.6rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text);
+  border: 1px solid var(--tone);
 }
 
 .sc-army__unit {

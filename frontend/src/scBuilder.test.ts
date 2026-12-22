@@ -4,6 +4,8 @@ import starcraft from "../../backend/data/starcraft/index";
 import {
   armyIssues,
   cardAllowed,
+  cardMatchesSlot,
+  cardSlotFilters,
   emptyArmy,
   gasLimit,
   parseArmy,
@@ -93,6 +95,26 @@ describe("army building", () => {
       starcraft,
     );
     expect(issues.some((i) => i.includes("can't be in the same army"))).toBe(true);
+  });
+
+  it("filters Tactical Cards by the Army Slot they add", () => {
+    // Barracks adds a Core slot; a Creep Card adds none.
+    expect(cardMatchesSlot(card("barracks"), "Core")).toBe(true);
+    expect(cardMatchesSlot(card("barracks"), "Air")).toBe(false);
+    expect(cardMatchesSlot(card("barracks"), "none")).toBe(false);
+    expect(cardMatchesSlot(card("reactive-creep"), "none")).toBe(true);
+    expect(cardMatchesSlot(card("reactive-creep"), "all")).toBe(true);
+
+    const swarm = card("kerrigans-swarm");
+    const cards = starcraft.cards.filter((c) => cardAllowed(c, swarm));
+    const filters = cardSlotFilters(cards);
+    expect(filters[0]).toEqual({ filter: "all", count: cards.length });
+    // every offered filter finds something, and "No slot" holds the Creep Cards Kerrigan's Swarm can take
+    expect(filters.every((f) => f.count > 0)).toBe(true);
+    const noSlot = cards.filter((c) => cardMatchesSlot(c, "none")).map((c) => c.index);
+    expect(noSlot).toEqual(expect.arrayContaining(["accelerating-creep", "malignant-creep"]));
+    // a slot no card adds isn't offered
+    expect(cardSlotFilters([card("barracks")]).map((f) => f.filter)).toEqual(["all", "Core"]);
   });
 
   it("reads a saved army, and starts fresh from a broken one", () => {

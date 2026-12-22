@@ -117,6 +117,22 @@ export const cardAllowed = (c: ScCard, faction: ScCard): boolean => {
   return !isPick || !!requiredPick(faction)?.ids.includes(c.index);
 };
 
+/** The Tactical Cards picker's slot filter: every card, the cards that add a given Army Slot, or
+ * the cards that add none (Creep and Virus Cards, and cards bought only for their effects). */
+export type CardSlotFilter = "all" | (typeof ARMY_SLOTS)[number] | "none";
+
+const addsSlots = (c: ScCard) => ARMY_SLOTS.some((s) => (c.slots[s] ?? 0) > 0);
+
+export const cardMatchesSlot = (c: ScCard, filter: CardSlotFilter): boolean =>
+  filter === "all" ? true : filter === "none" ? !addsSlots(c) : (c.slots[filter] ?? 0) > 0;
+
+/** The filters worth offering for these cards, in slot order, each with how many cards it shows.
+ * A slot no card adds is left out, so every button finds something. */
+export const cardSlotFilters = (cards: ScCard[]): { filter: CardSlotFilter; count: number }[] =>
+  (["all", ...ARMY_SLOTS, "none"] as CardSlotFilter[])
+    .map((filter) => ({ filter, count: cards.filter((c) => cardMatchesSlot(c, filter)).length }))
+    .filter(({ filter, count }) => filter === "all" || count > 0);
+
 /** Which "pick exactly one" card the Faction Card asks for, if any. */
 export const requiredPick = (faction: ScCard): { label: string; ids: string[] } | null => {
   const text = faction.effects.map((e) => e.name).join(" ");

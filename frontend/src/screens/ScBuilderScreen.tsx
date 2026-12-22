@@ -11,6 +11,9 @@ import {
   SC_SCALES,
   armyIssues,
   cardAllowed,
+  cardMatchesSlot,
+  cardSlotFilters,
+  type CardSlotFilter,
   emptyArmy,
   gasLimit,
   parseArmy,
@@ -26,7 +29,7 @@ import {
 
 const STORAGE_KEY = "sc-army-builder";
 
-type PickerTab = "units" | "cards";
+type PickerTab = "cards" | "units";
 
 /** The army, saved in this browser so it survives a reload. */
 const useSavedArmy = () => {
@@ -47,9 +50,10 @@ const newKey = () => Math.random().toString(36).slice(2, 10);
 const ScBuilderScreen = () => {
   const data = useLoaderData<typeof starcraftLoader>();
   const [army, setArmy] = useSavedArmy();
-  const [tab, setTab] = useState<PickerTab>("units");
+  const [tab, setTab] = useState<PickerTab>("cards");
   const [q, setQ] = useState("");
   const [ownedOnly, setOwnedOnly] = useState(false);
+  const [slotFilter, setSlotFilter] = useState<CardSlotFilter>("all");
 
   const update = (patch: Partial<Army>) => setArmy((a) => ({ ...a, ...patch }));
   const r = resolveArmy(army, data);
@@ -69,12 +73,16 @@ const ScBuilderScreen = () => {
         .filter((u) => matches(u.name, u.slot, ...u.tags))
         .sort((a, b) => ARMY_SLOTS.indexOf(a.slot as never) - ARMY_SLOTS.indexOf(b.slot as never) || a.name.localeCompare(b.name))
     : [];
-  const pickCards = faction
+  const searchedCards = faction
     ? data.cards
         .filter((c) => cardAllowed(c, faction))
         .filter((c) => matches(c.name, ...c.effects.map((e) => e.name)))
         .sort((a, b) => a.name.localeCompare(b.name))
     : [];
+  const slotFilters = cardSlotFilters(searchedCards);
+  // A slot the faction's cards (or the search) no longer offer falls back to showing every card.
+  const activeSlot = slotFilters.some((f) => f.filter === slotFilter) ? slotFilter : "all";
+  const pickCards = searchedCards.filter((c) => cardMatchesSlot(c, activeSlot));
 
   /** Choosing another Faction Card drops what it can't take, after asking. */
   const chooseFaction = (id: string) => {
@@ -248,7 +256,7 @@ const ScBuilderScreen = () => {
             </section>
           )}
 
-          <Section title="Tactical Cards" count={`${r.gas}/${gas} Gas`} empty={!r.cards.length}>
+          <Section title="Tactical Cards" tone="gas" items={r.cards.length} count={`${r.gas} / ${gas} Gas`}>
             {r.cards.map((c, i) => (
               <li key={`${c.index}-${i}`} className="sc-army__unit">
                 <div className="builder__row">
@@ -266,7 +274,12 @@ const ScBuilderScreen = () => {
             ))}
           </Section>
 
-          <Section title="Units" count={`${r.minerals}/${army.minerals} Minerals`} empty={!r.units.length}>
+          <Section
+            title="Units"
+            tone="minerals"
+            items={r.units.length}
+            count={`${r.minerals} / ${army.minerals} Minerals`}
+          >
             {r.units.map((a) => (
               <ArmyUnitRow
                 key={a.key}
@@ -286,7 +299,7 @@ const ScBuilderScreen = () => {
           ) : (
             <>
               <div className="builder__tabs" role="tablist">
-                {(["units", "cards"] as const).map((k) => (
+                {(["cards", "units"] as const).map((k) => (
                   <button
                     key={k}
                     type="button"
@@ -309,6 +322,27 @@ const ScBuilderScreen = () => {
                   onChange={(e) => setQ(e.target.value)}
                 />
               </div>
+              {tab === "cards" && (
+                <div className="field">
+                  <span className="field__label" id="slot-filter-label">
+                    Adds a slot
+                  </span>
+                  <div className="sc-slot-pick" role="group" aria-labelledby="slot-filter-label">
+                    {slotFilters.map(({ filter, count }) => (
+                      <button
+                        key={filter}
+                        type="button"
+                        className="sc-faction-pick__btn"
+                        aria-pressed={activeSlot === filter}
+                        onClick={() => setSlotFilter(filter)}
+                      >
+                        {filter === "all" ? "All" : filter === "none" ? "No slot" : filter}{" "}
+                        <small>{count}</small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <ul className="builder__pick-list">
                 {tab === "units" &&
                   pickUnits.map((u) => {
@@ -386,23 +420,30 @@ const Meter = ({ label, have, limit }: { label: string; have: number; limit: num
   </div>
 );
 
+/** One part of the army list (Units, Tactical Cards): a header strip edged in the resource it's
+ * paid for with, then its rows. */
 const Section = ({
   title,
+  tone,
+  items,
   count,
-  empty,
   children,
 }: {
   title: string;
+  tone: "minerals" | "gas";
+  items: number;
   count: string;
-  empty: boolean;
   children: React.ReactNode;
 }) => (
-  <div className="builder__section">
-    <h2>
-      {title} <small>{count}</small>
-    </h2>
-    {empty ? <p className="builder__hint">None yet.</p> : <ul className="builder__rows">{children}</ul>}
-  </div>
+  <section className={`sc-army__section sc-army__section--${tone}`} aria-label={title}>
+    <header className="sc-army__section-head">
+      <h2>
+        {title} <span className="sc-army__section-items">{items}</span>
+      </h2>
+      <small>{count}</small>
+    </header>
+    {items ? <ul className="builder__rows">{children}</ul> : <p className="builder__hint">None yet.</p>}
+  </section>
 );
 
 /** A unit in the army: its squad size, cost and upgrades. */
