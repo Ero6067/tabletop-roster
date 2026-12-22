@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.11.0] - 2026-12-21
+
+### Added
+- **Keyword tooltips on StarCraft rules text.** Hovering a keyword like PRECISION, HIDDEN or SIEGE MODE with a mouse shows a short summary of what it does and the rulebook page with the full rule. They work in unit abilities and weapon keywords, Faction and Tactical Card effects, and Mission text: 36 keywords in all, plus other spellings like SUMMONED and DEBUFFS.
+  - The summaries are written in our own words from Part 11, "Keyword Glossary and Definitions", of Archon's official rulebook (`StarCraft-TMG_EN.pdf`, 9 June 2026 version, from Archon's Downloads page), in `shared/scKeywords.ts`. INFESTATION isn't in that rulebook, so its summary comes from Stukov's Unit Card.
+  - Keywords only match in capitals, as the cards print them, so ordinary words like "Place" or "hits" aren't marked.
+  - Touch screens show plain text with no underline: they can't hover, and a tap would be easy to set off by accident while scrolling.
+  - The tooltip is drawn on top of the page, kept inside the window, and goes below the word when there's no room above. Scrolling closes it.
+- A data check makes sure every weapon keyword has a summary, and tests cover how keywords are found in text.
+
 ## [4.10.1] - 2026-12-21
 
 ### Added

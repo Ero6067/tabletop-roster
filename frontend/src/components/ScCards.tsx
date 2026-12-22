@@ -1,6 +1,7 @@
 // StarCraft Tactical and Faction Cards: a grid of card-shaped tiles or a compact table, and the
 // pieces the card page shares with them. Each card links to its own page.
 import { Link } from "react-router";
+import KeywordText from "./KeywordText";
 import { parseEffect, slotsText, type ScEffect } from "../scCards";
 import type { ScCard } from "../../../shared/starcraft";
 
@@ -34,7 +35,9 @@ export const EffectBlock = ({ effect }: { effect: ScEffect }) => (
         <span className="power__name">{effect.name}</span>
       </div>
     </div>
-    <p>{effect.text}</p>
+    <p>
+      <KeywordText text={effect.text} />
+    </p>
   </div>
 );
 

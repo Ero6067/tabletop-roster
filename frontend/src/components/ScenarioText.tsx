@@ -1,5 +1,6 @@
 // A Mission Card's paragraphs: capitalised headings like "START OF THE ROUND 5:" in bold, and
 // lines starting "• " as a list.
+import KeywordText from "./KeywordText";
 import { textBlocks } from "../scCards";
 
 const ScenarioText = ({ paragraphs }: { paragraphs: string[] }) => (
@@ -8,12 +9,14 @@ const ScenarioText = ({ paragraphs }: { paragraphs: string[] }) => (
       b.kind === "ul" ? (
         <ul key={i}>
           {b.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <KeywordText text={item} />
+            </li>
           ))}
         </ul>
       ) : (
         <p key={i}>
-          {b.lead && <strong>{b.lead}</strong>} {b.text}
+          {b.lead && <strong>{b.lead}</strong>} <KeywordText text={b.text} />
         </p>
       ),
     )}

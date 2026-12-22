@@ -25,6 +25,7 @@ import starcraft from "../backend/data/starcraft/index.ts";
 import scCollection from "../backend/data/starcraft/collection.ts";
 import scPhotos from "../backend/data/starcraft/photos.ts";
 import { scOnRoster } from "../shared/starcraft.ts";
+import { scKeywords, splitKeywords } from "../shared/scKeywords.ts";
 
 const problems: string[] = [];
 const fail = (who: string, msg: string): void => {
@@ -425,6 +426,20 @@ for (const c of crisisCards)
       else if (!b.contents.some((c) => units.find((x) => x.index === c.unit)?.faction === f))
         fail(w, `has a ${f} note, but no ${f} units`);
     }
+  }
+  // Every weapon keyword has a tooltip: it starts with a keyword from the glossary in scKeywords.ts.
+  for (const u of units)
+    for (const wp of u.weapons)
+      for (const k of wp.keywords) {
+        const first = splitKeywords(k)[0];
+        // The source data writes "-" for a weapon with no keywords.
+        if (k !== "-" && typeof first === "string")
+          fail(`StarCraft ${u.name}`, `${wp.name}'s keyword "${k}" isn't in shared/scKeywords.ts`);
+      }
+  // Each glossary entry says what it does and where the full rule is.
+  for (const [key, k] of Object.entries(scKeywords)) {
+    if (!k.term.startsWith(key)) fail(`StarCraft keyword ${key}`, `its term "${k.term}" should start with "${key}"`);
+    if (!k.text.trim() || !k.source.trim()) fail(`StarCraft keyword ${key}`, "needs a summary and a source");
   }
   // collection.ts lists every box once, with sensible counts.
   for (const b of starcraft.boxes)

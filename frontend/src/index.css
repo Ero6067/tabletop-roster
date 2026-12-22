@@ -3422,3 +3422,45 @@ a.builder__row-name:hover {
   font-size: 0.85em;
   color: var(--muted);
 }
+
+/* StarCraft keywords in rules text: dotted underline and a tooltip on mouse hover. Only on
+   screens with a mouse, so touch screens show plain text. */
+@media (hover: hover) and (pointer: fine) {
+  .kw {
+    text-decoration: underline dotted color-mix(in srgb, var(--text-soft) 60%, transparent);
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+
+  .kw:hover {
+    color: var(--text-strong);
+    text-decoration-color: var(--link-hover);
+  }
+}
+
+.kw-tip {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(20rem, calc(100vw - 16px));
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  pointer-events: none; /* the mouse passes through, so it never blocks the text under it */
+}
+
+.kw-tip__term {
+  color: var(--text-strong);
+  letter-spacing: 0.03em;
+}
+
+.kw-tip__source {
+  color: var(--muted);
+  font-size: 0.75rem;
+}

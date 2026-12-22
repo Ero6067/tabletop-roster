@@ -1,3 +1,4 @@
+import KeywordText from "../components/KeywordText";
 import ScUnitArt from "../components/ScUnitArt";
 import { useEffect } from "react";
 import {
@@ -78,7 +79,9 @@ const WeaponBlock = ({ weapon: w }: { weapon: ScWeapon }) => {
           </li>
         )}
         {w.keywords.map((k) => (
-          <li key={k}>{k}</li>
+          <li key={k}>
+            <KeywordText text={k} />
+          </li>
         ))}
         {w.replaces && <li>Replaces {w.replaces}</li>}
         {w.upgrade && <li className="sc-upgrade">{upgradeText(w.upgrade)}</li>}
@@ -109,7 +112,9 @@ const AbilityBlock = ({ ability: a }: { ability: ScAbility }) => (
         </dl>
       )}
     </div>
-    <p>{a.text}</p>
+    <p>
+      <KeywordText text={a.text} />
+    </p>
     {a.upgrade && <p className="sc-upgrade">{upgradeText(a.upgrade)}</p>}
   </div>
 );
