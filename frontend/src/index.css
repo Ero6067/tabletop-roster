@@ -1050,6 +1050,25 @@ h3,
   background: var(--energy);
 }
 
+/* A Crisis Card's facts and setup side by side, as tall as each other, from tablet width up. */
+.crisis-detail__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.crisis-detail__pair > .section {
+  margin-bottom: 0;
+}
+@media (min-width: 576px) {
+  .crisis-detail__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .crisis-detail__pair .tactic-facts > div {
+    grid-template-columns: 5.5rem 1fr;
+  }
+}
+
 .crisis-detail__text p + p {
   margin-top: 0.6rem;
 }
@@ -3390,8 +3409,10 @@ a.builder__row-name:hover {
 
 /* ---------- Crisis Card maps ---------- */
 /* Shares the StarCraft map's table, edge, centre-line and size styles (.dmap). */
+/* The map is capped at 34rem so it stays readable, and centred in the wider panel. */
 .crisis-map {
   max-width: 34rem;
+  margin-inline: auto;
 }
 
 .cmap__band {

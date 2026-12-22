@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.19.4] - 2026-12-22
+
+### Changed
+- **Crisis Card pages**: the Card facts and the Setup text sit side by side, as tall as each other, from 576px up, instead of two short full-width panels with empty space beside them. They stack on phones. A card without details shows its "not on AMG's website yet" note beside the facts instead. The drawn map is centred in its panel instead of sitting at the left.
+
 ## [4.19.3] - 2026-12-22
 
 ### Changed

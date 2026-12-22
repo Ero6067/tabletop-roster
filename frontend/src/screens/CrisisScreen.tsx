@@ -156,56 +156,61 @@ const CrisisScreen = () => {
           </div>
         </section>
 
-        <section className="section panel" aria-labelledby="h-card">
-          <h2 id="h-card">Card</h2>
-          <dl className="tactic-facts">
-            <div>
-              <dt>Type</dt>
-              <dd>
-                {card.type ? (
-                  <CrisisTypeBadge type={card.type} />
-                ) : (
-                  <span className="pending-note">Not entered yet</span>
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>Threat</dt>
-              <dd>
-                {card.threat ?? (
-                  <span className="pending-note">Not entered yet</span>
-                )}
-              </dd>
-            </div>
-            {hasDetails && (
+        {/* The card's facts and its setup are both short, so they share a row. */}
+        <div className="crisis-detail__pair">
+          <section className="section panel" aria-labelledby="h-card">
+            <h2 id="h-card">Card</h2>
+            <dl className="tactic-facts">
               <div>
-                <dt>Map</dt>
-                <dd>{card.map ? `Map ${card.map}` : "Printed on the card"}</dd>
+                <dt>Type</dt>
+                <dd>
+                  {card.type ? (
+                    <CrisisTypeBadge type={card.type} />
+                  ) : (
+                    <span className="pending-note">Not entered yet</span>
+                  )}
+                </dd>
               </div>
-            )}
-            {card.pack && (
               <div>
-                <dt>Pack</dt>
-                <dd>{card.pack}</dd>
+                <dt>Threat</dt>
+                <dd>
+                  {card.threat ?? (
+                    <span className="pending-note">Not entered yet</span>
+                  )}
+                </dd>
               </div>
-            )}
-          </dl>
-        </section>
-
-        {hasDetails ? (
-          <>
+              {hasDetails && (
+                <div>
+                  <dt>Map</dt>
+                  <dd>{card.map ? `Map ${card.map}` : "Printed on the card"}</dd>
+                </div>
+              )}
+              {card.pack && (
+                <div>
+                  <dt>Pack</dt>
+                  <dd>{card.pack}</dd>
+                </div>
+              )}
+            </dl>
+          </section>
+          {hasDetails ? (
             <TextSection id="h-setup" title="Setup" text={card.setup} />
+          ) : (
+            <section className="section panel" aria-labelledby="h-effect">
+              <h2 id="h-effect">Setup and scoring</h2>
+              <p className="pending-note">
+                This card's details aren't on AMG's website yet.
+              </p>
+            </section>
+          )}
+        </div>
+
+        {hasDetails && (
+          <>
             <MapSection card={card} />
             <TextSection id="h-scoring" title="Scoring" text={card.scoring} />
             <TextSection id="h-rules" title="Rules" text={card.rules} />
           </>
-        ) : (
-          <section className="section panel" aria-labelledby="h-effect">
-            <h2 id="h-effect">Setup and scoring</h2>
-            <p className="pending-note">
-              This card's details aren't on AMG's website yet.
-            </p>
-          </section>
         )}
       </div>
 
