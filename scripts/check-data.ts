@@ -27,6 +27,7 @@ import scPhotos from "../backend/data/starcraft/photos.ts";
 import { scOnRoster } from "../shared/starcraft.ts";
 import { scKeywords, splitKeywords } from "../shared/scKeywords.ts";
 import { splitMcpKeywords } from "../shared/mcpKeywords.ts";
+import { DIE_FACES } from "../shared/mcpDice.ts";
 
 const problems: string[] = [];
 const fail = (who: string, msg: string): void => {
@@ -490,6 +491,13 @@ for (const c of crisisCards)
   for (const t of texts)
     for (const m of t.matchAll(/((?:[A-Z][a-z]+(?:, | and | or |, and |, or ))*[A-Z][a-z]+) special conditions?/g))
       for (const w of m[1].split(/, and |, or |, | and | or /)) named.add(w);
+  // Dice faces show as icons only when spelled as one of DIE_FACES, so "[Wild]" or "[Critical]"
+  // would quietly stay as text.
+  const diceLike = /\[(Wild|Wilds|Wildcards|Critical|Criticals|Crits|Hits|Blocks|Failures|Fail|Blank|Blanks)\]/;
+  for (const t of texts) {
+    const m = t.match(diceLike);
+    if (m) fail(`Crisis Protocol text "${t.slice(0, 50)}…"`, `writes ${m[0]}: use one of ${DIE_FACES.join(", ")} in brackets`);
+  }
   for (const w of named)
     if (splitMcpKeywords(w).length !== 1 || typeof splitMcpKeywords(w)[0] === "string") fail(`Crisis Protocol special condition ${w}`, "isn't in shared/mcpKeywords.ts");
 }

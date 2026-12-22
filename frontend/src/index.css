@@ -3465,3 +3465,10 @@ a.builder__row-name:hover {
   color: var(--muted);
   font-size: 0.75rem;
 }
+
+/* Crisis Protocol dice faces in card text, sized to the text around them. */
+.die-icon {
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.17em;
+}

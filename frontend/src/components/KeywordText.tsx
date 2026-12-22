@@ -12,7 +12,9 @@ import {
   type PointerEvent,
 } from "react";
 import { createPortal } from "react-dom";
+import DieIcon from "./DieIcon";
 import type { Keyword as KeywordInfo } from "../../../shared/keywords";
+import { splitDice } from "../../../shared/mcpDice";
 import { splitMcpKeywords } from "../../../shared/mcpKeywords";
 import { splitKeywords } from "../../../shared/scKeywords";
 
@@ -117,13 +119,32 @@ const Keyword = ({ word, keyword }: { word: string; keyword: KeywordInfo }) => {
   );
 };
 
-/** Renders text, turning each of the game's keywords in it into a hoverable, tappable term. */
-const KeywordText = ({ text, game }: { text: string; game: keyof typeof splitters }) => (
+// Plain text with the game's keywords marked.
+const Keywords = ({ text, game }: { text: string; game: keyof typeof splitters }) => (
   <>
     {splitters[game](text).map((part, i) =>
       typeof part === "string" ? part : <Keyword key={i} word={part.word} keyword={part.keyword} />,
     )}
   </>
 );
+
+/**
+ * Renders text, turning each of the game's keywords in it into a hoverable, tappable term. In
+ * Crisis Protocol text, dice faces written as "[Crit]" become icons too.
+ */
+const KeywordText = ({ text, game }: { text: string; game: keyof typeof splitters }) =>
+  game === "crisis" ? (
+    <>
+      {splitDice(text).map((part, i) =>
+        typeof part === "string" ? (
+          <Keywords key={i} text={part} game={game} />
+        ) : (
+          <DieIcon key={i} face={part.face} />
+        ),
+      )}
+    </>
+  ) : (
+    <Keywords text={text} game={game} />
+  );
 
 export default KeywordText;

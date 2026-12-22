@@ -12,7 +12,7 @@ A collection tracker for the tabletop miniatures games I play. The home page has
 
 Links from before the move, like `/character/storm`, still work and open the same page under `/mcp`.
 
-In both games, hovering a rules term on a card with a mouse, or tapping it on a touch screen, shows a short summary of the rule and the rulebook page.
+In both games, hovering a rules term on a card with a mouse, or tapping it on a touch screen, shows a short summary of the rule and the rulebook page. Crisis Protocol card text shows the dice faces, like Crit and Wildcard, as icons drawn for this project.
 
 ### StarCraft: The Miniatures Game
 

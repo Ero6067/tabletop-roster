@@ -8,6 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.14.0] - 2026-12-21
+
+### Added
+- **Dice icons in Crisis Protocol card text.** The dice faces written in brackets, like "[Wildcard] Bleed:", now show as icons: an explosion for Hit, "!" for Crit, a swirl for Wildcard, a shield for Block and a skull for Failure. They're in character attacks and superpowers, Team Tactic Cards and Crisis Cards, and replace about 1,300 bracketed words.
+  - The icons are drawn for this project (`frontend/src/components/DieIcon.tsx`), not copied from AMG's cards. They take the text's colour, so they work in dark and light mode, and each one has its name for screen readers and as a hover label.
+  - The card data is unchanged: the brackets are swapped for icons only when the page shows them (`shared/mcpDice.ts`).
+- A data check flags misspelt dice names like "[Wild]" or "[Critical]", which would otherwise stay as text, and tests cover how the faces are found.
+
 ## [4.13.1] - 2026-12-21
 
 ### Removed
