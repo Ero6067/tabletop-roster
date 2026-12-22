@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.19.2] - 2026-12-22
+
+### Security
+- **No more audit warnings**: `npm audit` flagged two moderate advisories in `minimatch` 10, which nodemon (the tool that restarted the API when its code changed) depends on, and no nodemon release uses a fixed version yet. The API now uses Node's built-in watch mode instead (`node --watch-path=backend --watch-path=shared`), which watches the same folders nodemon did, so nodemon and `nodemon.json` are gone and `npm audit` finds nothing. `npm run dev` works as before.
+
 ## [4.19.1] - 2026-12-22
 
 ### Added
