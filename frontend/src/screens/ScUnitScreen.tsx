@@ -80,7 +80,7 @@ const WeaponBlock = ({ weapon: w }: { weapon: ScWeapon }) => {
         )}
         {w.keywords.map((k) => (
           <li key={k}>
-            <KeywordText text={k} />
+            <KeywordText text={k} game="starcraft" />
           </li>
         ))}
         {w.replaces && <li>Replaces {w.replaces}</li>}
@@ -113,7 +113,7 @@ const AbilityBlock = ({ ability: a }: { ability: ScAbility }) => (
       )}
     </div>
     <p>
-      <KeywordText text={a.text} />
+      <KeywordText text={a.text} game="starcraft" />
     </p>
     {a.upgrade && <p className="sc-upgrade">{upgradeText(a.upgrade)}</p>}
   </div>

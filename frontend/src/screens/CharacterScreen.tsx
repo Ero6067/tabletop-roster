@@ -1,3 +1,4 @@
+import KeywordText from "../components/KeywordText";
 import { useState, useEffect, useMemo } from "react";
 import { Link, Navigate, useParams, useLocation } from "react-router";
 import { useCharacters } from "../data";
@@ -63,7 +64,11 @@ const PowerBlock = ({ power: p }: { power: Superpower }) => (
         </dl>
       )}
     </div>
-    {p.text && <p>{p.text}</p>}
+    {p.text && (
+      <p>
+        <KeywordText text={p.text} game="crisis" />
+      </p>
+    )}
   </div>
 );
 
@@ -95,7 +100,9 @@ const AttackBlock = ({ attack: a }: { attack: Attack }) => (
     {a.desc.length > 0 && (
       <ul>
         {a.desc.map((line) => (
-          <li key={line}>{line}</li>
+          <li key={line}>
+            <KeywordText text={line} game="crisis" />
+          </li>
         ))}
       </ul>
     )}
@@ -529,7 +536,7 @@ const CharacterScreen = () => {
                   )}
                   {c.rules?.map((r, i) => (
                     <p key={i} className="extra-card__rule">
-                      {r}
+                      <KeywordText text={r} game="crisis" />
                     </p>
                   ))}
                   {c.superpowers?.map((p) => (

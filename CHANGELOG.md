@@ -8,6 +8,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.13.0] - 2026-12-21
+
+### Added
+- **Rules term tooltips for Crisis Protocol.** Hovering a term with a mouse, or tapping it, shows a short summary and the rulebook page, as on the StarCraft side. They work in character attacks and superpowers (grunt and alternate-form cards included), Team Tactic Cards and Crisis Cards. The 19 terms are:
+  - **The special conditions** Bleed, Hex, Incinerate, Judgment, Poison, Root, Shock, Slow, Stagger and Stun, plus "special condition" itself and the Shake action that removes one.
+  - **Dazed and KO'd.**
+  - **How characters move:** Advance, Climb, Throw, Push and Place.
+  - They also match other spellings like Pushed, Thrown, Stunned and KO's.
+- The summaries are written in our own words from AMG's Revised Core Set rulebook (August 2026), in `shared/mcpKeywords.ts`. AMG's FAQ of 12 November 2026 doesn't change any of these rules.
+- Crisis Protocol writes these terms in ordinary Title Case, so only the exact capitalised words match, and a few uses that mean something else are skipped: "Place 4 tokens" on a Crisis Card, attacks named after a condition like "Shock Batons", and a term that ends an attack or superpower's name, like "Shield Throw attack".
+- A data check makes sure every special condition the cards name has a summary. It found two cards that write "Staggered" and "Stunned", which now match too.
+
+### Changed
+- Both games' glossaries now share one keyword matcher (`shared/keywords.ts`).
+
 ## [4.12.0] - 2026-12-21
 
 ### Added

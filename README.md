@@ -12,6 +12,8 @@ A collection tracker for the tabletop miniatures games I play. The home page has
 
 Links from before the move, like `/character/storm`, still work and open the same page under `/mcp`.
 
+In both games, hovering a rules term on a card with a mouse, or tapping it on a touch screen, shows a short summary of the rule and the rulebook page.
+
 ### StarCraft: The Miniatures Game
 
 It lists every Terran, Zerg and Protoss unit (34 so far) with its stats, squad sizes, minerals and supply, weapons and abilities, and tracks how many of each box I own and have painted, and which I have on preorder. From what's in each box, it works out how many models of each unit I have and how many squads they make, including how many I built as each variant card. Variant cards that use another unit's models, like Raptor (Zergling), and tokens a unit summons, like the Raven's Auto-Turret, are shown on that unit's page, with a photo of the miniatures from Archon's shop. It also has every Faction Card, Tactical Card, Mission and Deployment, with each Deployment's map redrawn from the card. Hovering a rules keyword, like PRECISION or HIDDEN, with a mouse, or tapping it on a touch screen, shows what it does.
@@ -152,6 +154,7 @@ docs/TESTING.md        a beginner's guide to the tests
 The data was gathered from the [Atomic Mass Games product gallery](https://www.atomicmassgames.com/mcp-gallery/), AMG's Affiliation List (effective 1 December 2026), the [Marvel: Crisis Protocol Wiki](https://marvelcrisisprotocol.fandom.com/wiki/Releases), stat cards from packs I own, AMG's published stat card PDFs (August 2026 updates), and the stat card images in AMG's product pages and Panel to Play articles (April to November 2026). Only unique characters are listed, not re-release bundles.
 
 - 245 characters have full stats, attacks and superpowers. The other 3, marked `dataStatus: 'stub'`, are waiting for AMG to publish their stat cards and show a "Stats pending" tag.
+- The rules term tooltips (special conditions like Bleed and Stun, Dazed and KO'd, and movement like Push, Throw and Place) summarise, in my own words, AMG's Revised Core Set rulebook (August 2026, from AMG's [Rules page](https://www.atomicmassgames.com/mcp-rules/)), checked against the FAQ of 12 November 2026.
 - Photos are linked from AMG's image server (and, for a few characters, the Asmodee US web store), not copied into the repo. An optional `imageFocus` setting frames one figure in a shared pack photo.
 - Only what changes on a card's injured side is stored, in each character's `injured` block.
 - Team Tactic card names come from AMG's Formats document (effective 1 December 2026), which lists the 371 cards legal in Standard. The 47 older cards marked Extended only come from the wiki and the [Cerebro](https://cerebromcp.com/) fan builder. 37 cards have their affiliation, Active or Reactive timing and effect text from AMG's own documents (2022 to August 2026). 374 more have them read from the card images in Cerebro, with characters and pack from Cerebro's list. The 8 cards Cerebro doesn't list still have no text.

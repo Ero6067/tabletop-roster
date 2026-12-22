@@ -1,19 +1,15 @@
-// StarCraft: The Miniatures Game keywords, for the hover tooltips on rules text.
+// StarCraft: The Miniatures Game keywords, for the tooltips on rules text.
 //
 // Source: Archon Studio's official rulebook, StarCraft-TMG_EN.pdf (version of 9 June 2026), Part 11
 // "Keyword Glossary and Definitions", printed pages 82–91:
 // https://starcraft-tmg.com/files/downloads/StarCraft-TMG_EN.pdf
-// Each definition is a short summary in our own words, not the rulebook's text; the page points to
-// the full rule. INFESTATION isn't in the rulebook: it comes from Stukov's Unit Card.
+// Keywords match only in capitals, as the cards print them, so "Place" or "hits" in ordinary text
+// never match. Each definition is a short summary in our own words, not the rulebook's text; the
+// page points to the full rule. INFESTATION isn't in the rulebook: it comes from Stukov's Unit Card.
 
-export interface ScKeyword {
-  /** The keyword as the rulebook writes it, like "PRECISION (X)". */
-  term: string;
-  /** A one- or two-sentence summary of what it does. */
-  text: string;
-  /** Where the full rule is: a rulebook page, or the card that defines it. */
-  source: string;
-}
+import { keywordSplitter, type Keyword } from "./keywords.ts";
+
+export type ScKeyword = Keyword;
 
 const book = (page: string) => `Rulebook p. ${page}`;
 
@@ -215,26 +211,5 @@ const variants: Record<string, string> = {
   SUMMONED: "SUMMON",
 };
 
-const allWords = [...Object.keys(scKeywords), ...Object.keys(variants)]
-  // Longest first, so "NON-LETHAL DAMAGE" wins over "NON-LETHAL".
-  .sort((a, b) => b.length - a.length)
-  .map((w) => w.replace(/[-]/g, "\\-"));
-
-// Capitals only and whole words, so "Place" or "hits" in ordinary text never match.
-const pattern = new RegExp(`(?<![A-Za-z-])(${allWords.join("|")})(?![A-Za-z-])`, "g");
-
-export type KeywordPart = string | { word: string; keyword: ScKeyword };
-
-/** Splits rules text into plain strings and the keywords found in it. */
-export const splitKeywords = (text: string): KeywordPart[] => {
-  const parts: KeywordPart[] = [];
-  let last = 0;
-  for (const m of text.matchAll(pattern)) {
-    const word = m[0];
-    if (m.index > last) parts.push(text.slice(last, m.index));
-    parts.push({ word, keyword: scKeywords[variants[word] ?? word] });
-    last = m.index + word.length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts;
-};
+/** Splits StarCraft rules text into plain strings and the keywords found in it. */
+export const splitKeywords = keywordSplitter({ entries: scKeywords, variants });

@@ -1,4 +1,4 @@
-// StarCraft rules text with its keywords marked. Hovering a keyword with a mouse, or tapping it on a
+// Rules text with its keywords marked, from the StarCraft or Crisis Protocol glossary. Hovering a keyword with a mouse, or tapping it on a
 // touch screen, shows what it does, in a tooltip drawn above the page so a card's edges never clip
 // it. A tap opens it, and tapping anywhere (the keyword again included) or scrolling closes it.
 // A scrolling swipe isn't a tap, so the browser never sends a click for it.
@@ -12,7 +12,11 @@ import {
   type PointerEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { splitKeywords, type ScKeyword } from "../../../shared/scKeywords";
+import type { Keyword as KeywordInfo } from "../../../shared/keywords";
+import { splitMcpKeywords } from "../../../shared/mcpKeywords";
+import { splitKeywords } from "../../../shared/scKeywords";
+
+const splitters = { starcraft: splitKeywords, crisis: splitMcpKeywords };
 
 const GAP = 8; // px between the keyword and its tooltip, and the least gap to the window's edge
 
@@ -21,7 +25,7 @@ const Tooltip = ({
   anchor,
   onClose,
 }: {
-  keyword: ScKeyword;
+  keyword: KeywordInfo;
   anchor: DOMRect;
   onClose: () => void;
 }) => {
@@ -59,7 +63,7 @@ const Tooltip = ({
   );
 };
 
-const Keyword = ({ word, keyword }: { word: string; keyword: ScKeyword }) => {
+const Keyword = ({ word, keyword }: { word: string; keyword: KeywordInfo }) => {
   const [anchor, setAnchor] = useState<DOMRect | null>(null);
   const span = useRef<HTMLSpanElement>(null);
   // What last pressed the keyword: a click event doesn't say whether it came from a mouse or a finger.
@@ -113,10 +117,10 @@ const Keyword = ({ word, keyword }: { word: string; keyword: ScKeyword }) => {
   );
 };
 
-/** Renders text, turning each StarCraft keyword in it into a hoverable term. */
-const KeywordText = ({ text }: { text: string }) => (
+/** Renders text, turning each of the game's keywords in it into a hoverable, tappable term. */
+const KeywordText = ({ text, game }: { text: string; game: keyof typeof splitters }) => (
   <>
-    {splitKeywords(text).map((part, i) =>
+    {splitters[game](text).map((part, i) =>
       typeof part === "string" ? part : <Keyword key={i} word={part.word} keyword={part.keyword} />,
     )}
   </>

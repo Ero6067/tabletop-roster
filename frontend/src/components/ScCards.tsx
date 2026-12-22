@@ -36,7 +36,7 @@ export const EffectBlock = ({ effect }: { effect: ScEffect }) => (
       </div>
     </div>
     <p>
-      <KeywordText text={effect.text} />
+      <KeywordText text={effect.text} game="starcraft" />
     </p>
   </div>
 );

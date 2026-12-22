@@ -26,6 +26,7 @@ import scCollection from "../backend/data/starcraft/collection.ts";
 import scPhotos from "../backend/data/starcraft/photos.ts";
 import { scOnRoster } from "../shared/starcraft.ts";
 import { scKeywords, splitKeywords } from "../shared/scKeywords.ts";
+import { splitMcpKeywords } from "../shared/mcpKeywords.ts";
 
 const problems: string[] = [];
 const fail = (who: string, msg: string): void => {
@@ -469,6 +470,28 @@ for (const c of crisisCards)
       if (n > have) fail(w, `built ${n} ${id} models as variants, but ${c.owned} box(es) hold ${have}`);
     }
   }
+}
+
+// Every special condition the cards name has a tooltip in shared/mcpKeywords.ts, so a new one isn't
+// left without a summary. Cards write them as "the Bleed special condition" or "Slow and Stun
+// special conditions".
+{
+  const texts = [
+    ...characters.flatMap((c) =>
+      [c, c.injured ?? {}].flatMap((s) => [
+        ...(s.attacks ?? []).flatMap((a) => a.desc),
+        ...(s.superpowers ?? []).flatMap((p) => p.text ?? []),
+      ]),
+    ),
+    ...tactics.flatMap((t) => t.text ?? []),
+    ...crisisCards.flatMap((c) => [c.setup, c.scoring, c.rules].flatMap((x) => x ?? [])),
+  ];
+  const named = new Set<string>();
+  for (const t of texts)
+    for (const m of t.matchAll(/((?:[A-Z][a-z]+(?:, | and | or |, and |, or ))*[A-Z][a-z]+) special conditions?/g))
+      for (const w of m[1].split(/, and |, or |, | and | or /)) named.add(w);
+  for (const w of named)
+    if (splitMcpKeywords(w).length !== 1 || typeof splitMcpKeywords(w)[0] === "string") fail(`Crisis Protocol special condition ${w}`, "isn't in shared/mcpKeywords.ts");
 }
 
 const stubs = characters.filter((c) => c.dataStatus === "stub").length;

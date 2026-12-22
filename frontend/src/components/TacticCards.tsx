@@ -1,6 +1,7 @@
 // The two ways to show Team Tactic cards (a grid of tiles, or a compact table),
 // and the pieces the card page shares with them. Each card links to its own page.
 import { Link } from "react-router";
+import KeywordText from "./KeywordText";
 import { isYes } from "../utils";
 import type { TacticCard } from "../../../shared/types";
 
@@ -41,11 +42,15 @@ export const CardText = ({
   const [intro, ...bullets] = text.split(" • ");
   return (
     <div className={className}>
-      <p>{intro}</p>
+      <p>
+        <KeywordText text={intro} game="crisis" />
+      </p>
       {bullets.length > 0 && (
         <ul>
           {bullets.map((b) => (
-            <li key={b}>{b}</li>
+            <li key={b}>
+              <KeywordText text={b} game="crisis" />
+            </li>
           ))}
         </ul>
       )}

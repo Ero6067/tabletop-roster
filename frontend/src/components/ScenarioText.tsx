@@ -10,13 +10,13 @@ const ScenarioText = ({ paragraphs }: { paragraphs: string[] }) => (
         <ul key={i}>
           {b.items.map((item) => (
             <li key={item}>
-              <KeywordText text={item} />
+              <KeywordText text={item} game="starcraft" />
             </li>
           ))}
         </ul>
       ) : (
         <p key={i}>
-          {b.lead && <strong>{b.lead}</strong>} <KeywordText text={b.text} />
+          {b.lead && <strong>{b.lead}</strong>} <KeywordText text={b.text} game="starcraft" />
         </p>
       ),
     )}

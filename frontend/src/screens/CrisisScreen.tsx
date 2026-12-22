@@ -1,3 +1,4 @@
+import KeywordText from "../components/KeywordText";
 import { useMemo } from "react";
 import { Link, useLoaderData, useLocation, useParams } from "react-router";
 import type { crisisLoader } from "../data";
@@ -28,7 +29,9 @@ const TextSection = ({
       <div className="tactic-detail__text crisis-detail__text">
         {/* Each rule on the card is its own paragraph; the data joins them with " • ". */}
         {text.split(" • ").map((p) => (
-          <p key={p}>{p}</p>
+          <p key={p}>
+            <KeywordText text={p} game="crisis" />
+          </p>
         ))}
       </div>
     ) : (
