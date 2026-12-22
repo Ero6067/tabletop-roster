@@ -72,6 +72,25 @@ const CardTile = ({ card: c, from }: { card: ScCard; from: string }) => (
   </Link>
 );
 
+/** A card's effects as compact text, for a row in the army builder: each effect's name, timing
+ * and phase, then its text. */
+export const CardEffects = ({ card }: { card: ScCard }) => (
+  <ul className="sc-card-effects">
+    {card.effects.map(parseEffect).map((e) => (
+      <li key={e.name} className={`sc-card-effects--${(e.timing ?? "passive").toLowerCase()}`}>
+        <strong>{e.name}</strong>
+        {e.timing && (
+          <small>
+            {" "}
+            {e.timing} · {e.phase}
+          </small>
+        )}{" "}
+        <KeywordText text={e.text} game="starcraft" />
+      </li>
+    ))}
+  </ul>
+);
+
 interface ListProps {
   cards: ScCard[];
   /** The list's URL (with filters) to return to from a card's page. */

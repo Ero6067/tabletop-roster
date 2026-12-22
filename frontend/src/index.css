@@ -3472,3 +3472,113 @@ a.builder__row-name:hover {
   height: 1.05em;
   vertical-align: -0.17em;
 }
+
+/* ---------- StarCraft army builder ---------- */
+
+.sc-army__totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.sc-army__faction {
+  margin: 0.5rem 0;
+  color: var(--muted);
+}
+
+.sc-army__slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.sc-army__slots .chip.is-good {
+  border-color: var(--owned);
+  color: var(--owned);
+}
+
+.sc-army__slots .chip.is-bad {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.sc-army__unit {
+  list-style: none;
+}
+
+.sc-army__squad {
+  flex: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+select.sc-army__squad {
+  max-width: 9.5rem;
+}
+
+.sc-army__upgrades {
+  margin: 0 0 0.5rem 3rem;
+  font-size: 0.9rem;
+}
+
+.sc-army__upgrades summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.sc-army__upgrades label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.sc-army__upgrades label > span:first-of-type {
+  flex: 1;
+}
+
+.sc-army__upgrades small {
+  color: var(--muted);
+}
+
+.sc-army__cost {
+  font-family: var(--font-num);
+}
+
+/* A card's effects as text under its row in the army builder, edged in its timing's colour like
+   the effect blocks on card pages. */
+.sc-card-effects {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.sc-card-effects li {
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--muted);
+}
+
+.sc-card-effects small {
+  color: var(--muted);
+}
+
+.sc-card-effects--active {
+  --power-type: var(--power-active);
+}
+
+.sc-card-effects--reaction {
+  --power-type: var(--power-reactive);
+}
+
+.sc-card-effects--passive {
+  --power-type: var(--power-passive);
+}
+
+.sc-card-effects li {
+  border-left-color: var(--power-type, var(--muted));
+}

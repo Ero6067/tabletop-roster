@@ -149,6 +149,12 @@ export interface ScBox {
   built: Record<string, number>;
 }
 
+/** Faction Cards with "Zerg Creep" take exactly one Creep Card in Army Building, and Stukov's
+ * Forces exactly one Virus Card ("Infestation"). Both are Tactical Cards paid for with Vespene Gas;
+ * the rulebook lists the Creep Cards on p. 107. The data doesn't mark them, so they're listed here. */
+export const SC_CREEP_CARDS = ["accelerating-creep", "malignant-creep", "reactive-creep"];
+export const SC_VIRUS_CARDS = ["healing-pathogen", "hungering-infestation", "weighted-pustule"];
+
 /** A Faction Card (the army's sub-faction) or a Tactical Card (bought with Vespene Gas). */
 export interface ScCard {
   index: string;

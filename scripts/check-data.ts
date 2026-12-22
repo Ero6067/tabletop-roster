@@ -24,7 +24,7 @@ import { isGrunt } from "../shared/grunts.ts";
 import starcraft from "../backend/data/starcraft/index.ts";
 import scCollection from "../backend/data/starcraft/collection.ts";
 import scPhotos from "../backend/data/starcraft/photos.ts";
-import { scOnRoster } from "../shared/starcraft.ts";
+import { SC_CREEP_CARDS, SC_VIRUS_CARDS, scOnRoster } from "../shared/starcraft.ts";
 import { scKeywords, splitKeywords } from "../shared/scKeywords.ts";
 import { splitMcpKeywords, splitMcpPowerName } from "../shared/mcpKeywords.ts";
 import { DIE_FACES } from "../shared/mcpDice.ts";
@@ -491,6 +491,15 @@ for (const c of crisisCards)
   for (const t of texts)
     for (const m of t.matchAll(/((?:[A-Z][a-z]+(?:, | and | or |, and |, or ))*[A-Z][a-z]+) special conditions?/g))
       for (const w of m[1].split(/, and |, or |, | and | or /)) named.add(w);
+  // The army builder's Creep and Virus Cards: each must be a Zerg Tactical Card, and every Zerg
+  // Tactical Card that gives no Army Slots must be one of them, so a new one isn't missed.
+  for (const id of [...SC_CREEP_CARDS, ...SC_VIRUS_CARDS])
+    if (!starcraft.cards.some((c) => c.index === id && c.kind === "tactical" && c.faction === "Zerg"))
+      fail(id, "is in SC_CREEP_CARDS or SC_VIRUS_CARDS but isn't a Zerg Tactical Card");
+  for (const c of starcraft.cards)
+    if (c.kind === "tactical" && c.faction === "Zerg" && !Object.keys(c.slots).length &&
+        ![...SC_CREEP_CARDS, ...SC_VIRUS_CARDS].includes(c.index))
+      fail(c.name, "gives no Army Slots: add it to SC_CREEP_CARDS or SC_VIRUS_CARDS if it's one of those");
   // A Passive superpower with no text is a list of keyword superpowers, like "Flight, Immunity
   // [Poison]", whose rules are in the rulebook. Each must be in shared/mcpKeywords.ts to get a tooltip.
   for (const c of characters)

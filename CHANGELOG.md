@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.16.0] - 2026-12-21
+
+### Added
+- **StarCraft Army Builder** (`/starcraft/builder`, a new header tab), following the Army Building rules in Archon's rulebook (Part 9.1, pp. 73–76):
+  - Choose an Engagement Scale: Skirmish (1,000 Minerals), Standard (2,000) or Grand Offensive (2,001+, any agreed figure). Vespene Gas is 10% of the Minerals.
+  - Choose a Faction Card. Only the units and Tactical Cards it can take are offered: every Faction Tag must match, and Stukov's Forces can also take Terran Ground Mechanical units ("Ashes of the UED").
+  - Buy Tactical Cards for more Army Slots. A Unique card can be taken once; others more than once. Faction Cards with "Zerg Creep" need exactly one Creep Card, and Stukov's Forces one Virus Card. Only those factions are offered them.
+  - Add units at their small or large squad size, which sets the Army Slots they take, and buy upgrades. An upgrade's large-squad price applies to a large squad.
+  - Totals for Minerals, Gas and each type of Army Slot, and a list of anything that makes the army illegal: over a limit, too many slots, a second Unique unit or card, a unit the faction can't take, a missing Creep or Virus Card, or both of Nova's modes.
+  - The army is saved in your browser. Changing the Faction Card removes what the new one can't take, after asking.
+  - Each Tactical Card, in the picker and in the army, shows its effects' text under its name, edged in its timing's colour, and so does the chosen Faction Card. No need to open the card to see what it does.
+- A data check that every Zerg Tactical Card giving no Army Slots is a known Creep or Virus Card, and tests for the builder's rules.
+
 ## [4.15.0] - 2026-12-21
 
 ### Added

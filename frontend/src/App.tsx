@@ -205,6 +205,12 @@ const router = createBrowserRouter(
           },
         ]),
         {
+          path: "starcraft/builder",
+          lazy: screen(() => import("./screens/ScBuilderScreen")),
+          loader: starcraftLoader,
+          errorElement: <StarcraftError />,
+        },
+        {
           path: "starcraft/scenarios",
           lazy: screen(() => import("./screens/ScenariosScreen")),
           loader: starcraftLoader,

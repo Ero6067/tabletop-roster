@@ -53,6 +53,7 @@ export const GAMES: Game[] = [
       { label: "Faction Cards", to: "/factions" },
       { label: "Tactical Cards", to: "/tactical" },
       { label: "Scenarios", to: "/scenarios" },
+      { label: "Army Builder", to: "/builder" },
     ],
   },
 ];
