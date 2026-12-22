@@ -2078,8 +2078,10 @@ a.chip:hover {
 }
 
 @media (max-width: 860px) {
+  /* minmax(0, …) lets the column shrink below its content, so long lines in the picker are cut
+     with an ellipsis instead of widening the page. */
   .builder__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2482,7 +2484,7 @@ a.builder__row-name:hover {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.game-tile__factions span:nth-child(1) { color: #ff6b4a; }
+.game-tile__factions span:nth-child(1) { color: #4a8dff; }
 .game-tile__factions span:nth-child(2) { color: #c58bff; }
 .game-tile__factions span:nth-child(3) { color: #ffd166; }
 
@@ -2558,11 +2560,13 @@ a.builder__row-name:hover {
 
 /* ==========================================================================
    StarCraft roster and unit pages
-   Each faction has its own colour (--faction): Terran red, Zerg violet,
-   Protoss gold. Labels are upper case to match the console look.
+   Each faction has its own colour (--faction): Terran blue, Zerg violet,
+   Protoss gold, as on Archon's printed cards (Terran about #005898, Zerg #682870,
+   Protoss #e8b800), lightened where needed to read on the dark theme.
+   Labels are upper case to match the console look.
    ========================================================================== */
 .sc-faction--terran {
-  --faction: #ef5148;
+  --faction: #4a8dff;
 }
 
 .sc-faction--zerg {
@@ -2574,7 +2578,7 @@ a.builder__row-name:hover {
 }
 
 :root[data-theme="light"] .sc-faction--terran {
-  --faction: #c2302a;
+  --faction: #005898;
 }
 
 :root[data-theme="light"] .sc-faction--zerg {
@@ -3481,25 +3485,137 @@ a.builder__row-name:hover {
   gap: 0.5rem 1.5rem;
 }
 
-.sc-army__faction {
-  margin: 0.5rem 0;
-  color: var(--muted);
+/* The chosen Faction Card, set apart in layers: an outer card tinted and edged in the race's
+   colour, a header strip with the name and slot counters, and a recessed well for the effects. */
+.sc-faction-panel {
+  margin: 1rem 0;
+  border: 1px solid color-mix(in srgb, var(--faction) 45%, var(--line));
+  border-left: 4px solid var(--faction);
+  background:
+    radial-gradient(ellipse 60% 120% at 0% 0%, color-mix(in srgb, var(--faction) 16%, transparent), transparent 70%),
+    var(--panel-2);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 8px 24px -12px color-mix(in srgb, var(--faction) 50%, transparent);
 }
 
-.sc-army__slots {
+.sc-faction-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--faction) 30%, var(--line));
+}
+
+.sc-faction-panel__eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faction);
+}
+
+.sc-faction-panel__name {
+  margin: 0.1rem 0 0;
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+.sc-faction-panel__name a {
+  color: var(--text);
+  text-decoration: none;
+}
+.sc-faction-panel__name a:hover,
+.sc-faction-panel__name a:focus-visible {
+  color: var(--faction);
+}
+
+/* Slot counters: a name over a count, like a small console readout. */
+.sc-faction-panel__slots {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-bottom: 0.5rem;
 }
-
-.sc-army__slots .chip.is-good {
+.sc-slot {
+  display: grid;
+  justify-items: center;
+  min-width: 3.6rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.sc-slot__name {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-slot__count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.sc-slot.is-good {
   border-color: var(--owned);
+}
+.sc-slot.is-good .sc-slot__count {
   color: var(--owned);
 }
-
-.sc-army__slots .chip.is-bad {
+.sc-slot.is-bad {
   border-color: var(--danger);
+}
+.sc-slot.is-bad .sc-slot__count {
+  color: var(--danger);
+}
+
+.sc-faction-panel__body {
+  padding: 0.75rem 1rem 0.9rem;
+}
+
+.sc-faction-panel__gives {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* The effects sit in a darker, inset well so they read as the card's rules text. */
+.sc-faction-panel .sc-card-effects {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  gap: 0.6rem;
+  background: var(--panel);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* A resource readout: a small capitals label over the number, with the limit quieter beside it.
+   Tabular figures keep the digits from shifting width as the total changes. */
+.sc-meter {
+  display: grid;
+  gap: 0.1rem;
+}
+.sc-meter__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-meter__value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sc-meter__value strong {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--owned);
+}
+.sc-meter.is-over .sc-meter__value strong {
   color: var(--danger);
 }
 
@@ -3563,8 +3679,27 @@ select.sc-army__squad {
   border-left: 3px solid var(--muted);
 }
 
-.sc-card-effects small {
-  color: var(--muted);
+.sc-card-effects__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+}
+.sc-card-effects__head strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text);
+}
+.sc-card-effects__head small {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--power-type, var(--muted));
+}
+.sc-card-effects p {
+  margin: 0.1rem 0 0;
+  line-height: 1.45;
 }
 
 .sc-card-effects--active {

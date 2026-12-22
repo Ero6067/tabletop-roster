@@ -78,14 +78,17 @@ export const CardEffects = ({ card }: { card: ScCard }) => (
   <ul className="sc-card-effects">
     {card.effects.map(parseEffect).map((e) => (
       <li key={e.name} className={`sc-card-effects--${(e.timing ?? "passive").toLowerCase()}`}>
-        <strong>{e.name}</strong>
-        {e.timing && (
-          <small>
-            {" "}
-            {e.timing} · {e.phase}
-          </small>
-        )}{" "}
-        <KeywordText text={e.text} game="starcraft" />
+        <div className="sc-card-effects__head">
+          <strong>{e.name}</strong>
+          {e.timing && (
+            <small>
+              {e.timing} · {e.phase}
+            </small>
+          )}
+        </div>
+        <p>
+          <KeywordText text={e.text} game="starcraft" />
+        </p>
       </li>
     ))}
   </ul>

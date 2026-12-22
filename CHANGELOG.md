@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Minor** (0.X.0): new features, pages or batches of characters
 - **Patch** (0.0.X): fixes, data corrections and small tweaks
 
+## [4.16.1] - 2026-12-21
+
+### Changed
+- **Army Builder typography**: the Minerals and Vespene Gas readouts now show a small capitals label over the total in the StarCraft display font, with the limit quieter beside it and fixed-width digits. Each card effect has its name and a timing tag (coloured by timing) on one line and its text below.
+- **Army Builder Faction Card panel**: the chosen Faction Card now sits in its own card, tinted and edged in its race's colour (Terran red, Zerg violet, Protoss gold). A header strip holds the race, the faction's name and a counter for each Army Slot. Below it come the slots it gives, then its effects in a recessed panel.
+- **Terran is blue**, not red, across the StarCraft pages (unit tiles and pages, lists, the Faction Card panel and the home page's StarCraft tile), matching the colour on Archon's printed cards. Zerg violet and Protoss gold already matched.
+
+### Fixed
+- The Army Builder no longer runs wider than a phone screen when a unit's squad sizes make a long line (Zerglings, for example). The narrow layout's column can now shrink, so the line is cut short with "…".
+
 ## [4.16.0] - 2026-12-21
 
 ### Added

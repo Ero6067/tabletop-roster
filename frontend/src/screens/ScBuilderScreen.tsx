@@ -210,27 +210,42 @@ const ScBuilderScreen = () => {
           </div>
 
           {faction && (
-            <>
-              <p className="sc-army__faction">
-                <Link to={`/starcraft/factions/${faction.index}`}>{faction.name}</Link> gives{" "}
-                {slotsText(faction.slots)}
-                {pick && <> and needs exactly one {pick.label}</>}.
-              </p>
-              <CardEffects card={faction} />
-              <div className="sc-army__slots" aria-label="Army Slots used">
-                {ARMY_SLOTS.filter((s) => r.slots[s].have || r.slots[s].used).map((s) => {
-                  const { have, used } = r.slots[s];
-                  return (
-                    <span
-                      key={s}
-                      className={`chip chip--small ${used > have ? "is-bad" : used === have ? "is-good" : ""}`}
-                    >
-                      {s} {used}/{have}
-                    </span>
-                  );
-                })}
+            <section
+              className={`sc-faction-panel sc-faction--${faction.faction.toLowerCase()}`}
+              aria-label="Faction Card"
+            >
+              <header className="sc-faction-panel__head">
+                <div>
+                  <span className="sc-faction-panel__eyebrow">Faction Card · {faction.faction}</span>
+                  <h3 className="sc-faction-panel__name">
+                    <Link to={`/starcraft/factions/${faction.index}`}>{faction.name}</Link>
+                  </h3>
+                </div>
+                <div className="sc-faction-panel__slots" aria-label="Army Slots used">
+                  {ARMY_SLOTS.filter((s) => r.slots[s].have || r.slots[s].used).map((s) => {
+                    const { have, used } = r.slots[s];
+                    return (
+                      <span
+                        key={s}
+                        className={`sc-slot ${used > have ? "is-bad" : used === have ? "is-good" : ""}`}
+                      >
+                        <span className="sc-slot__name">{s}</span>
+                        <span className="sc-slot__count">
+                          {used}/{have}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </header>
+              <div className="sc-faction-panel__body">
+                <p className="sc-faction-panel__gives">
+                  Gives {slotsText(faction.slots)}
+                  {pick && <> and needs exactly one {pick.label}</>}.
+                </p>
+                <CardEffects card={faction} />
               </div>
-            </>
+            </section>
           )}
 
           <Section title="Tactical Cards" count={`${r.gas}/${gas} Gas`} empty={!r.cards.length}>
@@ -363,11 +378,11 @@ const cardNote = (c: ScCard, pickIds: string[] | undefined) =>
     .join(" · ");
 
 const Meter = ({ label, have, limit }: { label: string; have: number; limit: number }) => (
-  <div className={`builder__meter ${have > limit ? "is-over" : ""}`}>
-    {label}{" "}
-    <strong>
-      {have} / {limit}
-    </strong>
+  <div className={`sc-meter ${have > limit ? "is-over" : ""}`}>
+    <span className="sc-meter__label">{label}</span>
+    <span className="sc-meter__value">
+      <strong>{have}</strong> / {limit}
+    </span>
   </div>
 );
 
